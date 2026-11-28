@@ -2046,6 +2046,50 @@ section {
   }
 }
 
+@media (max-width: 600px) {
+  #target-preloader {
+    height: 100dvh;
+    padding: 20px;
+  }
+  .ta-brand-glow {
+    width: 280px;
+    height: 280px;
+  }
+  .corp-logo {
+    padding: 14px 22px;
+    border-radius: 14px;
+    max-width: 86vw;
+  }
+  .corp-logo img {
+    height: 44px;
+  }
+  .ta-brand-name {
+    margin-top: 18px;
+    font-size: 1.05rem;
+    letter-spacing: 0.26em;
+    animation: brandTitleRevealMobile 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+  }
+  .ta-brand-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    max-width: 290px;
+  }
+}
+
+@keyframes brandTitleRevealMobile {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.26em;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.14em;
+    transform: translateY(0);
+  }
+}
+
 /* ===== OMNI WORKSPACE PREVIEW ===== */
 .omni-shell {
   background: var(--bg-secondary);
