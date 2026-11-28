@@ -26,6 +26,45 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // ===== NAVBAR DROPDOWN / MEGA-MENU HOVER-BRIDGE & CLICK-STAY =====
+  const navDropdowns = document.querySelectorAll('.nav-dropdown');
+  navDropdowns.forEach(dd => {
+    let closeTimer = null;
+    const trigger = dd.querySelector(':scope > a');
+    const openMenu = () => {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      navDropdowns.forEach(other => { if (other !== dd) other.classList.remove('open'); });
+      dd.classList.add('open');
+    };
+    const scheduleClose = () => {
+      if (dd.classList.contains('pinned')) return;
+      closeTimer = setTimeout(() => dd.classList.remove('open'), 220);
+    };
+    dd.addEventListener('mouseenter', openMenu);
+    dd.addEventListener('mouseleave', scheduleClose);
+    if (trigger) {
+      trigger.addEventListener('click', (e) => {
+        if (!dd.classList.contains('pinned')) {
+          e.preventDefault();
+          navDropdowns.forEach(other => {
+            if (other !== dd) { other.classList.remove('open', 'pinned'); }
+          });
+          dd.classList.add('open', 'pinned');
+        }
+      });
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-dropdown')) {
+      navDropdowns.forEach(dd => dd.classList.remove('open', 'pinned'));
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      navDropdowns.forEach(dd => dd.classList.remove('open', 'pinned'));
+    }
+  });
+
   // ===== MOBILE HAMBURGER MENU =====
   const hamburger = document.querySelector('.hamburger');
   const mobileMenu = document.querySelector('.mobile-menu');
