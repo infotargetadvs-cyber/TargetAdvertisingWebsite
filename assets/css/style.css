@@ -1920,78 +1920,41 @@ section {
   .form-row-2 { grid-template-columns: 1fr; }
 }
 
-/* ===== TARGET INTRO PRELOADER (Cinematic Signal & Curtain Reveal) ===== */
+/* ===== TARGET INTRO PRELOADER (Corporate Brand Identity Reveal) ===== */
 #target-preloader {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #FFFFFF;
+  background: radial-gradient(circle at 50% 48%, #F4F8FF 0%, #FFFFFF 65%);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease, visibility 0.65s ease;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s ease;
 }
 
 #target-preloader.hide {
-  transform: translateY(-100%);
-  opacity: 0.96;
+  opacity: 0;
+  transform: scale(1.04);
   visibility: hidden;
   pointer-events: none;
 }
 
-.ta-aurora {
+.ta-brand-glow {
   position: absolute;
-  width: 520px;
-  height: 520px;
+  width: 440px;
+  height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(36, 99, 235, 0.14) 0%, rgba(96, 165, 250, 0.06) 45%, transparent 70%);
-  filter: blur(24px);
-  animation: auroraBreathe 2.4s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(36, 99, 235, 0.1) 0%, transparent 70%);
+  animation: brandGlowPulse 2.2s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-@keyframes auroraBreathe {
-  0% { transform: scale(0.9); opacity: 0.7; }
-  100% { transform: scale(1.15); opacity: 1; }
-}
-
-.ta-signal-svg {
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  pointer-events: none;
-  animation: svgSlowSpin 14s linear infinite;
-}
-
-.ta-arc-ring {
-  stroke-dasharray: 220 560;
-  stroke-dashoffset: 0;
-  animation: arcSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.ta-node {
-  transform-origin: center;
-  animation: nodePulse 1.6s ease-in-out infinite;
-}
-.ta-n2 { animation-delay: 0.3s; }
-.ta-n3 { animation-delay: 0.6s; }
-.ta-n4 { animation-delay: 0.9s; }
-
-@keyframes svgSlowSpin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes arcSweep {
-  0% { stroke-dashoffset: 780; }
-  100% { stroke-dashoffset: 0; }
-}
-
-@keyframes nodePulse {
-  0%, 100% { opacity: 0.45; }
-  50% { opacity: 1; }
+@keyframes brandGlowPulse {
+  0% { transform: scale(0.92); opacity: 0.65; }
+  100% { transform: scale(1.1); opacity: 1; }
 }
 
 .corp-intro {
@@ -2007,12 +1970,12 @@ section {
   position: relative;
   overflow: hidden;
   background: #102449;
-  padding: 18px 32px;
+  padding: 18px 34px;
   border-radius: 18px;
-  box-shadow: 0 24px 54px rgba(16, 36, 73, 0.2), 0 0 0 1px rgba(36, 99, 235, 0.25);
+  box-shadow: 0 22px 50px rgba(16, 36, 73, 0.18), 0 0 0 1px rgba(36, 99, 235, 0.22);
   opacity: 0;
-  transform: scale(0.8) translateY(20px);
-  animation: corpSpringIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+  transform: scale(0.86) translateY(16px);
+  animation: corpSpringIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
 }
 
 .corp-logo::after {
@@ -2020,10 +1983,10 @@ section {
   position: absolute;
   top: 0;
   left: -130%;
-  width: 60%;
+  width: 55%;
   height: 100%;
-  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
-  animation: corpSheen 1.15s ease 0.4s forwards;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  animation: corpSheen 1.05s ease 0.35s forwards;
 }
 
 @keyframes corpSpringIn {
@@ -2040,75 +2003,47 @@ section {
   display: block;
 }
 
-.ta-tagline-mask {
-  overflow: hidden;
-  margin-top: 20px;
-}
-
-.ta-tagline {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-  text-transform: uppercase;
-  color: #172B4D;
-  transform: translateY(110%);
-  animation: maskSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-}
-
-@keyframes maskSlideUp {
-  to { transform: translateY(0); }
-}
-
-.ta-loader-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
-  opacity: 0;
-  animation: maskSlideUp 0.4s ease 0.35s forwards, corpFadeInOnly 0.4s ease 0.35s forwards;
-}
-
-@keyframes corpFadeInOnly {
-  to { opacity: 1; }
-}
-
-.corp-progress-track {
-  width: 190px;
-  height: 4px;
-  background: #E2E8F0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.corp-progress-fill {
-  width: 0%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #2463EB, #38BDF8);
-  box-shadow: 0 0 10px rgba(36, 99, 235, 0.45);
-  animation: corpLoadBar 1.55s cubic-bezier(0.4, 0, 0.2, 1) 0.15s forwards;
-}
-
-@keyframes corpLoadBar {
-  to { width: 100%; }
-}
-
-.ta-pct {
-  font-size: 12px;
+.ta-brand-name {
+  margin-top: 22px;
+  font-size: clamp(1.1rem, 2.6vw, 1.5rem);
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: #2463EB;
-  min-width: 34px;
-  text-align: right;
+  color: #102449;
+  letter-spacing: 0.42em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: brandTitleReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
 }
 
-.ta-skip-hint {
-  margin-top: 14px;
-  font-size: 11px;
-  color: #94A3B8;
-  letter-spacing: 0.5px;
+@keyframes brandTitleReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.42em;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.18em;
+    transform: translateY(0);
+  }
+}
+
+.ta-brand-sub {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2463EB;
   opacity: 0;
-  animation: corpFadeInOnly 0.4s ease 0.65s forwards;
+  transform: translateY(6px);
+  animation: brandSubReveal 0.55s ease 0.45s forwards;
+}
+
+@keyframes brandSubReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ===== OMNI WORKSPACE PREVIEW ===== */
