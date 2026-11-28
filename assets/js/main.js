@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => preloader.remove(), 380);
       }
     };
-    setTimeout(dismissPreloader, 1100);
+    setTimeout(dismissPreloader, 1550);
     preloader.addEventListener('click', dismissPreloader);
   }
 
