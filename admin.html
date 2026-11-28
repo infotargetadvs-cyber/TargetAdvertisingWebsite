@@ -30,6 +30,30 @@
     .status-Scheduled { background: #DCFCE7; color: #15803D; border-color: #86EFAC; }
     .status-Closed { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
     .storage-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #EEF5FF; color: #2463EB; border: 1px solid rgba(36,99,235,0.25); }
+    .admin-mobile-list { display: none; flex-direction: column; gap: 14px; }
+    .admin-m-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+    .admin-m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .admin-m-meta { font-size: 12px; color: var(--gray); margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .admin-m-req { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--gray-light); margin-bottom: 12px; line-height: 1.5; }
+    .admin-m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .admin-m-actions .btn { justify-content: center; min-height: 42px; }
+    @media (max-width: 768px) {
+      .admin-wrap { padding: 84px 14px 40px; }
+      .admin-login-box { padding: 24px 18px; margin: 16px auto; }
+      .admin-login-box input { font-size: 16px; }
+      .admin-header-bar { flex-direction: column; align-items: stretch; }
+      .admin-header-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; }
+      .admin-header-actions .storage-pill { grid-column: 1 / -1; justify-content: center; }
+      .admin-header-actions .btn { justify-content: center; min-height: 42px; font-size: 13px; padding: 8px 12px; }
+      .admin-kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .admin-kpi { padding: 14px; }
+      .admin-kpi-val { font-size: 1.55rem; }
+      .admin-toolbar { flex-direction: column; align-items: stretch; padding: 12px; }
+      .admin-toolbar input, .admin-toolbar select { width: 100%; min-width: 0; font-size: 16px; }
+      .admin-table-card { display: none; }
+      .admin-mobile-list { display: flex; }
+      .status-select { width: 100%; min-height: 42px; font-size: 14px; padding: 8px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -79,7 +103,7 @@
           <div class="section-label">Target Advertising &middot; Control Room</div>
           <h1 style="font-size:1.85rem;color:var(--white);">Demo Bookings &amp; Inquiries</h1>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <div class="admin-header-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
           <span class="storage-pill" id="storageBadge">Checking storage...</span>
           <button type="button" class="btn btn-secondary" id="refreshBtn">&#8635; Refresh</button>
           <button type="button" class="btn btn-outline" id="exportCsvBtn">Export CSV</button>
@@ -132,6 +156,8 @@
           </tbody>
         </table>
       </div>
+
+      <div class="admin-mobile-list" id="mobileBookingsList"></div>
     </div>
   </div>
 </div>
@@ -217,17 +243,23 @@
       return true;
     });
 
+    const mobileList = document.getElementById('mobileBookingsList');
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--gray);">No demo bookings found yet. Submissions from your website inquiry forms will appear here automatically.</td></tr>';
+      const emptyMsg = 'No demo bookings found yet. Submissions from your website inquiry forms will appear here automatically.';
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--gray);">' + emptyMsg + '</td></tr>';
+      if (mobileList) mobileList.innerHTML = '<div class="admin-m-card" style="text-align:center;padding:28px;color:var(--gray);">' + emptyMsg + '</div>';
       return;
     }
 
-    tbody.innerHTML = filtered.map(b => {
+    const rowData = filtered.map(b => {
       const dt = b.createdAt ? new Date(b.createdAt).toLocaleString('en-IN') : '-';
       const statusCls = b.status === 'Demo Scheduled' ? 'status-Scheduled' : 'status-' + (b.status || 'New');
       const cleanPhone = String(b.phone || '').replace(/[^0-9]/g, '');
       const waReply = 'https://wa.me/' + (cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone) + '?text=' + encodeURIComponent('Hi ' + b.name + ', thank you for booking a demo with Target Advertising for ' + b.service + '. When is a good time to connect?');
-      return `
+      return { b, dt, statusCls, waReply };
+    });
+
+    tbody.innerHTML = rowData.map(({ b, dt, statusCls, waReply }) => `
         <tr>
           <td><strong>${esc(b.id)}</strong><br><span style="font-size:11.5px;color:var(--gray);">${esc(dt)}</span><br><span style="font-size:11px;color:var(--gray);">via ${esc(b.sourcePage || 'Website')}</span></td>
           <td><strong>${esc(b.name)}</strong><br><span style="font-size:12px;color:var(--gray);">${esc(b.company || '-')}</span></td>
@@ -248,10 +280,38 @@
               <button type="button" class="btn btn-ghost" style="padding:6px 10px;font-size:12px;color:#DC2626;" data-del-id="${esc(b.id)}">Delete</button>
             </div>
           </td>
-        </tr>`;
-    }).join('');
+        </tr>`).join('');
 
-    tbody.querySelectorAll('[data-status-id]').forEach(sel => {
+    if (mobileList) {
+      mobileList.innerHTML = rowData.map(({ b, dt, statusCls, waReply }) => `
+        <div class="admin-m-card">
+          <div class="admin-m-top">
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--white);">${esc(b.name)}</div>
+              <div style="font-size:12.5px;color:var(--gray);">${esc(b.company || '-')}</div>
+            </div>
+            <span class="tag tag-yellow">${esc(b.service)}</span>
+          </div>
+          <div class="admin-m-meta">
+            <span><strong>ID:</strong> ${esc(b.id)} &bull; ${esc(dt)}</span>
+            <span><strong>Phone:</strong> <a href="tel:${esc(b.phone)}" style="color:var(--yellow);font-weight:600;">${esc(b.phone)}</a></span>
+            <span><strong>Email:</strong> <a href="mailto:${esc(b.email)}" style="color:var(--gray-light);">${esc(b.email)}</a></span>
+          </div>
+          <div class="admin-m-req">${esc(b.msg)}</div>
+          <select class="status-select ${statusCls}" data-status-id="${esc(b.id)}">
+            <option value="New" ${b.status==='New'?'selected':''}>New</option>
+            <option value="Contacted" ${b.status==='Contacted'?'selected':''}>Contacted</option>
+            <option value="Demo Scheduled" ${b.status==='Demo Scheduled'?'selected':''}>Demo Scheduled</option>
+            <option value="Closed" ${b.status==='Closed'?'selected':''}>Closed</option>
+          </select>
+          <div class="admin-m-actions">
+            <a href="${waReply}" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp Reply</a>
+            <button type="button" class="btn btn-ghost" style="color:#DC2626;" data-del-id="${esc(b.id)}">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    dashView.querySelectorAll('[data-status-id]').forEach(sel => {
       sel.addEventListener('change', async () => {
         const id = sel.dataset.statusId;
         const status = sel.value;
@@ -269,7 +329,7 @@
       });
     });
 
-    tbody.querySelectorAll('[data-del-id]').forEach(btn => {
+    dashView.querySelectorAll('[data-del-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.delId;
         allBookings = allBookings.filter(x => x.id !== id);
