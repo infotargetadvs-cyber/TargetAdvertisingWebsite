@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
 
-    inqForm.addEventListener('submit', (e) => {
+    inqForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('inqName').value.trim();
       const email = document.getElementById('inqEmail').value.trim();
@@ -233,8 +233,36 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      const payload = {
+        id: 'BK-' + Date.now().toString(36).toUpperCase(),
+        name,
+        email,
+        company: company || '-',
+        phone,
+        service,
+        msg,
+        sourcePage: window.location.pathname.split('/').pop() || 'index.html',
+        status: 'New',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const local = JSON.parse(localStorage.getItem('ta_demo_bookings') || '[]');
+        local.unshift(payload);
+        localStorage.setItem('ta_demo_bookings', JSON.stringify(local.slice(0, 200)));
+      } catch {}
+
+      try {
+        await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+      } catch {}
+
       inqFeedback.className = 'form-feedback success';
-      inqFeedback.textContent = 'Thank you! Redirecting your inquiry to Target Advertising WhatsApp...';
+      inqFeedback.textContent = 'Demo booking saved! Redirecting your inquiry to Target Advertising WhatsApp...';
 
       const waText = encodeURIComponent(
         `New Website Inquiry:\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\nPhone: ${phone}\nService: ${service}\nRequirements: ${msg}`
