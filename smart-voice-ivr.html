@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Voice IVR | Target Advertising</title>
+  <meta name="description" content="Carrier-grade Smart Cloud IVR by Target Advertising — multi-level IVR builder, missed call lead capture, number masking, click-to-call, and SIP trunking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <style>
+    .ivr-tree {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+    }
+    .ivr-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+    .ivr-node.root {
+      border-color: var(--yellow);
+      background: rgba(36, 99, 235, 0.08);
+    }
+    .ivr-branch {
+      margin-left: 20px;
+      padding-left: 16px;
+      border-left: 2px dashed rgba(36, 99, 235, 0.35);
+    }
+    .ivr-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(36, 99, 235, 0.15);
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 12px;
+      margin-right: 10px;
+    }
+    .ivr-route {
+      font-size: 12px;
+      color: var(--gray);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-section">Products</div>
+  <a href="products.html">🏪 All Products</a>
+  <a href="whatsapp-chatbot.html">💬 WhatsApp Business API</a>
+  <a href="rcs-messaging.html">📡 RCS Messaging</a>
+  <a href="bulk-sms-gateway.html">📩 Bulk SMS Gateway</a>
+  <a href="smart-voice-ivr.html">📞 Smart Voice IVR</a>
+  <a href="voice-solutions.html">🎙️ Voice Solutions</a>
+  <div class="mobile-section">Company</div>
+  <a href="integrations.html">🔗 Integrations</a>
+  <a href="index.html#about">ℹ️ About Us</a>
+  <a href="index.html#contact">📧 Contact</a>
+  <div style="padding:16px;">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;justify-content:center;">📲 Book a Demo on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===== PAGE WRAPPER ===== -->
+<div class="page-wrapper">
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">Carrier-Grade Cloud Telephony</div>
+    <h1>Smart Cloud IVR — <span>Intelligent Call Automation</span><br/>for Every Business</h1>
+    <p>Replace legacy hardware PBX with a powerful cloud IVR system. Build multi-level call flows, capture leads with missed-call triggers, mask phone numbers for privacy, and sync with your CRM — all in one platform.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20an%20IVR%20demo" target="_blank" rel="noopener" class="btn btn-primary btn-lg">📲 Book IVR Demo</a>
+      <a href="#ivr-features" class="btn btn-outline btn-lg">Explore Features →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number" data-counter data-target="100" data-suffix="K+">0K+</span>
+        <span class="label">Concurrent Channels</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-counter data-target="99.9" data-suffix="%">0%</span>
+        <span class="label">Uptime SLA</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">&lt;500ms</span>
+        <span class="label">CRM Webhook Sync</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number" data-counter data-target="20" data-suffix="+">0+</span>
+        <span class="label">Indian Languages</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MULTI-LEVEL IVR ===== -->
+<section class="bg-alt" id="ivr-features">
+  <div class="container">
+    <div class="split-section">
+      <div>
+        <div class="section-label">Multi-Level IVR System</div>
+        <h2 class="section-title">Build Intelligent Call Workflows — <span class="text-yellow">Without Coding</span></h2>
+        <p class="section-subtitle" style="margin-bottom:32px;">Design custom call journeys in minutes with our visual drag-and-drop IVR builder. Route callers to the right department or agent automatically.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Drag-and-Drop IVR Builder</h4>
+              <p>Create, edit, and publish multi-level call menus visually with zero engineering effort.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Nested Multi-Level IVR Trees</h4>
+              <p>Unlimited menu depth for departments, regional branches, and priority queues.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>DTMF Keypress &amp; Speech Routing</h4>
+              <p>Route calls using keypad input (Press 1, 2, 3) or multilingual voice recognition across 20+ languages.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Time-of-Day &amp; Geo-Routing</h4>
+              <p>Automatically switch greetings and agent pools based on business hours, holidays, and caller circle.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Caller ID &amp; Real-Time CRM Sync</h4>
+              <p>Push caller details, keypress logs, and recordings to Zoho, HubSpot, or Salesforce in under 500ms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="device-mockup">
+          <div class="device-header">
+            <div class="device-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <span style="font-size:13px;color:var(--gray);margin-left:8px;">Visual IVR Flow Builder</span>
+          </div>
+          <div class="ivr-tree">
+            <div class="ivr-node root">
+              <div><span class="ivr-key">INBOUND</span> <strong style="color:var(--white);">Welcome Greeting (English / Hindi)</strong></div>
+              <span class="tag tag-yellow">Active</span>
+            </div>
+            <div class="ivr-branch">
+              <div class="ivr-node">
+                <div><span class="ivr-key">Press 1</span> <span style="color:var(--white);">Sales &amp; New Enquiries</span></div>
+                <span class="ivr-route">→ Sales Team Ring Group</span>
+              </div>
+              <div class="ivr-node">
+                <div><span class="ivr-key">Press 2</span> <span style="color:var(--white);">Customer Support</span></div>
+                <span class="ivr-route">→ Priority Queue + CRM Pop</span>
+              </div>
+              <div class="ivr-branch">
+                <div class="ivr-node">
+                  <div><span class="ivr-key">2.1</span> <span style="color:var(--gray-light);">Order Status</span></div>
+                  <span class="ivr-route">→ Auto API Lookup</span>
+                </div>
+                <div class="ivr-node">
+                  <div><span class="ivr-key">2.2</span> <span style="color:var(--gray-light);">Talk to Agent</span></div>
+                  <span class="ivr-route">→ Round-Robin Routing</span>
+                </div>
+              </div>
+              <div class="ivr-node">
+                <div><span class="ivr-key">Press 3</span> <span style="color:var(--white);">Billing &amp; Accounts</span></div>
+                <span class="ivr-route">→ Accounts Desk + SMS Link</span>
+              </div>
+              <div class="ivr-node" style="margin-bottom:0;">
+                <div><span class="ivr-key">After Hrs</span> <span style="color:var(--white);">Voicemail + WhatsApp Auto-Reply</span></div>
+                <span class="ivr-route">→ Instant Ticket</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOUD-NATIVE SMART IVR ARCHITECTURE ===== -->
+<section>
+  <div class="container">
+    <div class="split-section">
+      <div>
+        <img src="assets/images/products/smart-voice-ivr.png" alt="Smart Voice IVR Platform Architecture" style="width:100%;max-width:440px;margin:0 auto;border-radius:16px;border:1px solid var(--border);" loading="lazy" />
+      </div>
+      <div>
+        <div class="section-label">Cloud-Native Smart IVR</div>
+        <h2 class="section-title">Scale Your Business with <span class="text-yellow">Cloud-Native Smart IVR</span></h2>
+        <p class="section-subtitle">Eliminate busy tones and hardware maintenance with carrier-grade SIP routing, instant missed-call webhooks, and 24/7 automated call handling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSED CALL ENGINE ===== -->
+<section>
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Missed Call Engine</div>
+      <h2 class="section-title">Missed Call as a Lead Generation Weapon</h2>
+      <p class="section-subtitle">Zero-cost lead capture mechanism for print, outdoor, TV, and digital performance marketing campaigns.</p>
+    </div>
+    <div class="icon-grid">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Instant Webhook Trigger</h3>
+        <p>Every missed call triggers an immediate webhook event to your CRM, campaign tool, or backend server.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Rich Caller Metadata</h3>
+        <p>Capture caller number, telecom circle, operator, and exact timestamp for accurate campaign attribution.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📞</div>
+        <h3>Auto Callback Sequences</h3>
+        <p>Automatically initiate an IVR or outbound dialer callback within seconds of a customer's missed call.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>SMS &amp; WhatsApp Follow-Up</h3>
+        <p>Send instant confirmation SMS or WhatsApp brochure/offer links immediately after the missed call.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>Offline-to-Online Tracking</h3>
+        <p>Assign dedicated virtual numbers per hoarding, newspaper ad, or city to measure exact ROI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NUMBER MASKING & CLICK-TO-CALL ===== -->
+<section class="bg-alt">
+  <div class="container">
+    <div class="split-section reverse">
+      <div>
+        <div class="section-label">Privacy &amp; Productivity</div>
+        <h2 class="section-title">Protect Privacy with <span class="text-yellow">Number Masking</span> &amp; Click-to-Call</h2>
+        <p class="section-subtitle" style="margin-bottom:28px;">Keep customer and agent phone numbers confidential using two-way proxy bridging — ideal for marketplaces, logistics, healthcare, and FinTech.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Two-Way Proxy Number Masking</h4>
+              <p>Both customer and agent see only the virtual proxy number — real personal numbers stay hidden.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Agent-First Click-to-Call API</h4>
+              <p>Trigger calls directly from your web dashboard, mobile app, or CRM with a single click.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Automated Call Recording</h4>
+              <p>Record masked conversations securely for quality assurance, dispute resolution, and compliance.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Real-Time Event Webhooks &amp; DND Scrubbing</h4>
+              <p>Receive live ringing, answered, and hangup webhooks with built-in DND compliance checks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="highlight-box" style="padding:32px;">
+          <div class="tag tag-yellow mb-4">How Number Masking Works</div>
+          <div class="feature-list">
+            <div class="feature-item">
+              <span class="check">1</span>
+              <div class="text">
+                <h4>User Clicks "Call Driver / Agent"</h4>
+                <p>App sends a Click-to-Call API request to Target Advertising's cloud telephony engine.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="check">2</span>
+              <div class="text">
+                <h4>Virtual Proxy Number Assigned</h4>
+                <p>Platform bridges both parties using a temporary virtual number session.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="check">3</span>
+              <div class="text">
+                <h4>Private Conversation Connected</h4>
+                <p>Both sides talk seamlessly while personal phone numbers remain 100% private.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <span class="check">4</span>
+              <div class="text">
+                <h4>Recording &amp; CDR Synced</h4>
+                <p>Call duration, status, and audio recording link are pushed to your CRM automatically.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENTERPRISE SIP INFRASTRUCTURE ===== -->
+<section>
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Enterprise SIP Infrastructure</div>
+      <h2 class="section-title">Carrier-Grade SIP Trunking &amp; Reliability</h2>
+      <p class="section-subtitle">Engineered for high concurrency, crystal-clear voice quality, and uninterrupted uptime.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="num">100K+</div>
+        <div class="desc">Concurrent Channels</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">Geo</div>
+        <div class="desc">Redundant PoPs (DDoS Protected)</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">99.99%</div>
+        <div class="desc">Uptime SLA</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">Direct</div>
+        <div class="desc">Carrier Interconnects</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">TRAI</div>
+        <div class="desc">Registered Partner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOICE FEATURES TABLE ===== -->
+<section class="bg-alt">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Complete Capabilities</div>
+      <h2 class="section-title">Cloud Voice &amp; IVR Feature Matrix</h2>
+    </div>
+    <div class="card" style="padding:0;overflow-x:auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Capability Detail</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Multi-Level IVR</td>
+            <td>Unlimited nesting levels with drag-and-drop visual flow builder</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Missed Call Service</td>
+            <td>Instant webhook trigger, caller metadata &amp; automated SMS/callback</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Number Masking</td>
+            <td>Two-way proxy bridging for marketplaces, logistics &amp; healthcare</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Click-to-Call</td>
+            <td>Web, mobile app, and CRM-triggered instant agent-customer bridging</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>OBD (Outbound Dialer)</td>
+            <td>Automated voice blast campaigns with DTMF response capture</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Virtual Numbers</td>
+            <td>DID, 1800 Toll-Free, and local city numbers across India</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Call Recording</td>
+            <td>Secure cloud storage with compliance-ready retention &amp; download</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Real-Time Webhooks</td>
+            <td>&lt; 500ms CRM push for ringing, answered, missed &amp; hangup events</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+          <tr>
+            <td>Multilingual ASR</td>
+            <td>Speech recognition across 20+ Indian regional languages &amp; English</td>
+            <td><span class="check-yes">✓ Included</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USE CASES BY INDUSTRY ===== -->
+<section>
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Use Cases by Industry</div>
+      <h2 class="section-title">Built for Every Sector</h2>
+    </div>
+    <div class="tabs-wrapper">
+      <div class="tabs-nav" style="justify-content:center;">
+        <button class="tab-btn active" data-tab="ivr-support">🎧 Customer Support</button>
+        <button class="tab-btn" data-tab="ivr-sales">📈 Sales</button>
+        <button class="tab-btn" data-tab="ivr-banking">🏦 Banking</button>
+        <button class="tab-btn" data-tab="ivr-logistics">🚚 Logistics</button>
+        <button class="tab-btn" data-tab="ivr-healthcare">🏥 Healthcare</button>
+        <button class="tab-btn" data-tab="ivr-realestate">🏠 Real Estate</button>
+      </div>
+      <div class="tab-content active" id="ivr-support">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">🔀</div><h3>Department Routing</h3><p>Route callers automatically to billing, technical support, or returns without manual transfers.</p></div>
+          <div class="card"><div class="card-icon">🌙</div><h3>24/7 Self-Service</h3><p>Let customers check ticket or order status anytime using automated DTMF IVR menus.</p></div>
+          <div class="card"><div class="card-icon">🎙️</div><h3>Quality Monitoring</h3><p>Review recorded support calls and CDR analytics to improve first-call resolution.</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="ivr-sales">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">📋</div><h3>Lead Qualification</h3><p>Screen inbound callers with quick keypress questions before connecting to senior closers.</p></div>
+          <div class="card"><div class="card-icon">⚡</div><h3>Click-to-Call from CRM</h3><p>Sales reps call leads directly from Zoho or HubSpot with automatic call logging.</p></div>
+          <div class="card"><div class="card-icon">📲</div><h3>Sticky Agent Routing</h3><p>Reconnect repeat callers directly to their assigned relationship manager.</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="ivr-banking">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">🔐</div><h3>Voice OTP Verification</h3><p>Deliver secure 2FA OTPs via automated voice call when SMS delivery is delayed.</p></div>
+          <div class="card"><div class="card-icon">💳</div><h3>Loan Inquiry Routing</h3><p>Route personal, home, and business loan enquiries to specialized regional desks.</p></div>
+          <div class="card"><div class="card-icon">📢</div><h3>EMI Reminder Calls</h3><p>Automated OBD reminder calls ahead of due dates to reduce defaults.</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="ivr-logistics">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">🔒</div><h3>Rider Number Masking</h3><p>Connect delivery partners and customers securely without exposing personal phone numbers.</p></div>
+          <div class="card"><div class="card-icon">📦</div><h3>Delivery Status IVR</h3><p>Allow customers to check shipment status via AWB number on automated IVR.</p></div>
+          <div class="card"><div class="card-icon">📞</div><h3>Missed Call POD</h3><p>Capture delivery confirmations or pickup requests via dedicated missed call numbers.</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="ivr-healthcare">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">📅</div><h3>Appointment Confirmation</h3><p>Automated IVR calls to confirm or reschedule upcoming doctor consultations.</p></div>
+          <div class="card"><div class="card-icon">🏥</div><h3>Department Helpline</h3><p>Route emergency, OPD, pharmacy, and lab enquiries on a single toll-free number.</p></div>
+          <div class="card"><div class="card-icon">⏰</div><h3>Follow-Up Reminders</h3><p>Send scheduled reminder calls for diagnostics, vaccinations, and check-ups.</p></div>
+        </div>
+      </div>
+      <div class="tab-content" id="ivr-realestate">
+        <div class="cards-grid cards-grid-3">
+          <div class="card"><div class="card-icon">🏡</div><h3>Site Visit Scheduling</h3><p>Capture buyer interest via missed call or IVR and trigger instant callback from sales.</p></div>
+          <div class="card"><div class="card-icon">📊</div><h3>Campaign Attribution</h3><p>Track which hoarding, newspaper, or digital ad drives the most inbound property calls.</p></div>
+          <div class="card"><div class="card-icon">💬</div><h3>Instant Brochure Push</h3><p>Automatically send project floor plans on WhatsApp right after a caller hangs up.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="bg-alt">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Cloud IVR — Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">What is a cloud IVR and how is it different from hardware PBX? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Cloud IVR runs entirely on carrier-grade cloud servers — meaning zero physical PBX boxes, no maintenance costs, instant scalability for thousands of concurrent calls, and remote management from any browser.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I build multi-level IVR without coding? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Yes! Our visual drag-and-drop IVR builder lets you create unlimited menu levels, upload audio greetings, set business-hour rules, and map agent extensions without writing a single line of code.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How does the missed call service work? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">When a customer dials your virtual missed call number, the call disconnects after one ring (zero cost to the caller) and immediately fires a webhook to your CRM plus optional SMS, WhatsApp, or callback follow-up.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What is number masking? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Number masking connects two callers (such as a driver and customer, or doctor and patient) through a temporary virtual proxy number so neither party sees the other's personal mobile number.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How many concurrent calls can the system handle? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Our carrier-grade SIP infrastructure supports 100,000+ concurrent channels across geo-redundant PoPs, ensuring zero busy tones even during peak festival or campaign spikes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="hero-badge" style="justify-content:center;">🚀 Fast Cloud Telephony Onboarding</div>
+    <h2>Deploy Cloud IVR in Under 24 Hours</h2>
+    <p>Get a dedicated virtual number, custom multi-level IVR flow, and CRM integration set up by our Surat team.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20Cloud%20IVR%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">📲 Book Free Demo</a>
+      <a href="tel:+919374715384" class="btn btn-outline btn-lg">📞 Call +91 93747 15384</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-wrapper -->
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

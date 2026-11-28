@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Business API | Target Advertising</title>
+  <meta name="description" content="Automate 80%+ of your customer chats with WhatsApp Business API by Target Advertising — Meta Authorised BSP. Official Green Tick, Broadcast, CRM sync, 20+ languages, 99.9% uptime." />
+  <meta name="keywords" content="WhatsApp Business API, WhatsApp Chatbot, WhatsApp Automation, Target Advertising, Meta BSP, WhatsApp Green Tick, Surat" />
+  <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ===== PAGE-SPECIFIC STYLES ===== */
+
+    /* Hero trust metrics row */
+    .hero-trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(23, 43, 77, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-light);
+      transition: all var(--transition);
+    }
+    .trust-pill:hover {
+      border-color: rgba(36, 99, 235,0.4);
+      color: var(--yellow);
+    }
+    .trust-pill .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    /* Why WhatsApp — comparison cards */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .comparison-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .comparison-card.old-way::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+    .comparison-card.new-way::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--yellow), var(--yellow-dark));
+    }
+    .comparison-card .cc-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .comparison-card.old-way .cc-label { color: #f87171; }
+    .comparison-card.new-way .cc-label { color: var(--yellow); }
+    .comparison-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .comparison-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .comparison-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .comparison-list li .ci {
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 15px;
+    }
+    .comparison-card.old-way .ci { color: #f87171; }
+    .comparison-card.new-way .ci { color: #22c55e; }
+
+    /* Core Features 8-card grid */
+    .features-grid-8 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--yellow), var(--yellow-dark));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .feature-card:hover {
+      border-color: rgba(36, 99, 235,0.3);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-yellow);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card .fc-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .feature-card .fc-badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(36, 99, 235,0.1);
+      border: 1px solid rgba(36, 99, 235,0.25);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* Chat mockup — WhatsApp style */
+    .wa-mockup {
+      background: #EFEAE2;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .wa-header {
+      background: #1f2c34;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .wa-header .wa-avatar {
+      width: 40px;
+      height: 40px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .wa-header .wa-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #172B4D;
+    }
+    .wa-header .wa-info span {
+      font-size: 12px;
+      color: #64748B;
+    }
+    .wa-header .wa-tick {
+      margin-left: auto;
+      background: #25D366;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .wa-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #EFEAE2;
+      min-height: 320px;
+    }
+    .wa-msg {
+      max-width: 80%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      position: relative;
+    }
+    .wa-msg.incoming {
+      background: #FFFFFF;
+      color: #172B4D;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      border-radius: 0 8px 8px 8px;
+      align-self: flex-start;
+    }
+    .wa-msg.outgoing {
+      background: #DCF8C6;
+      color: #172B4D;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      border-radius: 8px 0 8px 8px;
+      align-self: flex-end;
+    }
+    .wa-msg .msg-time {
+      font-size: 10px;
+      color: #64748B;
+      margin-top: 4px;
+      text-align: right;
+    }
+    .wa-quick-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .wa-quick-btn {
+      background: rgba(37,211,102,0.12);
+      border: 1px solid rgba(37,211,102,0.3);
+      color: #25D366;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      cursor: default;
+    }
+
+    /* Steps connector line */
+    .steps-grid-wa {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid-wa::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--yellow), rgba(36, 99, 235,0.1));
+    }
+    .step-wa {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+    .step-num-wa {
+      width: 56px;
+      height: 56px;
+      background: rgba(36, 99, 235,0.12);
+      border: 2px solid rgba(36, 99, 235,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--yellow);
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 2;
+      background: var(--bg-primary);
+    }
+    .step-wa h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-wa p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* Use Cases tab content */
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .usecase-left {}
+    .usecase-left h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .usecase-left p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 24px;
+      line-height: 1.65;
+    }
+    .usecase-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .usecase-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      transition: all var(--transition);
+    }
+    .usecase-item:hover {
+      border-color: rgba(36, 99, 235,0.3);
+      background: rgba(36, 99, 235,0.04);
+    }
+    .usecase-item .ui-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .usecase-item .ui-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .usecase-item .ui-text p {
+      font-size: 12px;
+      color: var(--gray);
+      margin: 0;
+    }
+    .usecase-right {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .usecase-right .uc-metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .usecase-right .uc-metric:last-child { border-bottom: none; }
+    .usecase-right .uc-metric .uc-label {
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .usecase-right .uc-metric .uc-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--yellow);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+      .usecase-grid { grid-template-columns: 1fr; }
+      .steps-grid-wa::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .split-section { grid-template-columns: 1fr; gap: 40px; }
+    }
+    @media (max-width: 600px) {
+      .hero-trust-row { gap: 8px; }
+      .trust-pill { font-size: 12px; padding: 6px 12px; }
+      .features-grid-8 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-section">Products</div>
+  <a href="products.html">🏪 All Products</a>
+  <a href="whatsapp-chatbot.html">💬 WhatsApp Business API</a>
+  <a href="rcs-messaging.html">📡 RCS Messaging</a>
+  <a href="bulk-sms-gateway.html">📩 Bulk SMS Gateway</a>
+  <a href="smart-voice-ivr.html">📞 Smart Voice IVR</a>
+  <a href="voice-solutions.html">🎙️ Voice Solutions</a>
+  <div class="mobile-section">Company</div>
+  <a href="integrations.html">🔗 Integrations</a>
+  <a href="index.html#about">ℹ️ About Us</a>
+  <a href="index.html#contact">📧 Contact</a>
+  <div style="padding:16px;">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;">📲 Book a Demo on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===== PAGE WRAPPER ===== -->
+<div class="page-wrapper">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Meta Authorised Business Solution Provider (BSP)</div>
+      <h1>Automate <span>80%+</span> of Your<br/>Customer Chats with<br/><span>WhatsApp Business API</span></h1>
+      <p>Connect with 2 billion+ WhatsApp users through the official Meta Cloud API. Deliver instant, personalised, automated conversations at scale — all from one powerful platform by Target Advertising.</p>
+
+      <!-- Trust pills -->
+      <div class="hero-trust-row">
+        <div class="trust-pill"><span class="pill-dot"></span>⚡ &lt; 3s Delivery</div>
+        <div class="trust-pill"><span class="pill-dot"></span>📬 98% Open Rate</div>
+        <div class="trust-pill"><span class="pill-dot"></span>🌐 20+ Languages</div>
+        <div class="trust-pill"><span class="pill-dot"></span>🟢 99.9% Uptime</div>
+        <div class="trust-pill"><span class="pill-dot"></span>✅ Meta BSP Verified</div>
+      </div>
+
+      <!-- CTA -->
+      <div class="hero-cta">
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20WhatsApp%20API%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">📲 Book Free Demo</a>
+        <a href="#features" class="btn btn-outline btn-lg">Explore Features ↓</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="number">2B+</span>
+          <span class="label">WhatsApp Users Globally</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">98%</span>
+          <span class="label">Message Open Rate</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">80%+</span>
+          <span class="label">Automation Coverage</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">3x</span>
+          <span class="label">Higher Engagement vs Email</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">24/7</span>
+          <span class="label">Automated Support</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY WHATSAPP BUSINESS API ===== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">The Shift Is Real</div>
+        <h2 class="section-title">Why WhatsApp Business API?</h2>
+        <p class="section-subtitle">Businesses still relying on manual messaging are losing customers to competitors who've embraced automation. Here's the difference.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <!-- Old Way -->
+        <div class="comparison-card old-way">
+          <div class="cc-label">❌ The Old Way</div>
+          <h3>Manual Messaging & Missed Opportunities</h3>
+          <ul class="comparison-list">
+            <li><span class="ci">✗</span> Agents manually reply to every query — slow and error-prone</li>
+            <li><span class="ci">✗</span> No support outside business hours — customers left waiting</li>
+            <li><span class="ci">✗</span> Copy-paste broadcast messages flagged as spam</li>
+            <li><span class="ci">✗</span> Zero personalisation — same message for every customer</li>
+            <li><span class="ci">✗</span> No delivery receipts or read-status analytics</li>
+            <li><span class="ci">✗</span> Can't handle multiple conversations simultaneously</li>
+            <li><span class="ci">✗</span> No CRM integration — data scattered across tools</li>
+          </ul>
+        </div>
+
+        <!-- New Way -->
+        <div class="comparison-card new-way">
+          <div class="cc-label">✅ The Target Advertising Way</div>
+          <h3>Official API · Automated · Always On</h3>
+          <ul class="comparison-list">
+            <li><span class="ci">✓</span> AI-powered chatbot handles 80%+ queries automatically 24/7</li>
+            <li><span class="ci">✓</span> Instant response under 3 seconds — zero customer wait</li>
+            <li><span class="ci">✓</span> Official Meta Cloud API — fully TRAI & WhatsApp compliant</li>
+            <li><span class="ci">✓</span> Dynamic personalisation with customer name, order, language</li>
+            <li><span class="ci">✓</span> Real-time delivery & read receipts with analytics dashboard</li>
+            <li><span class="ci">✓</span> Shared team inbox — collaborate across unlimited agents</li>
+            <li><span class="ci">✓</span> Bi-directional CRM sync via webhooks — single source of truth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE FEATURES ===== -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Platform Capabilities</div>
+        <h2 class="section-title">Everything You Need to <span style="color:var(--yellow)">Scale</span> on WhatsApp</h2>
+        <p class="section-subtitle">Eight enterprise-grade features bundled into one seamless WhatsApp Business API platform.</p>
+      </div>
+
+      <div class="features-grid-8">
+
+        <div class="feature-card">
+          <div class="fc-icon">✅</div>
+          <h3>Official Green Tick Verification</h3>
+          <p>Get your WhatsApp Business Account verified with the official Meta Green Tick. Build instant trust and brand credibility with every message you send.</p>
+          <div class="fc-badge">Meta Verified</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">📋</div>
+          <h3>Native WhatsApp Flows & Forms</h3>
+          <p>Collect leads, registrations, and feedback directly inside WhatsApp with native Flows — no external landing page required. Reduce drop-off by 60%.</p>
+          <div class="fc-badge">No-Code Builder</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">👥</div>
+          <h3>Shared Team Inbox</h3>
+          <p>Multiple agents collaborate on a single WhatsApp number. Route, assign, tag, and resolve conversations with full audit trail and SLA tracking.</p>
+          <div class="fc-badge">Multi-Agent</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">🛒</div>
+          <h3>Conversational Commerce & Catalog</h3>
+          <p>Showcase your product catalog inside WhatsApp. Let customers browse, add to cart, and complete purchases without ever leaving the chat.</p>
+          <div class="fc-badge">In-Chat Checkout</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">📢</div>
+          <h3>Broadcast Campaign Manager</h3>
+          <p>Send personalised, template-based broadcast messages to unlimited contacts. Schedule campaigns, segment audiences, and track open & click rates.</p>
+          <div class="fc-badge">Unlimited Scale</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">🌐</div>
+          <h3>Multi-Language Support (20+)</h3>
+          <p>Auto-detect customer language and respond in Hindi, Gujarati, Tamil, Marathi, Bengali, English, and 15+ more. Truly regional-first engagement.</p>
+          <div class="fc-badge">20+ Languages</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">🔄</div>
+          <h3>Real-Time CRM Sync via Webhooks</h3>
+          <p>Push every conversation, lead, and event to your CRM in real-time via webhooks. Native integrations with Zoho, Salesforce, HubSpot, Leadsquared & more.</p>
+          <div class="fc-badge">Bi-Directional Sync</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="fc-icon">☁️</div>
+          <h3>Official Meta Cloud API</h3>
+          <p>Powered by Meta's Cloud API — the most reliable, scalable, and policy-compliant way to access WhatsApp Business. No on-premise infrastructure needed.</p>
+          <div class="fc-badge">99.9% Uptime</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPLIT: FEATURE LIST + CHAT MOCKUP ===== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="split-section">
+
+        <!-- Left: Feature List -->
+        <div>
+          <div class="section-label">Message Types</div>
+          <h2 class="section-title">Rich, Interactive<br/>Conversations at Scale</h2>
+          <p class="section-subtitle" style="margin-bottom:36px;">Go beyond plain text. Deliver rich media experiences that drive action — right inside WhatsApp.</p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Automated Replies</h4>
+                <p>Instantly respond to FAQs, greetings, and out-of-office hours using intelligent keyword triggers and NLP.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Button Templates</h4>
+                <p>Send CTA and quick-reply buttons in approved HSM templates — perfect for confirmations, demos, and upsells.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Quick Replies</h4>
+                <p>Let customers reply with a single tap. Reduce friction and collect structured responses effortlessly.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Interactive Lists</h4>
+                <p>Display up to 10 options in a beautiful scrollable list menu — ideal for product categories, FAQs, and support menus.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Media Messages</h4>
+                <p>Share images, PDFs, videos, and audio directly in chat. Perfect for catalogues, lab reports, invoices, and demos.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="check">✓</div>
+              <div class="text">
+                <h4>Location Messages</h4>
+                <p>Share store locations, delivery addresses, or service centres with a live map pin — simplify last-mile communication.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: WhatsApp Chat Mockup -->
+        <div>
+          <div class="wa-mockup">
+            <div class="wa-header">
+              <div class="wa-avatar">🏢</div>
+              <div class="wa-info">
+                <h4>Target Advertising</h4>
+                <span>Business Account · Online</span>
+              </div>
+              <div class="wa-tick">✓ Verified</div>
+            </div>
+            <div class="wa-body">
+
+              <div class="wa-msg incoming">
+                👋 Hi! Welcome to <strong>Target Advertising</strong>.<br/>How can I help you today?
+                <div class="wa-quick-btns">
+                  <div class="wa-quick-btn">📲 Book Demo</div>
+                  <div class="wa-quick-btn">💰 Pricing</div>
+                  <div class="wa-quick-btn">🔧 Support</div>
+                </div>
+                <div class="msg-time">10:02 AM</div>
+              </div>
+
+              <div class="wa-msg outgoing">
+                I want to know about WhatsApp API pricing.
+                <div class="msg-time">10:03 AM ✓✓</div>
+              </div>
+
+              <div class="wa-msg incoming">
+                Great choice! 🎉 Our WhatsApp Business API plans start from ₹2,499/month and include:
+                <br/><br/>
+                ✅ Official Meta Cloud API<br/>
+                ✅ Green Tick Verification<br/>
+                ✅ Unlimited Broadcasts<br/>
+                ✅ 24/7 Automation<br/><br/>
+                Want to book a free demo call?
+                <div class="wa-quick-btns">
+                  <div class="wa-quick-btn">📅 Yes, Book Demo</div>
+                  <div class="wa-quick-btn">📞 Call Us</div>
+                </div>
+                <div class="msg-time">10:03 AM</div>
+              </div>
+
+              <div class="wa-msg outgoing">
+                Yes! Book demo please.
+                <div class="msg-time">10:04 AM ✓✓</div>
+              </div>
+
+              <div class="wa-msg incoming">
+                ✅ Demo booked! Our team will call you within <strong>30 minutes</strong>.<br/><br/>📍 <em>Surat, Gujarat</em><br/>📞 +91 93747 15384<br/>📧 info@targetad.in
+                <div class="msg-time">10:04 AM</div>
+              </div>
+
+            </div>
+          </div>
+          <p style="text-align:center; color:var(--gray); font-size:12px; margin-top:12px;">💬 Live WhatsApp Business API conversation — real-time automation in action</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section>
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Simple Onboarding</div>
+        <h2 class="section-title">Go Live in <span style="color:var(--yellow)">4 Simple Steps</span></h2>
+        <p class="section-subtitle">From sign-up to your first automated WhatsApp message in as little as 48 hours.</p>
+      </div>
+
+      <div class="steps-grid-wa">
+
+        <div class="step-wa">
+          <div class="step-num-wa">1</div>
+          <h3>Get API Access</h3>
+          <p>Share your business details with our team. We handle Meta Business Manager setup, account verification, and API credentials.</p>
+        </div>
+
+        <div class="step-wa">
+          <div class="step-num-wa">2</div>
+          <h3>Connect Your Business Number</h3>
+          <p>Port your existing business number or get a new one. We configure the WhatsApp Business Account and link it to the Meta Cloud API.</p>
+        </div>
+
+        <div class="step-wa">
+          <div class="step-num-wa">3</div>
+          <h3>Build Automated Flows</h3>
+          <p>Use our no-code flow builder to design chatbot conversations, approval message templates, and broadcast campaigns in minutes.</p>
+        </div>
+
+        <div class="step-wa">
+          <div class="step-num-wa">4</div>
+          <h3>Go Live & Scale</h3>
+          <p>Launch with confidence. Monitor real-time analytics, A/B test messages, and scale to millions of conversations per month.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USE CASES BY INDUSTRY ===== -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Industry Solutions</div>
+        <h2 class="section-title">Use Cases Across Every <span style="color:var(--yellow)">Industry</span></h2>
+        <p class="section-subtitle">WhatsApp Business API powers customer communication across diverse sectors. Find your industry below.</p>
+      </div>
+
+      <div class="tabs-wrapper">
+        <div class="tabs-nav" id="industryTabs">
+          <button class="tab-btn active" data-tab="ecommerce">🛍️ E-Commerce</button>
+          <button class="tab-btn" data-tab="healthcare">🏥 Healthcare</button>
+          <button class="tab-btn" data-tab="realestate">🏠 Real Estate</button>
+          <button class="tab-btn" data-tab="bfsi">🏦 BFSI</button>
+          <button class="tab-btn" data-tab="education">🎓 Education</button>
+        </div>
+
+        <!-- E-Commerce -->
+        <div class="tab-content active" id="tab-ecommerce">
+          <div class="usecase-grid">
+            <div class="usecase-left">
+              <h3>E-Commerce & Retail</h3>
+              <p>Drive more sales, reduce COD returns, and delight customers with instant order updates — all over WhatsApp.</p>
+              <div class="usecase-items">
+                <div class="usecase-item">
+                  <div class="ui-icon">🛒</div>
+                  <div class="ui-text">
+                    <h4>Abandoned Cart Recovery</h4>
+                    <p>Auto-send personalised reminders to customers who left without buying. Recover up to 25% of abandoned carts.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📦</div>
+                  <div class="ui-text">
+                    <h4>Real-Time Order Updates</h4>
+                    <p>Dispatch, out-for-delivery, and delivery confirmation alerts — triggered automatically from your OMS.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">💵</div>
+                  <div class="ui-text">
+                    <h4>COD Order Verification</h4>
+                    <p>Send interactive buttons to confirm or cancel COD orders before dispatch — cut RTO rates by 40%.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">⭐</div>
+                  <div class="ui-text">
+                    <h4>Post-Delivery Review Requests</h4>
+                    <p>Automatically ask for product ratings and Google reviews after delivery — boost your brand reputation.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="usecase-right">
+              <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:16px;">📊 E-Commerce Impact</div>
+              <div class="uc-metric"><span class="uc-label">Cart Recovery Rate</span><span class="uc-value">Up to 25%</span></div>
+              <div class="uc-metric"><span class="uc-label">RTO Reduction</span><span class="uc-value">Up to 40%</span></div>
+              <div class="uc-metric"><span class="uc-label">Message Open Rate</span><span class="uc-value">98%</span></div>
+              <div class="uc-metric"><span class="uc-label">Customer Satisfaction</span><span class="uc-value">+42% CSAT</span></div>
+              <div class="uc-metric"><span class="uc-label">Response Time</span><span class="uc-value">&lt; 3 seconds</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Healthcare -->
+        <div class="tab-content" id="tab-healthcare">
+          <div class="usecase-grid">
+            <div class="usecase-left">
+              <h3>Healthcare & Clinics</h3>
+              <p>Automate patient communication, reduce no-shows, and deliver lab reports securely over WhatsApp.</p>
+              <div class="usecase-items">
+                <div class="usecase-item">
+                  <div class="ui-icon">📅</div>
+                  <div class="ui-text">
+                    <h4>Appointment Booking & Reminders</h4>
+                    <p>Let patients book, reschedule, or cancel appointments over WhatsApp. Auto-remind 24h before.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">🧪</div>
+                  <div class="ui-text">
+                    <h4>Lab Report Delivery</h4>
+                    <p>Securely send PDF lab reports directly to patients on WhatsApp — fast, paperless, and HIPAA-aware.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">💊</div>
+                  <div class="ui-text">
+                    <h4>Medication Reminders</h4>
+                    <p>Send personalised daily medication or follow-up reminders to improve patient compliance and outcomes.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">🩺</div>
+                  <div class="ui-text">
+                    <h4>Teleconsultation Links</h4>
+                    <p>Auto-share video consultation links, prescriptions, and discharge summaries directly on WhatsApp.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="usecase-right">
+              <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:16px;">📊 Healthcare Impact</div>
+              <div class="uc-metric"><span class="uc-label">Appointment No-Show Reduction</span><span class="uc-value">35% Drop</span></div>
+              <div class="uc-metric"><span class="uc-label">Patient Engagement</span><span class="uc-value">3× Higher</span></div>
+              <div class="uc-metric"><span class="uc-label">Report Delivery Time</span><span class="uc-value">&lt; 60 Seconds</span></div>
+              <div class="uc-metric"><span class="uc-label">Staff Time Saved</span><span class="uc-value">40%</span></div>
+              <div class="uc-metric"><span class="uc-label">Patient Satisfaction</span><span class="uc-value">+55% NPS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Estate -->
+        <div class="tab-content" id="tab-realestate">
+          <div class="usecase-grid">
+            <div class="usecase-left">
+              <h3>Real Estate & Builders</h3>
+              <p>Qualify leads faster, schedule site visits, and nurture property inquiries — all automated on WhatsApp.</p>
+              <div class="usecase-items">
+                <div class="usecase-item">
+                  <div class="ui-icon">🏘️</div>
+                  <div class="ui-text">
+                    <h4>Automated Lead Qualification</h4>
+                    <p>Auto-ask budget, location preference, and timeline via WhatsApp chatbot. Only connect hot leads to agents.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📍</div>
+                  <div class="ui-text">
+                    <h4>Site Visit Scheduling</h4>
+                    <p>Send property images, location pins, and site visit slots instantly. Confirm bookings with a single tap.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📄</div>
+                  <div class="ui-text">
+                    <h4>Brochure & Floor Plan Delivery</h4>
+                    <p>Instantly send high-resolution PDFs, floor plans, and virtual tour links to interested prospects.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">🔔</div>
+                  <div class="ui-text">
+                    <h4>New Launch Announcements</h4>
+                    <p>Broadcast new project launches, price drops, and limited-time offers to your entire lead database at once.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="usecase-right">
+              <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:16px;">📊 Real Estate Impact</div>
+              <div class="uc-metric"><span class="uc-label">Lead Response Time</span><span class="uc-value">&lt; 1 Minute</span></div>
+              <div class="uc-metric"><span class="uc-label">Site Visit Conversions</span><span class="uc-value">+30%</span></div>
+              <div class="uc-metric"><span class="uc-label">Agent Productivity</span><span class="uc-value">2× Higher</span></div>
+              <div class="uc-metric"><span class="uc-label">Lead Qualification Rate</span><span class="uc-value">60% Faster</span></div>
+              <div class="uc-metric"><span class="uc-label">Broadcast Open Rate</span><span class="uc-value">96%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BFSI -->
+        <div class="tab-content" id="tab-bfsi">
+          <div class="usecase-grid">
+            <div class="usecase-left">
+              <h3>Banking, Financial Services & Insurance</h3>
+              <p>Deliver secure OTPs, loan updates, and KYC workflows at scale — with full WhatsApp compliance.</p>
+              <div class="usecase-items">
+                <div class="usecase-item">
+                  <div class="ui-icon">🔐</div>
+                  <div class="ui-text">
+                    <h4>OTP & Transaction Alerts</h4>
+                    <p>Send time-sensitive OTPs and payment alerts via WhatsApp — 10× higher open rate than SMS OTPs.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">💳</div>
+                  <div class="ui-text">
+                    <h4>Loan Status & EMI Reminders</h4>
+                    <p>Automate EMI due date reminders, loan approval notifications, and statement delivery on WhatsApp.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📝</div>
+                  <div class="ui-text">
+                    <h4>KYC Document Collection</h4>
+                    <p>Request and receive Aadhaar, PAN, and other KYC documents securely via WhatsApp flows — paperless onboarding.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📊</div>
+                  <div class="ui-text">
+                    <h4>Policy Renewal Alerts</h4>
+                    <p>Auto-remind insurance customers 30, 15, and 7 days before policy expiry — reduce lapse rates dramatically.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="usecase-right">
+              <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:16px;">📊 BFSI Impact</div>
+              <div class="uc-metric"><span class="uc-label">OTP Delivery Rate</span><span class="uc-value">99.5%</span></div>
+              <div class="uc-metric"><span class="uc-label">EMI Default Reduction</span><span class="uc-value">28%</span></div>
+              <div class="uc-metric"><span class="uc-label">KYC Completion Time</span><span class="uc-value">70% Faster</span></div>
+              <div class="uc-metric"><span class="uc-label">Policy Renewal Rate</span><span class="uc-value">+45%</span></div>
+              <div class="uc-metric"><span class="uc-label">Customer Satisfaction</span><span class="uc-value">+38% CSAT</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="tab-content" id="tab-education">
+          <div class="usecase-grid">
+            <div class="usecase-left">
+              <h3>Education & EdTech</h3>
+              <p>Engage students, parents, and prospects at every stage of the academic journey — from admission to alumni.</p>
+              <div class="usecase-items">
+                <div class="usecase-item">
+                  <div class="ui-icon">🎓</div>
+                  <div class="ui-text">
+                    <h4>Admission Enquiry Automation</h4>
+                    <p>Auto-answer admission FAQs, share brochures, and book counsellor sessions — handle 1000s of enquiries simultaneously.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">💰</div>
+                  <div class="ui-text">
+                    <h4>Fee Payment Reminders</h4>
+                    <p>Send timely fee due reminders to students and parents with payment links directly in the WhatsApp message.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📚</div>
+                  <div class="ui-text">
+                    <h4>Class & Exam Notifications</h4>
+                    <p>Broadcast timetable changes, exam schedules, and holiday announcements to all students instantly.</p>
+                  </div>
+                </div>
+                <div class="usecase-item">
+                  <div class="ui-icon">📜</div>
+                  <div class="ui-text">
+                    <h4>Certificate & Result Delivery</h4>
+                    <p>Deliver digital marksheets, certificates, and hall tickets to students directly over WhatsApp — zero printing cost.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="usecase-right">
+              <div style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:16px;">📊 Education Impact</div>
+              <div class="uc-metric"><span class="uc-label">Enquiry Response Time</span><span class="uc-value">Instant</span></div>
+              <div class="uc-metric"><span class="uc-label">Fee Collection Efficiency</span><span class="uc-value">+50%</span></div>
+              <div class="uc-metric"><span class="uc-label">Parent Engagement</span><span class="uc-value">4× Higher</span></div>
+              <div class="uc-metric"><span class="uc-label">Administrative Time Saved</span><span class="uc-value">60%</span></div>
+              <div class="uc-metric"><span class="uc-label">Message Open Rate</span><span class="uc-value">97%</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section>
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Common Questions</div>
+        <h2 class="section-title">Frequently Asked <span style="color:var(--yellow)">Questions</span></h2>
+        <p class="section-subtitle">Everything you need to know about WhatsApp Business API — answered.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            Is WhatsApp Business API compliant with TRAI regulations in India?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            Yes. WhatsApp Business API operates under Meta's global messaging policies and is fully compliant with Indian telecom regulations. Unlike traditional SMS/bulk SMS governed by TRAI's DLT framework, WhatsApp API uses opt-in consent from users — meaning you can only message customers who have explicitly agreed to receive messages from your business. This opt-in model is TRAI-friendly and far more effective than DLT-registered SMS templates, as it ensures higher deliverability and zero risk of regulatory penalties.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            How do I get the official WhatsApp Green Tick verification?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            The WhatsApp Green Tick (Official Business Account badge) is granted by Meta to notable businesses. As a Meta Authorised Business Solution Provider (BSP), Target Advertising guides you through the entire Green Tick application process. Requirements include: a verified Meta Business Manager account, a business that meets Meta's eligibility criteria (typically with notable media presence, 500+ followers on social, or a recognisable brand), and consistent messaging policy adherence. We handle the application, documentation, and follow-up with Meta on your behalf. Approval typically takes 7–21 business days.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            What is the pricing model for WhatsApp Business API?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            WhatsApp Business API uses a conversation-based pricing model by Meta. Each "conversation" is a 24-hour messaging window between your business and a customer. There are two types: (1) Business-initiated conversations — where you send the first message (e.g., notifications, campaigns) using pre-approved HSM templates; and (2) User-initiated conversations — where the customer messages you first, and you have a free 24-hour window to reply freely. Rates vary by country and conversation type. In addition to Meta's per-conversation charges, Target Advertising offers platform subscription plans starting from ₹2,499/month that include API access, chatbot builder, shared inbox, analytics, and dedicated support. Contact us for a custom quote.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            What is the difference between WhatsApp Business App and WhatsApp Business API?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            WhatsApp Business App is a free app designed for small businesses — it supports a single device, manual messaging, up to 5 linked devices, and basic catalog features. It has no automation capabilities, no bulk broadcasting beyond broadcast lists (limited to 256 contacts who've saved your number), and no CRM integration. WhatsApp Business API, on the other hand, is built for medium and large enterprises. It supports unlimited concurrent conversations, full chatbot automation, approved broadcast campaigns to unlimited opted-in contacts, shared team inbox with multiple agents, real-time CRM integration, and enterprise analytics. The API requires a BSP like Target Advertising to onboard and manage — there's no consumer app interface.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            How long does it take to go live with WhatsApp Business API?
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-answer">
+            With Target Advertising as your BSP, the typical onboarding timeline is 24–72 hours for most businesses. Here's the breakdown: Day 1 — Share your business documents, Meta Business Manager access, and business phone number. We set up your WhatsApp Business Account (WABA) and submit API credentials. Day 1–2 — Meta reviews and approves the WABA (usually within hours). We configure your chatbot flows, HSM templates, and CRM integrations. Day 2–3 — We test your automation, run quality checks, and hand over the live dashboard. For Green Tick verification, additional time (7–21 days) may be required as it's reviewed directly by Meta.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA SECTION ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="section-label" style="justify-content:center;">Get Started Today</div>
+      <h2>Start with WhatsApp Business API Today</h2>
+      <p>Join hundreds of Indian businesses using Target Advertising's WhatsApp API platform to automate customer conversations, boost sales, and deliver 5-star support — 24/7.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20get%20started%20with%20WhatsApp%20Business%20API" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">📲 Start on WhatsApp</a>
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary btn-lg">📅 Book Free Demo</a>
+        <a href="mailto:info@targetad.in" class="btn btn-ghost btn-lg">📧 Email Us</a>
+      </div>
+      <div style="margin-top:36px; display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--gray);font-size:13px;"><span style="color:#22c55e;font-size:16px;">✓</span> No setup fee for first month</div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--gray);font-size:13px;"><span style="color:#22c55e;font-size:16px;">✓</span> Dedicated onboarding manager</div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--gray);font-size:13px;"><span style="color:#22c55e;font-size:16px;">✓</span> Live in 48 hours guaranteed</div>
+        <div style="display:flex;align-items:center;gap:8px;color:var(--gray);font-size:13px;"><span style="color:#22c55e;font-size:16px;">✓</span> Meta BSP verified partner</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // ===== INDUSTRY TABS =====
+  const tabBtns = document.querySelectorAll('#industryTabs .tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      // Deactivate all
+      tabBtns.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      // Activate clicked
+      btn.classList.add('active');
+      const el = document.getElementById('tab-' + target);
+      if (el) el.classList.add('active');
+    });
+  });
+
+  // ===== FAQ ACCORDION =====
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    // Toggle clicked
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ===== ACTIVE NAV LINK =====
+  document.querySelectorAll('.dropdown-menu a').forEach(a => {
+    if (a.href === window.location.href) a.classList.add('active');
+  });
+</script>
+</body>
+</html>

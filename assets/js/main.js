@@ -1,0 +1,303 @@
+// =============================================
+// TARGET ADVERTISING — Global JavaScript
+// =============================================
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ===== TARGET INTRO PRELOADER (Fast Corporate ~1.4s) =====
+  const preloader = document.getElementById('target-preloader');
+  if (preloader) {
+    const dismissPreloader = () => {
+      if (!preloader.classList.contains('hide')) {
+        preloader.classList.add('hide');
+        setTimeout(() => preloader.remove(), 380);
+      }
+    };
+    setTimeout(dismissPreloader, 1100);
+    preloader.addEventListener('click', dismissPreloader);
+  }
+
+  // ===== NAVBAR SCROLL EFFECT =====
+  const navbar = document.querySelector('.navbar');
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+  }
+
+  // ===== MOBILE HAMBURGER MENU =====
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  // ===== ACTIVE NAV LINK =====
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a, .dropdown-menu a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
+      link.classList.add('active');
+    }
+  });
+
+  // ===== FAQ ACCORDION =====
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const item = question.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(fi => fi.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ===== TABS =====
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      const container = btn.closest('.tabs-wrapper');
+      if (!container) return;
+
+      container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      const targetEl = container.querySelector(`#${target}`);
+      if (targetEl) targetEl.classList.add('active');
+    });
+  });
+
+  // ===== COUNTER ANIMATION =====
+  function animateCounter(el) {
+    const target = parseFloat(el.dataset.target || el.textContent.replace(/[^0-9.]/g, ''));
+    const suffix = el.dataset.suffix || el.textContent.replace(/[0-9.]/g, '').trim();
+    const duration = 2000;
+    const step = 16;
+    const steps = duration / step;
+    const increment = target / steps;
+    let current = 0;
+    const isDecimal = target % 1 !== 0;
+
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+    }, step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = 'true';
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+  // ===== SCROLL REVEAL ANIMATION (Safe, never leaves content invisible) =====
+  const revealEls = document.querySelectorAll('.card, .step, .feature-item, .integration-card, .section-header');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '80px 0px 80px 0px' });
+
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 1.15) {
+      el.classList.add('revealed');
+    } else {
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    }
+  });
+
+  // Fallback so no element ever stays hidden on fast jumps or automated checks
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.revealed)').forEach(el => el.classList.add('revealed'));
+  }, 600);
+
+  // ===== CHAT DEMO ANIMATION =====
+  const chatDemo = document.querySelector('.chat-demo-animated');
+  if (chatDemo) {
+    const messages = chatDemo.querySelectorAll('.chat-bubble');
+    messages.forEach((msg, i) => {
+      msg.style.opacity = '0';
+      msg.style.transform = 'translateY(12px)';
+      setTimeout(() => {
+        msg.style.transition = 'all 0.5s ease';
+        msg.style.opacity = '1';
+        msg.style.transform = 'translateY(0)';
+      }, i * 800 + 500);
+    });
+  }
+
+  // ===== WHATSAPP FLOATING BUTTON =====
+  const waFloat = document.querySelector('.wa-float');
+  if (waFloat) {
+    setTimeout(() => waFloat.classList.add('visible'), 2000);
+  }
+
+  // ===== SMOOTH SCROLL =====
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== OMNI WORKSPACE PREVIEW TABS =====
+  document.querySelectorAll('.omni-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.omni || btn.dataset.omniTab;
+      const shell = btn.closest('.omni-shell');
+      if (!shell) return;
+      shell.querySelectorAll('.omni-tab-btn').forEach(b => b.classList.remove('active'));
+      shell.querySelectorAll('.omni-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const panel = shell.querySelector('#' + targetId);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // ===== INQUIRY FORM + SECURITY VERIFICATION =====
+  const inqForm = document.getElementById('targetInquiryForm');
+  const captchaCodeEl = document.getElementById('captchaCode');
+  const refreshCaptchaBtn = document.getElementById('refreshCaptcha');
+  const inqFeedback = document.getElementById('inqFeedback');
+
+  if (inqForm && captchaCodeEl) {
+    const genCode = () => String(Math.floor(100000 + Math.random() * 900000));
+    captchaCodeEl.textContent = genCode();
+
+    if (refreshCaptchaBtn) {
+      refreshCaptchaBtn.addEventListener('click', () => {
+        captchaCodeEl.textContent = genCode();
+      });
+    }
+
+    inqForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const company = document.getElementById('inqCompany').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const service = document.getElementById('inqService').value;
+      const msg = document.getElementById('inqMsg').value.trim();
+      const codeInput = document.getElementById('inqCaptcha').value.trim();
+
+      if (!name || !email || !phone || !msg) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please fill in all required (*) fields.';
+        return;
+      }
+
+      if (codeInput !== captchaCodeEl.textContent.trim()) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Security verification numbers do not match. Please try again.';
+        return;
+      }
+
+      inqFeedback.className = 'form-feedback success';
+      inqFeedback.textContent = 'Thank you! Redirecting your inquiry to Target Advertising WhatsApp...';
+
+      const waText = encodeURIComponent(
+        `New Website Inquiry:\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\nPhone: ${phone}\nService: ${service}\nRequirements: ${msg}`
+      );
+      window.open(`https://wa.me/919374715384?text=${waText}`, '_blank', 'noopener');
+      inqForm.reset();
+      captchaCodeEl.textContent = genCode();
+    });
+  }
+
+});
+
+// ===== CSS for reveal & WhatsApp float (injected) =====
+const style = document.createElement('style');
+style.textContent = `
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    left: 24px;
+    width: 56px;
+    height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    z-index: 999;
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-decoration: none;
+  }
+  .wa-float.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .wa-float:hover {
+    background: #1DB954;
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.5);
+  }
+  .wa-float::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(37,211,102,0.3);
+    animation: waPulse 2s infinite;
+  }
+  @keyframes waPulse {
+    0%  { transform: scale(1); opacity: 1; }
+    100%{ transform: scale(1.5); opacity: 0; }
+  }
+`;
+document.head.appendChild(style);

@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCS Business Messaging | Target Advertising</title>
+  <meta name="description" content="Upgrade from plain SMS to rich, interactive RCS Business Messaging. Google-Verified sender, rich media cards, carousels, action buttons, and 100% SMS fallback. Trusted by Indian enterprises." />
+  <meta name="keywords" content="RCS messaging, RCS business messaging, Google RCS, rich communication services, RCS API India, interactive SMS, branded messaging, Target Advertising" />
+  <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ── RCS Page Specific Styles ── */
+
+    /* Hero */
+    .rcs-hero {
+      background: linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 60%, #FFFFFF 100%);
+      padding: 140px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .rcs-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(36, 99, 235,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(66,133,244,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .rcs-hero .container { position: relative; z-index: 1; }
+
+    .rcs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(66,133,244,0.15);
+      border: 1px solid rgba(66,133,244,0.4);
+      color: #4285f4;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+    .rcs-badge .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4285f4;
+      animation: pulse-blue 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse-blue {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .rcs-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      color: #172B4D;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .rcs-hero h1 span { color: #2463EB; }
+
+    .rcs-hero p.sub {
+      font-size: 1.1rem;
+      color: #64748B;
+      max-width: 680px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .trust-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .trust-metric {
+      background: rgba(23, 43, 77, 0.08);
+      border: 1px solid rgba(23, 43, 77, 0.08);
+      border-radius: 12px;
+      padding: 14px 24px;
+      text-align: center;
+      min-width: 130px;
+    }
+    .trust-metric .tm-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #2463EB;
+      display: block;
+    }
+    .trust-metric .tm-label {
+      font-size: 0.75rem;
+      color: #64748B;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    /* ── Comparison Table ── */
+    .comparison-section {
+      padding: 90px 0;
+      background: #F8FAFC;
+    }
+    .comparison-section .section-title { text-align: center; margin-bottom: 12px; }
+    .comparison-section .section-sub { text-align: center; color: #64748B; max-width: 580px; margin: 0 auto 48px; font-size: 1rem; line-height: 1.6; }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(23, 43, 77, 0.08);
+    }
+    .comparison-table thead tr {
+      background: #F7F9FC;
+    }
+    .comparison-table thead th {
+      padding: 20px 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #172B4D;
+      text-align: center;
+    }
+    .comparison-table thead th:first-child { text-align: left; }
+    .comparison-table thead th.rcs-col {
+      background: rgba(36, 99, 235,0.12);
+      color: #2463EB;
+    }
+    .comparison-table tbody tr {
+      border-top: 1px solid rgba(23, 43, 77, 0.08);
+      transition: background 0.2s;
+    }
+    .comparison-table tbody tr:hover { background: rgba(23, 43, 77, 0.08); }
+    .comparison-table tbody td {
+      padding: 16px 28px;
+      font-size: 0.93rem;
+      color: #334155;
+      text-align: center;
+    }
+    .comparison-table tbody td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: #172B4D;
+    }
+    .check-yes {
+      color: #3fb950;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .check-no {
+      color: #f85149;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .check-na { color: #64748B; font-size: 0.85rem; }
+
+    /* ── Core Features ── */
+    .features-section {
+      padding: 90px 0;
+      background: #F7F9FC;
+    }
+    .features-section .section-title { text-align: center; margin-bottom: 12px; }
+    .features-section .section-sub { text-align: center; color: #64748B; max-width: 580px; margin: 0 auto 52px; font-size: 1rem; line-height: 1.6; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #F8FAFC;
+      border: 1px solid rgba(23, 43, 77, 0.08);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2463EB, #1E40AF);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover { border-color: rgba(36, 99, 235,0.3); transform: translateY(-4px); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 54px; height: 54px;
+      border-radius: 14px;
+      background: rgba(36, 99, 235,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #172B4D;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 0.88rem;
+      color: #64748B;
+      line-height: 1.65;
+    }
+
+    /* ── Stats ── */
+    .stats-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #F7F9FC 0%, #EEF5FF 100%);
+    }
+    .stats-section .section-title { text-align: center; margin-bottom: 12px; }
+    .stats-section .section-sub { text-align: center; color: #64748B; max-width: 540px; margin: 0 auto 52px; font-size: 1rem; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .stat-box {
+      background: rgba(23, 43, 77, 0.08);
+      border: 1px solid rgba(36, 99, 235,0.2);
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-box:hover { transform: translateY(-4px); border-color: rgba(36, 99, 235,0.5); }
+    .stat-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2463EB, #1E40AF);
+    }
+    .stat-box .stat-val {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #2463EB;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-box .stat-label {
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .stat-box .stat-desc {
+      font-size: 0.78rem;
+      color: #64748B;
+      margin-top: 6px;
+    }
+
+    /* ── Use Cases ── */
+    .usecases-section {
+      padding: 90px 0;
+      background: #F8FAFC;
+    }
+    .usecases-section .section-title { text-align: center; margin-bottom: 12px; }
+    .usecases-section .section-sub { text-align: center; color: #64748B; max-width: 580px; margin: 0 auto 48px; }
+
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .tab-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(23, 43, 77, 0.08);
+      color: #64748B;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: #2463EB;
+      border-color: #2463EB;
+      color: #FFFFFF;
+    }
+
+    .tab-panels { position: relative; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .usecase-card {
+      background: #F7F9FC;
+      border: 1px solid rgba(23, 43, 77, 0.08);
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 700px) {
+      .usecase-card { grid-template-columns: 1fr; gap: 28px; }
+    }
+    .usecase-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #172B4D;
+      margin-bottom: 14px;
+    }
+    .usecase-info p {
+      font-size: 0.93rem;
+      color: #64748B;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .usecase-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .usecase-tag {
+      background: rgba(36, 99, 235,0.12);
+      color: #2463EB;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(36, 99, 235,0.25);
+    }
+
+    .rcs-phone-mockup {
+      background: #F8FAFC;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 20px 16px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .rcs-phone-mockup .phone-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(23, 43, 77, 0.08);
+    }
+    .phone-brand-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2463EB, #1E40AF);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .phone-brand-name { font-size: 0.82rem; font-weight: 700; color: #172B4D; }
+    .phone-verified { font-size: 0.7rem; color: #4285f4; display: flex; align-items: center; gap: 3px; }
+
+    .rcs-msg-bubble {
+      background: #F7F9FC;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid rgba(23, 43, 77, 0.08);
+    }
+    .rcs-msg-img {
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(135deg, #1a2744, #2d1b4e);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .rcs-msg-body { padding: 12px; }
+    .rcs-msg-body .msg-title { font-size: 0.82rem; font-weight: 700; color: #172B4D; margin-bottom: 4px; }
+    .rcs-msg-body .msg-desc { font-size: 0.72rem; color: #64748B; line-height: 1.5; }
+    .rcs-btn-row { display: flex; gap: 6px; padding: 0 12px 12px; }
+    .rcs-bubble-btn {
+      flex: 1;
+      text-align: center;
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid rgba(36, 99, 235,0.4);
+      color: #2463EB;
+      background: rgba(36, 99, 235,0.08);
+      cursor: pointer;
+    }
+
+    /* ── How It Works ── */
+    .how-section {
+      padding: 90px 0;
+      background: #F7F9FC;
+    }
+    .how-section .section-title { text-align: center; margin-bottom: 12px; }
+    .how-section .section-sub { text-align: center; color: #64748B; max-width: 560px; margin: 0 auto 56px; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(36, 99, 235,0.3), rgba(36, 99, 235,0.3), transparent);
+      pointer-events: none;
+    }
+    @media (max-width: 700px) {
+      .steps-grid::before { display: none; }
+      .steps-grid { gap: 20px; }
+    }
+
+    .step-card {
+      text-align: center;
+      padding: 32px 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2463EB, #1E40AF);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 24px rgba(36, 99, 235,0.3);
+    }
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: #172B4D; margin-bottom: 10px; }
+    .step-card p { font-size: 0.85rem; color: #64748B; line-height: 1.6; }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 90px 0;
+      background: #F8FAFC;
+    }
+    .faq-section .section-title { text-align: center; margin-bottom: 12px; }
+    .faq-section .section-sub { text-align: center; color: #64748B; max-width: 540px; margin: 0 auto 52px; }
+
+    .faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: #F7F9FC;
+      border: 1px solid rgba(23, 43, 77, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #172B4D;
+      transition: color 0.2s;
+      user-select: none;
+    }
+    .faq-question:hover { color: #2463EB; }
+    .faq-question .faq-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(36, 99, 235,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: #2463EB;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-question .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 0.88rem;
+      color: #64748B;
+      line-height: 1.7;
+      border-top: 1px solid rgba(23, 43, 77, 0.08);
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ── CTA Section ── */
+    .rcs-cta {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #F7F9FC 0%, #EEF5FF 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .rcs-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(36, 99, 235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .rcs-cta .container { position: relative; z-index: 1; }
+    .rcs-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: #172B4D; margin-bottom: 16px; }
+    .rcs-cta h2 span { color: #2463EB; }
+    .rcs-cta p { font-size: 1.05rem; color: #64748B; max-width: 580px; margin: 0 auto 36px; line-height: 1.65; }
+    .rcs-cta .cta-buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    /* ── Shared helpers ── */
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; color: #172B4D; margin-bottom: 0; }
+    .section-title span { color: #2463EB; }
+    .yellow { color: #2463EB; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(36, 99, 235,0.5);
+      color: #2463EB;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(36, 99, 235,0.1); border-color: #2463EB; }
+
+    @media (max-width: 540px) {
+      .comparison-table thead th, .comparison-table tbody td { padding: 12px 14px; font-size: 0.82rem; }
+      .usecase-card { padding: 24px; }
+      .step-card { padding: 24px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-section">Products</div>
+  <a href="products.html">🏪 All Products</a><a href="whatsapp-chatbot.html">💬 WhatsApp Business API</a><a href="rcs-messaging.html">📡 RCS Messaging</a><a href="bulk-sms-gateway.html">📩 Bulk SMS Gateway</a><a href="smart-voice-ivr.html">📞 Smart Voice IVR</a><a href="voice-solutions.html">🎙️ Voice Solutions</a>
+  <div class="mobile-section">Company</div>
+  <a href="integrations.html">🔗 Integrations</a><a href="index.html#about">ℹ️ About Us</a><a href="index.html#contact">📧 Contact</a>
+  <div style="padding:16px;"><a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;">📲 Book a Demo on WhatsApp</a></div>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="rcs-hero" style="text-align:left;padding:120px 24px 80px;">
+  <div class="container">
+    <div class="split-section" style="gap:48px;align-items:center;">
+      <div>
+        <div class="rcs-badge"><span class="dot"></span> Google-Verified RCS Business Messaging</div>
+        <h1>Every Message. Every Customer.<br /><span>In Rich RCS.</span></h1>
+        <p class="sub" style="margin:0 0 28px;">
+          Upgrade plain SMS to a fully branded, rich interactive experience — delivered right inside
+          your customers' native Android inbox. No app download. No friction. Just results.
+        </p>
+
+        <div class="trust-metrics" style="justify-content:flex-start;margin-bottom:32px;">
+          <div class="trust-metric">
+            <span class="tm-val">3×</span>
+            <span class="tm-label">Higher CTR</span>
+          </div>
+          <div class="trust-metric">
+            <span class="tm-val">~98.2%</span>
+            <span class="tm-label">Read Rate</span>
+          </div>
+          <div class="trust-metric">
+            <span class="tm-val">&lt;&nbsp;2s</span>
+            <span class="tm-label">Delivery Time</span>
+          </div>
+          <div class="trust-metric">
+            <span class="tm-val">100%</span>
+            <span class="tm-label">SMS Fallback</span>
+          </div>
+        </div>
+
+        <div class="hero-ctas" style="justify-content:flex-start;">
+          <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20a%20free%20RCS%20demo" target="_blank" rel="noopener" class="btn btn-primary">📲 Get Free RCS Demo</a>
+          <a href="#how-it-works" class="btn-outline">🛠️ Try Visual Builder</a>
+        </div>
+      </div>
+
+      <!-- Right: Real-Time RCS Cockpit + Live Android Preview -->
+      <div>
+        <div class="device-mockup" style="border-color:rgba(36, 99, 235,0.28);">
+          <div class="device-header" style="justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div class="device-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span style="font-size:12.5px;font-weight:700;color:var(--white);margin-left:6px;">Real-Time RCS Cockpit</span>
+            </div>
+            <span class="tag tag-green">● Live</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+            <div class="highlight-box" style="padding:12px 14px;">
+              <div style="font-size:11px;color:var(--gray);">LIVE READ RATE</div>
+              <div style="font-size:1.35rem;font-weight:800;color:#2EA043;">98.2%</div>
+            </div>
+            <div class="highlight-box" style="padding:12px 14px;">
+              <div style="font-size:11px;color:var(--gray);">CTR MULTIPLIER</div>
+              <div style="font-size:1.35rem;font-weight:800;color:var(--yellow);">3.4× vs SMS</div>
+            </div>
+          </div>
+
+          <div class="rcs-phone-mockup" style="max-width:100%;margin:0;">
+            <div class="phone-top">
+              <div class="phone-brand-avatar">🎯</div>
+              <div>
+                <div class="phone-brand-name">Target Advertising</div>
+                <div class="phone-verified">✔ Google Verified Sender</div>
+              </div>
+            </div>
+            <div class="rcs-msg-bubble">
+              <div class="rcs-msg-img" style="height:82px;font-size:2rem;">🎬</div>
+              <div class="rcs-msg-body">
+                <div class="msg-title">Multimedia RCS @ 27 Paisa / Msg</div>
+                <div class="msg-desc">Send rich image/video cards to lakhs of buyers with Blue Tick &amp; instant lead capture.</div>
+              </div>
+              <div class="rcs-btn-row">
+                <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20send%20me%20RCS%20sample" target="_blank" rel="noopener" class="rcs-bubble-btn">📞 Call Now</a>
+                <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20RCS%20pricing" target="_blank" rel="noopener" class="rcs-bubble-btn">💬 Book Demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY RCS OVER SMS ══════════ -->
+<section class="comparison-section">
+  <div class="container">
+    <div class="split-section" style="margin-bottom:56px;">
+      <div>
+        <div class="section-label">Enterprise Architecture</div>
+        <h2 class="section-title" style="text-align:left;">Why Top Brands Are Replacing <span>SMS with RCS</span></h2>
+        <p class="section-sub" style="text-align:left;margin:0 0 20px;">
+          Traditional SMS is text-only, anonymous, and unbranded. RCS Business Messaging turns every conversation
+          into a branded, interactive, and measurable customer touchpoint inside Android's native Messages app.
+        </p>
+      </div>
+      <div>
+        <img src="assets/images/products/rcsment.png" alt="RCS Business Messaging Enterprise Architecture" style="width:100%;max-width:440px;margin:0 auto;border-radius:16px;border:1px solid var(--border);" loading="lazy" />
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Traditional SMS</th>
+            <th class="rcs-col">📡 RCS Business</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Brand Logo &amp; Name</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Google Verified Sender</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Rich Images &amp; Video</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Interactive Buttons</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Product Carousels</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Read Receipts</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Rich Analytics &amp; CTR</td>
+            <td><span class="check-no">✗</span></td>
+            <td><span class="check-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>App Download Required</td>
+            <td><span class="check-na">N/A</span></td>
+            <td><span class="check-yes">✗ None needed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CORE FEATURES ══════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Core <span>Features</span></h2>
+    <p class="section-sub">
+      Everything you need to deliver stunning, measurable, and conversion-driven RCS campaigns
+      at enterprise scale.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Google-Verified Sender</h3>
+        <p>
+          Your brand gets a verified checkmark and logo in every message — just like email verification,
+          but for SMS. Build instant trust with every delivery. Customers always know it's genuinely you.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🖼️</div>
+        <h3>Rich Media Cards</h3>
+        <p>
+          Send hi-res images, GIFs, and short videos inside the native messaging thread.
+          No link previews, no redirects — the media loads right in the conversation for maximum impact.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🎠</div>
+        <h3>Swipeable Carousels</h3>
+        <p>
+          Showcase multiple products, offers, or services in a horizontally swipeable carousel — all within
+          a single message. Perfect for retail flash sales, travel packages, and e-commerce promotions.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🖱️</div>
+        <h3>Action Buttons</h3>
+        <p>
+          Embed one-tap CTAs like "Buy Now", "Track Order", "Apply Now", or "Book Test Drive" directly
+          in the message. Reduce friction and increase conversions with instant, in-thread actions.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Rich Analytics</h3>
+        <p>
+          Track read rates, click-through rates, button interactions, and delivery status in real time.
+          Go beyond SMS delivery receipts and understand exactly how your audience engages.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Automatic SMS Fallback</h3>
+        <p>
+          Our smart detection engine automatically falls back to plain SMS when a recipient's device doesn't
+          support RCS — ensuring 100% reach without manual intervention or duplicate campaigns.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>API &amp; Campaign Integration</h3>
+        <p>
+          Plug RCS into your existing marketing stack via our REST API. Native integrations with
+          MoEngage, WebEngage, Salesforce Marketing Cloud, and more for seamless omni-channel orchestration.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PERFORMANCE STATS ══════════ -->
+<section class="stats-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Results That <span>Speak</span></h2>
+    <p class="section-sub">
+      Real performance metrics from RCS Business Messaging campaigns run on our platform.
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-val">3×</div>
+        <div class="stat-label">Higher CTR than SMS</div>
+        <div class="stat-desc">Average click-through rate improvement across retail and banking campaigns</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">~98.2%</div>
+        <div class="stat-label">Read Rate</div>
+        <div class="stat-desc">Near-perfect open rates vs. 20–30% for email marketing</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">&lt; 2s</div>
+        <div class="stat-label">Delivery Time</div>
+        <div class="stat-desc">Lightning-fast message delivery to Android devices across India</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">100%</div>
+        <div class="stat-label">SMS Fallback</div>
+        <div class="stat-desc">Guaranteed reach — every message delivered, regardless of RCS support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ USE CASES ══════════ -->
+<section class="usecases-section" id="use-cases">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Industry <span>Use Cases</span></h2>
+    <p class="section-sub">
+      RCS Business Messaging drives real outcomes across every vertical. See how industry leaders
+      are using it today.
+    </p>
+
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="retail">🛍️ Retail</button>
+      <button class="tab-btn" data-tab="banking">🏦 Banking</button>
+      <button class="tab-btn" data-tab="automotive">🚗 Automotive</button>
+      <button class="tab-btn" data-tab="ecommerce">📦 E-commerce</button>
+    </div>
+
+    <div class="tab-panels">
+
+      <!-- Retail -->
+      <div class="tab-panel active" id="tab-retail">
+        <div class="usecase-card">
+          <div class="usecase-info">
+            <h3>Flash Sale Carousels for Retail Brands</h3>
+            <p>
+              Send a swipeable product carousel during your next flash sale. Display up to 10 products
+              with images, prices, and "Shop Now" buttons — all within the native message thread.
+              Customers browse and buy without opening a browser or an app.
+            </p>
+            <p>
+              Retail brands using RCS carousels see up to <strong style="color:#2463EB;">4× higher engagement</strong> compared
+              to promotional SMS blasts, with significantly lower cart abandonment.
+            </p>
+            <div class="usecase-tags">
+              <span class="usecase-tag">Flash Sales</span>
+              <span class="usecase-tag">Product Carousels</span>
+              <span class="usecase-tag">Shop Now CTA</span>
+              <span class="usecase-tag">Festive Campaigns</span>
+            </div>
+          </div>
+          <div>
+            <div class="rcs-phone-mockup">
+              <div class="phone-top">
+                <div class="phone-brand-avatar">🛍️</div>
+                <div>
+                  <div class="phone-brand-name">FashionMart</div>
+                  <div class="phone-verified">✔ Google Verified</div>
+                </div>
+              </div>
+              <div class="rcs-msg-bubble">
+                <div class="rcs-msg-img">👗</div>
+                <div class="rcs-msg-body">
+                  <div class="msg-title">🔥 Flash Sale — Upto 60% OFF!</div>
+                  <div class="msg-desc">Diwali Collection ends in 4 hrs. Swipe to browse all deals.</div>
+                </div>
+                <div class="rcs-btn-row">
+                  <div class="rcs-bubble-btn">🛒 Shop Now</div>
+                  <div class="rcs-bubble-btn">👀 View All</div>
+                </div>
+              </div>
+              <div style="font-size:0.68rem;color:#64748B;text-align:center;margin-top:6px;">← Swipe for more products →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banking -->
+      <div class="tab-panel" id="tab-banking">
+        <div class="usecase-card">
+          <div class="usecase-info">
+            <h3>Pre-Approved Loan Offers with Apply CTA</h3>
+            <p>
+              Banks and NBFCs can deliver personalized pre-approved loan offers as rich RCS cards with
+              the loan amount, interest rate, EMI breakdown, and a one-tap "Apply Now" button — all in
+              the customer's inbox, no app required.
+            </p>
+            <p>
+              Financial services using RCS report <strong style="color:#2463EB;">2.5× higher lead conversion</strong> than
+              traditional SMS campaigns, thanks to the trust signal of Google Verification.
+            </p>
+            <div class="usecase-tags">
+              <span class="usecase-tag">Loan Offers</span>
+              <span class="usecase-tag">Apply Now Button</span>
+              <span class="usecase-tag">Pre-approved</span>
+              <span class="usecase-tag">KYC Notifications</span>
+            </div>
+          </div>
+          <div>
+            <div class="rcs-phone-mockup">
+              <div class="phone-top">
+                <div class="phone-brand-avatar">🏦</div>
+                <div>
+                  <div class="phone-brand-name">IndiaBank</div>
+                  <div class="phone-verified">✔ Google Verified</div>
+                </div>
+              </div>
+              <div class="rcs-msg-bubble">
+                <div class="rcs-msg-img">💰</div>
+                <div class="rcs-msg-body">
+                  <div class="msg-title">Pre-Approved ₹5L Loan @ 10.5%</div>
+                  <div class="msg-desc">EMI from ₹10,750/mo. Zero processing fee. Offer expires 30 Nov.</div>
+                </div>
+                <div class="rcs-btn-row">
+                  <div class="rcs-bubble-btn">✅ Apply Now</div>
+                  <div class="rcs-bubble-btn">📋 Details</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automotive -->
+      <div class="tab-panel" id="tab-automotive">
+        <div class="usecase-card">
+          <div class="usecase-info">
+            <h3>Book a Test Drive with One Tap</h3>
+            <p>
+              Automotive dealers and OEMs can send a rich RCS card with the car model image, key specs,
+              showroom location, and a "Book Test Drive" button that pre-fills a callback request.
+              Turn every message into a qualified sales lead.
+            </p>
+            <p>
+              Automotive brands see <strong style="color:#2463EB;">5× more test-drive bookings</strong> from RCS
+              campaigns than from traditional SMS or email outreach.
+            </p>
+            <div class="usecase-tags">
+              <span class="usecase-tag">Test Drive Booking</span>
+              <span class="usecase-tag">Model Launch</span>
+              <span class="usecase-tag">Showroom Locator</span>
+              <span class="usecase-tag">Service Reminders</span>
+            </div>
+          </div>
+          <div>
+            <div class="rcs-phone-mockup">
+              <div class="phone-top">
+                <div class="phone-brand-avatar">🚗</div>
+                <div>
+                  <div class="phone-brand-name">AutoDrive India</div>
+                  <div class="phone-verified">✔ Google Verified</div>
+                </div>
+              </div>
+              <div class="rcs-msg-bubble">
+                <div class="rcs-msg-img">🚙</div>
+                <div class="rcs-msg-body">
+                  <div class="msg-title">New SUV — Book Your Test Drive!</div>
+                  <div class="msg-desc">Starting ₹14.5L. 450km range. Available at Surat showroom.</div>
+                </div>
+                <div class="rcs-btn-row">
+                  <div class="rcs-bubble-btn">🚘 Book Drive</div>
+                  <div class="rcs-bubble-btn">📍 Locate Us</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E-commerce -->
+      <div class="tab-panel" id="tab-ecommerce">
+        <div class="usecase-card">
+          <div class="usecase-info">
+            <h3>Real-Time Order Tracking Cards</h3>
+            <p>
+              E-commerce brands can send rich order status updates with product image, tracking timeline,
+              and "Track Live" or "Contact Support" action buttons — directly in the customer's
+              message thread, replacing dull plain-text SMS notifications.
+            </p>
+            <p>
+              Businesses using RCS for order updates report <strong style="color:#2463EB;">60% fewer WISMO
+              (Where Is My Order) support tickets</strong> and significantly higher CSAT scores.
+            </p>
+            <div class="usecase-tags">
+              <span class="usecase-tag">Order Tracking</span>
+              <span class="usecase-tag">Delivery Updates</span>
+              <span class="usecase-tag">Return Requests</span>
+              <span class="usecase-tag">Review Requests</span>
+            </div>
+          </div>
+          <div>
+            <div class="rcs-phone-mockup">
+              <div class="phone-top">
+                <div class="phone-brand-avatar">📦</div>
+                <div>
+                  <div class="phone-brand-name">QuickCart</div>
+                  <div class="phone-verified">✔ Google Verified</div>
+                </div>
+              </div>
+              <div class="rcs-msg-bubble">
+                <div class="rcs-msg-img">🚚</div>
+                <div class="rcs-msg-body">
+                  <div class="msg-title">Your order is Out for Delivery!</div>
+                  <div class="msg-desc">Order #QC8821 · Est. arrival by 5:00 PM today. Agent: Ramesh.</div>
+                </div>
+                <div class="rcs-btn-row">
+                  <div class="rcs-bubble-btn">📍 Track Live</div>
+                  <div class="rcs-bubble-btn">🛎️ Support</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="how-section" id="how-it-works">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">How <span>RCS Works</span></h2>
+    <p class="section-sub">
+      From brand verification to your first live campaign in just 4 simple steps.
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Get RCS Sender Verified</h3>
+        <p>Submit your brand details for Google's RCS Business Messaging verification. We handle the entire process and get your sender ID approved with a verified checkmark and logo.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Design Rich Message Templates</h3>
+        <p>Use our no-code Visual Builder to create stunning rich cards, carousels, and button-based messages. Preview exactly how they'll look on the customer's device before sending.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Connect via API or Campaign Manager</h3>
+        <p>Integrate our REST API into your existing CRM, marketing automation, or e-commerce platform — or use our Campaign Manager to schedule and send directly without technical effort.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Send &amp; Track Performance</h3>
+        <p>Launch your campaign and watch real-time dashboards fill up with delivery rates, read rates, button CTRs, and conversions. Optimize and iterate with data-driven insights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Frequently Asked <span>Questions</span></h2>
+    <p class="section-sub">
+      Everything you need to know about RCS Business Messaging before you get started.
+    </p>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-question">
+          What is RCS Messaging?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          RCS (Rich Communication Services) is the next evolution of SMS — a modern messaging protocol
+          built into the native messaging app on Android phones. Unlike SMS, RCS supports brand logos,
+          verified sender IDs, high-resolution images, videos, carousels, and interactive action buttons —
+          all delivered inside the customer's default messaging inbox without requiring them to download
+          any additional app.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          How is RCS different from regular SMS?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Traditional SMS is limited to 160 characters of plain text with no branding, no images, no buttons,
+          and no read receipts. RCS Business Messaging removes all those limitations. With RCS, your brand
+          appears with a logo and a Google-verified checkmark, messages can contain rich media and interactive
+          buttons, and you get full analytics including read rates and click-through data — transforming a
+          one-way notification into a two-way branded experience.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Does RCS work on all phones and networks?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          RCS Business Messaging currently works on Android devices running Google Messages as the default
+          SMS app. As of 2024, it is supported by all major Indian telecom operators (Jio, Airtel, Vi, BSNL)
+          and covers the vast majority of Android smartphones in India. iPhones running iOS 18+ also have
+          native RCS support. For devices or networks where RCS is unavailable, our platform automatically
+          falls back to plain SMS so your message always gets through.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          What happens if the recipient's phone doesn't support RCS?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Our platform includes automatic, intelligent SMS fallback. Before every send, the system checks
+          whether the recipient's device and network support RCS. If they do, the full rich RCS message
+          is delivered. If not, a plain-text SMS version is automatically sent instead — ensuring 100%
+          delivery reach across your entire contact list with zero extra configuration on your part.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          How do I get RCS sender verification for my brand?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Getting RCS sender verified involves submitting your business profile, brand assets, and
+          communication use cases to Google for review. The verification process typically takes 1–3
+          weeks. Target Advertising manages this entire process end-to-end for you — from preparing your
+          submission package to liaising with Google and your telecom operator. Once approved, your brand
+          name, logo, and verified checkmark will appear on every RCS message you send. Book a demo to
+          get started today.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TARGET ADVERTISING RCS PRICING & USP ══════════ -->
+<section class="bg-alt" style="padding:80px 24px;">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Our USP &amp; Pricing</div>
+      <h2 class="section-title">Multimedia SMS (RCS) — <span class="text-yellow">27 Paisa / Msg</span></h2>
+      <p class="section-subtitle">Helping businesses grow and acquire new clients for the past 17+ years with Targeted Segment Databases and 100% Delivered Billing.</p>
+    </div>
+
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+      <div class="card">
+        <div class="tag tag-yellow mb-4">Transparent RCS Pricing</div>
+        <div style="font-size:2.2rem;font-weight:800;color:var(--white);margin-bottom:6px;">27 Paisa <span style="font-size:1rem;color:var(--gray);font-weight:500;">+ 18% GST</span></div>
+        <p style="margin-bottom:18px;">Per message for quantity 1 Lakh SMS and above. <strong style="color:var(--yellow);">Charged only for 100% Delivered Multimedia SMS.</strong></p>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Verified account with Blue Tick, company name &amp; profile picture</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>70% cheaper than official WhatsApp API marketing messages</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Read receipts — know exactly who read your message</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>CTA buttons — list of mobile numbers (LEADS) who clicked is shared</p></div></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="tag tag-yellow mb-4">OUR USP — Target Segment Database</div>
+        <h3>Reach High-Value Buyers at Scale</h3>
+        <p style="margin-bottom:18px;">Send to lakhs of numbers in a single click across curated B2B &amp; affluent consumer segments.</p>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Business &amp; decision-maker segments</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Professional segments &amp; business owners / entrepreneurs</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Affluent consumer segments &amp; active online shoppers</p></div></li>
+          <li class="feature-item"><span class="check">✓</span><div class="text"><p>Targeted Database → Multimedia SMS → Video/Image Showcase → Offer + CTA → Leads</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="rcs-cta">
+  <div class="container">
+    <h2>Upgrade to <span>Rich RCS</span> Today</h2>
+    <p>
+      Join forward-thinking Indian businesses already delivering stunning, branded, and interactive
+      messages that convert. Get your brand verified and your first campaign live in days.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20upgrade%20to%20RCS%20Messaging" target="_blank" rel="noopener" class="btn btn-primary">📲 Get Started on WhatsApp</a>
+      <a href="index.html#contact" class="btn-outline">📧 Send an Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+
+<script>
+  /* ── Industry Tabs ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>

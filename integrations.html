@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrations | Target Advertising</title>
+  <meta name="description" content="Plug Target Advertising into your CRM, e-commerce store, marketing platform, or custom app — Zoho, Shopify, MoEngage, Zapier, REST APIs & Webhooks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <style>
+    .code-block {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #172B4D;
+      overflow-x: auto;
+    }
+    .code-key { color: #2463EB; }
+    .code-str { color: #7EE787; }
+    .code-comment { color: #64748B; }
+    .category-block { margin-bottom: 48px; }
+    .category-block:last-child { margin-bottom: 0; }
+    .category-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-section">Products</div>
+  <a href="products.html">🏪 All Products</a>
+  <a href="whatsapp-chatbot.html">💬 WhatsApp Business API</a>
+  <a href="rcs-messaging.html">📡 RCS Messaging</a>
+  <a href="bulk-sms-gateway.html">📩 Bulk SMS Gateway</a>
+  <a href="smart-voice-ivr.html">📞 Smart Voice IVR</a>
+  <a href="voice-solutions.html">🎙️ Voice Solutions</a>
+  <div class="mobile-section">Company</div>
+  <a href="integrations.html">🔗 Integrations</a>
+  <a href="index.html#about">ℹ️ About Us</a>
+  <a href="index.html#contact">📧 Contact</a>
+  <div style="padding:16px;">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width:100%;justify-content:center;">📲 Book a Demo on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===== PAGE WRAPPER ===== -->
+<div class="page-wrapper">
+
+<!-- ===== HERO ===== -->
+<section class="hero" style="padding:48px 24px 44px;">
+  <div class="container">
+    <div style="text-align:left;margin-bottom:24px;">
+      <a href="index.html" class="btn btn-ghost" style="padding:7px 14px;font-size:13px;">&larr; Back</a>
+    </div>
+    <h1>Connect with your <span>entire stack</span></h1>
+    <p>Native plugins, REST APIs, webhooks, and setup guides for Shopify, Zapier, Pabbly, and 10+ more platforms.</p>
+  </div>
+</section>
+
+<!-- ===== CATEGORIZED INTEGRATIONS GRID (icpaas.ai/integrations layout) ===== -->
+<section class="bg-alt" id="all-integrations" style="padding:48px 24px 72px;">
+  <div class="container">
+
+    <!-- MARKETING AUTOMATION -->
+    <div class="category-block">
+      <div class="section-label" style="margin-bottom:18px;">MARKETING AUTOMATION</div>
+      <div class="integrations-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));">
+        <a href="integration-detail.html?app=moengage" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#0B2447"/><path d="M12 28V14l9 9 9-9v14" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>MoEngage</h4>
+        </a>
+        <a href="integration-detail.html?app=webengage" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E1B4B"/><path d="M10 15l5.5 12L21 17l5.5 10L32 15" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>WebEngage</h4>
+        </a>
+        <a href="integration-detail.html?app=clevertap" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#E11D48"/><path d="M27 16a7.5 7.5 0 1 0 0 10" stroke="#FFF" stroke-width="2.8" stroke-linecap="round"/><path d="M21 21l6-6" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h4>CleverTap</h4>
+        </a>
+        <a href="integration-detail.html?app=pabbly" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="18" fill="#10B981"/><text x="21" y="27" text-anchor="middle" fill="#FFF" font-family="Inter,sans-serif" font-weight="800" font-size="18">P</text></svg></div>
+          <h4>Pabbly</h4>
+        </a>
+        <a href="integration-detail.html?app=zapier" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#FF4A00"/><text x="21" y="25" text-anchor="middle" fill="#FFF" font-family="Inter,sans-serif" font-weight="800" font-size="11">zapier</text></svg></div>
+          <h4>Zapier</h4>
+        </a>
+        <a href="integration-detail.html?app=zoho-crm" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E293B"/><rect x="7" y="15" width="7" height="10" rx="1.5" stroke="#E11D48" stroke-width="2"/><rect x="14" y="13" width="7" height="10" rx="1.5" stroke="#22C55E" stroke-width="2"/><rect x="21" y="15" width="7" height="10" rx="1.5" stroke="#3B82F6" stroke-width="2"/><rect x="28" y="13" width="7" height="10" rx="1.5" stroke="#2463EB" stroke-width="2"/></svg></div>
+          <h4>Zoho CRM</h4>
+        </a>
+      </div>
+    </div>
+
+    <!-- CRM & ECOMM -->
+    <div class="category-block">
+      <div class="section-label" style="margin-bottom:18px;">CRM &amp; ECOMM</div>
+      <div class="integrations-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));">
+        <a href="integration-detail.html?app=shopify" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#E2E8F0"/><path d="M27.5 14l-1.7-.3s-.3-.9-1.1-1.4c-.7-.4-1.5-.3-1.8-.2-.4-.8-1.2-1.3-2.2-1.3-1.7 0-3 1.4-3.3 3.3l-2.6.8c-.8.2-.9.3-1 1L12 29l11.5 2.2 6.5-1.5L27.5 14z" fill="#95BF47"/><text x="20" y="25" text-anchor="middle" fill="#FFF" font-family="Inter,sans-serif" font-weight="800" font-size="11">S</text></svg></div>
+          <h4>Shopify</h4>
+        </a>
+        <a href="integration-detail.html?app=woocommerce" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#7F54B3"/><text x="21" y="25" text-anchor="middle" fill="#FFF" font-family="Inter,sans-serif" font-weight="800" font-size="13">WOO</text></svg></div>
+          <h4>WooCommerce</h4>
+        </a>
+        <a href="integration-detail.html?app=zoho-flow" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E293B"/><text x="21" y="25" text-anchor="middle" fill="#F87171" font-family="Inter,sans-serif" font-weight="800" font-size="11">ZOHO</text></svg></div>
+          <h4>Zoho Flow</h4>
+        </a>
+        <a href="integration-detail.html?app=hubspot" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#E2E8F0"/><circle cx="21" cy="21" r="4.5" stroke="#FF7A59" stroke-width="2.4"/><circle cx="13" cy="15" r="2.2" fill="#FF7A59"/><circle cx="29" cy="14" r="2.2" fill="#FF7A59"/><circle cx="28" cy="28" r="2.2" fill="#FF7A59"/><line x1="15" y1="16.5" x2="17.5" y2="18.5" stroke="#FF7A59" stroke-width="2"/><line x1="27" y1="15.5" x2="24.5" y2="18" stroke="#FF7A59" stroke-width="2"/><line x1="26.5" y1="26.5" x2="24" y2="24" stroke="#FF7A59" stroke-width="2"/></svg></div>
+          <h4>HubSpot</h4>
+        </a>
+        <a href="integration-detail.html?app=google-sheets" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#166534"/><rect x="13" y="11" width="16" height="20" rx="2" fill="#22C55E"/><line x1="16" y1="19" x2="26" y2="19" stroke="#FFF" stroke-width="1.8"/><line x1="16" y1="24" x2="26" y2="24" stroke="#FFF" stroke-width="1.8"/><line x1="21" y1="19" x2="21" y2="28" stroke="#FFF" stroke-width="1.8"/></svg></div>
+          <h4>Google Sheets</h4>
+        </a>
+        <a href="integration-detail.html?app=freshsales" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#EA580C"/><circle cx="21" cy="21" r="8" fill="#FFF" fill-opacity="0.2"/><path d="M17 21l3 3 5-5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>FreshSales</h4>
+        </a>
+      </div>
+    </div>
+
+    <!-- HELPDESK & SUPPORT -->
+    <div class="category-block" style="margin-bottom:0;">
+      <div class="section-label" style="margin-bottom:18px;">HELPDESK &amp; SUPPORT</div>
+      <div class="integrations-grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));">
+        <a href="integration-detail.html?app=zoho-projects" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#2563EB"/><path d="M15 21l4 4 8-8" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>Zoho Projects</h4>
+        </a>
+        <a href="integration-detail.html?app=freshdesk" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#10B981"/><path d="M14 23a7 7 0 0 1 14 0v4a2 2 0 0 1-2 2h-2v-7h4" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <h4>Freshdesk</h4>
+        </a>
+        <a href="integration-detail.html?app=erp" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#0F172A"/><polygon points="21,10 27,14 21,18 15,14" fill="#38BDF8"/><polygon points="14,22 20,26 14,30 8,26" fill="#06B6D4"/><polygon points="28,22 34,26 28,30 22,26" fill="#0EA5E9"/></svg></div>
+          <h4>ERP</h4>
+        </a>
+        <a href="integration-detail.html?app=ums" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E293B"/><circle cx="21" cy="17" r="4" fill="#2463EB"/><circle cx="14" cy="19" r="2.8" fill="#94A3B8"/><circle cx="28" cy="19" r="2.8" fill="#94A3B8"/><path d="M13 29c0-3.5 3.5-5.5 8-5.5s8 2 8 5.5" fill="#2463EB" fill-opacity="0.85"/></svg></div>
+          <h4>UMS</h4>
+        </a>
+        <a href="integration-detail.html?app=webhook" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E293B"/><circle cx="21" cy="14" r="3" stroke="#EF4444" stroke-width="2.2"/><circle cx="14" cy="26" r="3" stroke="#EF4444" stroke-width="2.2"/><circle cx="28" cy="26" r="3" stroke="#EF4444" stroke-width="2.2"/><line x1="19.5" y1="16.5" x2="15.5" y2="23.5" stroke="#FFF" stroke-width="2"/><line x1="22.5" y1="16.5" x2="26.5" y2="23.5" stroke="#FFF" stroke-width="2"/><line x1="17" y1="26" x2="25" y2="26" stroke="#FFF" stroke-width="2"/></svg></div>
+          <h4>Webhook</h4>
+        </a>
+        <a href="integration-detail.html?app=automation" class="integration-card" style="display:block;cursor:pointer;">
+          <div class="integration-icon"><svg width="42" height="42" viewBox="0 0 42 42" fill="none"><rect width="42" height="42" rx="10" fill="#1E293B"/><path d="M15 15h11l-3-3m3 15H15l3 3m9-12v10m-12-7v10" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h4>Automation</h4>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="bg-alt">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Simple Setup</div>
+      <h2 class="section-title">Integrate in 4 Simple Steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Choose Integration Type</h3>
+        <p>Select a native plugin, REST API, Webhook, or no-code Zapier/Make connector.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Authenticate</h3>
+        <p>Connect securely via OAuth 2.0 or your Target Advertising API key.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Map Events &amp; Fields</h3>
+        <p>Link triggers like new order, lead created, or abandoned cart to message templates.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Go Live &amp; Sync</h3>
+        <p>Start sending automated WhatsApp, SMS, and RCS alerts in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED DEEP-DIVE CARDS ===== -->
+<section>
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">Featured Connectors</div>
+      <h2 class="section-title">Deep-Dive Integrations</h2>
+    </div>
+    <div class="cards-grid cards-grid-3">
+      <div class="card">
+        <div class="card-icon">🟣</div>
+        <h3>Zoho Full Ecosystem</h3>
+        <p>Connect Zoho CRM, Zoho Flow, Zoho Desk, Zoho Campaigns, SalesIQ, Forms, and Books. Trigger instant WhatsApp or SMS messages directly from Zoho workflow rules.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛍️</div>
+        <h3>Shopify Automation</h3>
+        <p>Recover abandoned carts, verify COD orders automatically, send tracking links, and broadcast festive offers directly from your Shopify store events.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🟠</div>
+        <h3>MoEngage Orchestration</h3>
+        <p>Embed WhatsApp, RCS, and Bulk SMS nodes inside MoEngage multi-channel customer journeys with real-time delivery and click callbacks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEVELOPER API ===== -->
+<section class="bg-alt" id="developer-api">
+  <div class="container">
+    <div class="split-section">
+      <div>
+        <div class="section-label">Developer-First APIs</div>
+        <h2 class="section-title">Go Live in <span class="text-yellow">Under 24 Hours</span></h2>
+        <p class="section-subtitle" style="margin-bottom:24px;">Clean REST endpoints, Bearer token authentication, and real-time webhooks built for engineering teams.</p>
+        <div class="feature-list">
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Unified Endpoint Architecture</h4>
+              <p>Send SMS, WhatsApp, or RCS using consistent JSON payloads.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Real-Time Webhook Callbacks</h4>
+              <p>Track sent, delivered, read, and clicked events with audit logs.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="check">✓</span>
+            <div class="text">
+              <h4>Dedicated Sandbox &amp; Support</h4>
+              <p>Test safely before production with direct assistance from our team.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="code-block">
+<span class="code-comment">// POST https://api.targetad.in/v1/messages/send</span>
+<span class="code-comment">// Authorization: Bearer YOUR_API_KEY</span>
+
+{
+  <span class="code-key">"channel"</span>: <span class="code-str">"whatsapp"</span>,
+  <span class="code-key">"to"</span>: <span class="code-str">"+919374715384"</span>,
+  <span class="code-key">"template_id"</span>: <span class="code-str">"order_confirmed_v1"</span>,
+  <span class="code-key">"variables"</span>: {
+    <span class="code-key">"customer_name"</span>: <span class="code-str">"Raj"</span>,
+    <span class="code-key">"order_id"</span>: <span class="code-str">"TA-2048"</span>
+  },
+  <span class="code-key">"fallback_sms"</span>: <span class="code-str">true</span>
+}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section>
+  <div class="container">
+    <div class="section-header centered">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Integrations — Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">What integrations are available out of the box? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">We offer native connectors for Zoho CRM, Shopify, WooCommerce, MoEngage, WebEngage, CleverTap, HubSpot, Salesforce, Zapier, Make.com, Pabbly Connect, Google Sheets, and Freshdesk.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need coding skills to connect my tools? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">No! Using our native plugins or Zapier, Make.com, and Pabbly Connect, you can automate workflows with zero coding. For custom apps, our REST API is ready to integrate in minutes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I connect Zoho CRM with WhatsApp and SMS? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Yes! Our Zoho integration uses OAuth 2.0 so you can trigger automated WhatsApp templates and Bulk SMS directly from Zoho CRM workflow rules and Zoho Flow.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How does the Shopify integration work? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Connect your Shopify store in minutes to automate abandoned cart reminders, COD order verification, dispatch alerts, and delivery updates on WhatsApp and SMS.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What webhook events are supported? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">We push real-time webhook callbacks for message sent, delivered, read, failed, button clicks, inbound customer replies, and IVR call status events.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="container">
+    <div class="hero-badge" style="justify-content:center;">🔗 Plug &amp; Play Setup</div>
+    <h2>Connect Your Stack in Minutes</h2>
+    <p>Talk to our Surat integration specialists for API keys, sandbox access, or custom CRM setup.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20API%20access%20and%20an%20integration%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">📲 Book Integration Demo</a>
+      <a href="mailto:info@targetad.in" class="btn btn-outline btn-lg">📧 Request API Access</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-wrapper -->
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

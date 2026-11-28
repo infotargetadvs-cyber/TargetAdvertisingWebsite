@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integration Setup Guide | Target Advertising</title>
+  <meta name="description" content="Integration capabilities, workflows, and setup guides for Target Advertising." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <style>
+    .config-panel {
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #172B4D;
+      max-width: 100%;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .usecase-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .usecase-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(36, 99, 235, 0.1);
+      border: 1px solid rgba(36, 99, 235, 0.25);
+      color: var(--yellow);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<div class="page-wrapper">
+  <!-- 1. HERO + MARQUEE -->
+  <section class="hero" style="padding:72px 24px 48px;background:radial-gradient(circle, rgba(36,99,235,0.08) 1px, transparent 1px), linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 100%);background-size:26px 26px, 100% 100%;">
+    <div class="container" style="max-width:1100px;">
+      <div style="text-align:left;margin-bottom:24px;">
+        <a href="integrations.html" class="btn btn-ghost" style="padding:7px 14px;font-size:13px;">&larr; Back to Integrations</a>
+      </div>
+      <div class="hero-badge" id="intCategory">INTEGRATION</div>
+      <h1 id="intTitle">Integration</h1>
+      <p id="intDesc" style="max-width:720px;margin:0 auto 28px;">Connect your business stack with Target Advertising.</p>
+      <div class="hero-cta" style="margin-bottom:36px;">
+        <a href="#capabilities" class="btn btn-primary btn-lg" id="intPrimaryAnchor">Explore Capabilities &darr;</a>
+        <a href="#workflowSection" class="btn btn-secondary btn-lg" id="intSecondaryAnchor">Workflow Setup</a>
+        <a id="intWaBtn" href="https://wa.me/919374715384" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Request Setup Help &rarr;</a>
+      </div>
+      <div id="intMarquee" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding-top:24px;border-top:1px solid var(--border);"></div>
+    </div>
+  </section>
+
+  <!-- 2. CAPABILITIES GRID (6-9 APP-SPECIFIC CARDS) -->
+  <section class="bg-alt" id="capabilities">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Capabilities</div>
+        <h2 class="section-title" id="intCapTitle">What You Can Automate</h2>
+        <p class="section-subtitle" id="intCapSub">Purpose-built messaging triggers, alerts, and two-way workflows.</p>
+      </div>
+      <div class="cards-grid cards-grid-3" id="intFeatures"></div>
+      <div class="usecase-pills" id="intUseCases" style="justify-content:center;margin-top:28px;"></div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE WORKFLOW / CONNECTOR MOCKUP -->
+  <section id="workflowSection">
+    <div class="container" style="max-width:960px;">
+      <div class="section-header centered">
+        <div class="section-label" id="intRightLabel">Interactive Workflow</div>
+        <h2 class="section-title" id="intRightHeading">Visual Integration Flow</h2>
+        <p class="section-subtitle" id="intFlowSub">Auto-notify customers and stakeholders when key events occur.</p>
+      </div>
+      <div class="device-mockup" style="background:#FFFFFF;padding:28px;">
+        <div class="device-header" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="device-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+            <span style="font-size:13px;font-weight:700;color:var(--white);" id="intFlowTitle">Connector Overview</span>
+          </div>
+          <span class="tag tag-green">&#10003; Connected &middot; Ready</span>
+        </div>
+        <div class="feature-list" id="intFlowSteps" style="margin-bottom:20px;"></div>
+        <div id="intConfigBox" style="display:none;"></div>
+        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" id="intTestBtn">Test Trigger</button>
+          <button type="button" class="btn btn-primary" id="intSaveBtn">Save Workflow</button>
+        </div>
+        <div id="intMockFeedback" style="font-size:13px;color:var(--success);font-weight:600;margin-top:10px;text-align:right;min-height:18px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STANDARD SETUP STEPS -->
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Standard Setup</div>
+        <h2 class="section-title">Go Live in 3 Simple Steps</h2>
+      </div>
+      <div class="steps-grid" id="intStdSteps"></div>
+    </div>
+  </section>
+
+  <!-- 5. PLAYBOOK GUIDES (WHEN AVAILABLE) -->
+  <section id="intGuidesSection" style="display:none;">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Resource Hub &amp; Playbooks</div>
+        <h2 class="section-title">Step-by-Step Setup Guides</h2>
+      </div>
+      <div class="cards-grid cards-grid-3" id="intGuidesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 6. BOTTOM CTA BANNER -->
+  <section class="cta-section">
+    <div class="container" style="max-width:720px;">
+      <div class="hero-badge" id="intCtaBadge" style="margin-bottom:16px;">READY TO CONNECT</div>
+      <h2 id="intCtaTitle">Launch Your Integration Today</h2>
+      <p id="intCtaDesc">Connect your stack, configure triggers, and automate real-time customer &amp; team notifications with Target Advertising.</p>
+      <div id="intCtaPills" class="usecase-pills" style="justify-content:center;margin-bottom:28px;"></div>
+      <div class="cta-buttons">
+        <a id="intCtaWa" href="https://wa.me/919374715384" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Get Started &rarr;</a>
+        <a href="integrations.html" class="btn btn-secondary btn-lg">All Integrations &#8599;</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const apps = {
+    'moengage': {
+      cat: 'PARTNER · INTEGRATION VERIFIED',
+      name: 'MoEngage',
+      h1: 'Power MoEngage with <span>Omnichannel Messaging.</span>',
+      desc: 'Configure Target Advertising as a Custom SMS & RCS provider in your MoEngage settings to trigger high-converting campaigns directly from your user journeys.',
+      features: [
+        ['RCS Messaging', 'Deliver branded rich media cards & carousels inside MoEngage journeys.'],
+        ['DLT Compliant', '100% TRAI-registered sender IDs and template scrubbing built-in.'],
+        ['SMS Fallback', 'Automatic SMS fallback when RCS is unavailable on the handset.'],
+        ['Native DLRs', 'Real-time delivery receipt mapping inside MoEngage analytics.']
+      ],
+      useCases: ['Retail Promotional Offers', 'Fintech Transaction Alerts', 'Healthcare Reminders', 'E-commerce Delivery Tracking'],
+      flowTitle: 'MoEngage Settings → Custom SMS & RCS Provider',
+      flowSteps: [
+        ['1. Custom Provider', 'Select Custom Provider in MoEngage SMS & RCS Settings.'],
+        ['2. Configure Bearer Auth', 'Set Authorization: Bearer YOUR_API_KEY and POST endpoint.'],
+        ['3. Map Journey Variables', 'Map {{moe_phone}} and {{moe_message}} in JSON editor.']
+      ],
+      configSnippet: 'Endpoint (POST): https://api.targetad.in/v1/sms/send\n{\n  "to": "{{moe_phone}}",\n  "sender": "TARGET",\n  "message": "{{moe_message}}"\n}',
+      guides: [{ slug: 'integrations/moengage/guides/moengage-rcs-connector', title: 'Setup RCS Connector' }],
+      stdSteps: [
+        ['Custom Provider', 'Open MoEngage SMS & RCS Settings and add a Custom Provider.'],
+        ['Auth & Endpoint', 'Add Target Advertising POST endpoint and Bearer token header.'],
+        ['Map & Test', 'Map recipient phone & message variables and test DLR tracking.']
+      ]
+    },
+    'webengage': {
+      cat: 'MARKETING AUTOMATION · WEBHOOK CONNECTOR',
+      name: 'WebEngage',
+      h1: 'Automate WhatsApp &amp; SMS with <span>WebEngage.</span>',
+      desc: 'Connect WebEngage journey webhook nodes to Target Advertising to orchestrate dynamic WhatsApp, RCS, and Bulk SMS campaigns.',
+      features: [
+        ['Webhook Node Configuration', 'Trigger Target Advertising campaigns directly from WebEngage Journeys.'],
+        ['Personalization Attributes', 'Pass user name, order status, and offer tags dynamically.'],
+        ['Delivery Tracking', 'Receive real-time delivery & engagement updates.']
+      ],
+      useCases: ['Journey Orchestration', 'Abandoned Cart Nudges', 'Lifecycle Messaging'],
+      flowTitle: 'WebEngage Journey → Webhook Node',
+      flowSteps: [
+        ['1. Add Webhook Node', 'Drop a Webhook block inside your WebEngage Journey canvas.'],
+        ['2. Map User Attributes', 'Bind customer phone number and template variables.'],
+        ['3. Launch Campaign', 'Trigger instant WhatsApp, RCS, or SMS alerts automatically.']
+      ],
+      guides: [{ slug: 'integrations/webengage/guides/webengage-webhook-setup', title: 'Webhook Node Configuration' }],
+      stdSteps: [
+        ['Create Journey', 'Build your customer journey trigger in WebEngage.'],
+        ['Configure Webhook', 'Follow our WebEngage Webhook Node guide to connect Target Advertising.'],
+        ['Go Live', 'Activate and monitor real-time campaign delivery.']
+      ]
+    },
+    'clevertap': {
+      cat: 'AUTHORIZED PARTNER · NODE VERIFIED',
+      name: 'CleverTap',
+      h1: 'CleverTap Meets <span>Omnichannel Precision.</span>',
+      desc: 'Transform your CleverTap journeys into high-ROI powerhouses. Trigger rich RCS, WhatsApp Business, and DLT SMS alerts using our serverless gateway nodes.',
+      features: [
+        ['Journey Orchestration', 'Map CleverTap campaign variables to high-throughput gateway nodes.'],
+        ['Profile & Event APIs', 'Use active variables like {{profile.phone}} and {{profile.name}}.'],
+        ['Cross-Device Reach', 'Combine Push, In-App, WhatsApp, RCS, and SMS seamlessly.']
+      ],
+      useCases: ['User Onboarding', 'Cart Abandonment', 'Feature Discovery', 'Lifecycle Journeys'],
+      flowTitle: 'CleverTap Campaigns → Webhook Setup',
+      flowSteps: [
+        ['1. Select Campaign Action', 'Choose Webhook Call inside CleverTap Campaign Actions.'],
+        ['2. Set Bearer Token', 'Authenticate with your Target Advertising API key.'],
+        ['3. Map Profile Variables', 'Auto-map {{profile.phone}} and {{profile.name}} for RCS/SMS.']
+      ],
+      configSnippet: 'Target Endpoint (POST): https://api.targetad.in/v1/sms/send\nAuth Type: Bearer Token\n{\n  "to": "{{profile.phone}}",\n  "message": "Hi {{profile.name}}, your order is ready!",\n  "service_type": "RCS"\n}',
+      guides: [{ slug: 'integrations/clevertap/guides/clevertap-push-setup', title: 'Setup Push Notifications' }],
+      stdSteps: [
+        ['Open Campaigns', 'Navigate to Campaigns → Webhook Setup in CleverTap.'],
+        ['Configure Endpoint', 'Add Target Advertising endpoint with Bearer authentication.'],
+        ['Map & Publish', 'Map profile variables and launch your automated journey.']
+      ]
+    },
+    'pabbly': {
+      cat: 'PABBLY CONNECT · ALL SYSTEMS OPERATIONAL',
+      name: 'Pabbly Connect',
+      h1: 'Connect Your Entire <span>Pabbly Workflow Stack.</span>',
+      desc: 'A Pabbly Connect integration for multi-step workflows that capture form or sheet data, send WhatsApp & SMS, and log results back to Sheets.',
+      features: [
+        ['Form & Sheet Automations', 'Documented workflows for Google Forms and Google Sheets triggers.'],
+        ['Explicit Connection Setup', 'Clear step-by-step authentication and template selection.'],
+        ['Field-Mapping Precision', 'Map names, phone numbers, and dynamic variables cleanly.']
+      ],
+      useCases: ['Lead capture plus logging', 'Contact and enquiry flows', 'Appointments and registrations', 'Personalized sheet-driven sends'],
+      flowTitle: 'Pabbly Multi-Step Workflow Builder',
+      flowSteps: [
+        ['1. Create the Workflow', 'Pick Google Forms or Google Sheets as your trigger step.'],
+        ['2. Capture Test Data', 'Submit a sample entry to capture live fields in Pabbly.'],
+        ['3. Connect & Enable', 'Select Target Advertising template, map fields, and turn on.']
+      ],
+      guides: [
+        { slug: 'integrations/pabbly/guides/google-forms-to-whatsapp-to-sheets', title: 'Google Forms to WhatsApp to Sheets' },
+        { slug: 'integrations/pabbly/guides/google-sheets-to-whatsapp', title: 'Google Sheets to WhatsApp' }
+      ],
+      stdSteps: [
+        ['Create Workflow', 'Start a new workflow in Pabbly Connect.'],
+        ['Capture Test Data', 'Fetch sample row or form submission fields.'],
+        ['Connect & Select Template', 'Authenticate Target Advertising and choose your template.'],
+        ['Map, Test & Enable', 'Map phone & variables, test, and enable automation.']
+      ]
+    },
+    'zapier': {
+      cat: 'ZAPIER · INTEGRATION PORTAL',
+      name: 'Zapier',
+      h1: 'Automate Your Entire <span>Zapier Zap Ecosystem.</span>',
+      desc: 'Build Zapier automations focused on live Google Forms and Google Sheets triggers that hand off directly to WhatsApp and SMS actions.',
+      features: [
+        ['6,000+ App Triggers', 'Connect forms, calendars, CRMs, and spreadsheets effortlessly.'],
+        ['One-Time Authentication', 'Connect your Target Advertising account once across all Zaps.'],
+        ['Live Testing & Logs', 'Test every trigger and template mapping before publishing.']
+      ],
+      useCases: ['Lead confirmation', 'Enquiry acknowledgment', 'Booking and order updates', 'Spreadsheet-driven operations'],
+      flowTitle: 'Visual Zap Editor → Instant Message',
+      flowSteps: [
+        ['1. Pick the Zap Trigger', 'Choose Google Forms, Google Sheets, or any Zapier app.'],
+        ['2. Connect Once', 'Authenticate your Target Advertising workspace.'],
+        ['3. Map & Publish', 'Map phone number & template variables and publish your Zap.']
+      ],
+      guides: [
+        { slug: 'integrations/zapier/guides/google-forms-to-whatsapp', title: 'Google Forms to WhatsApp' },
+        { slug: 'integrations/zapier/guides/google-sheets-to-whatsapp', title: 'Google Sheets to WhatsApp' }
+      ],
+      stdSteps: [
+        ['Pick Trigger', 'Select your trigger app inside Zapier.'],
+        ['Connect Account', 'Authorize Target Advertising once.'],
+        ['Map Phone & Templates', 'Bind recipient mobile and message variables.'],
+        ['Test & Publish', 'Run a live test and turn your Zap on.']
+      ]
+    },
+    'zoho-crm': {
+      cat: 'ZOHO ONE · NATIVE INTEGRATION',
+      name: 'Zoho CRM',
+      h1: 'Integrate the Entire <span>Zoho One Ecosystem.</span>',
+      desc: 'Use native Zoho Webhooks and Workflow Rules to trigger instant WhatsApp & SMS alerts with zero third-party middleware costs.',
+      features: [
+        ['Native Automation', 'Built directly into Zoho CRM Workflow Rules without extra tools.'],
+        ['Instant Delivery', 'Trigger lead follow-ups and deal alerts the moment records update.'],
+        ['Zero Third-Party Cost', 'Direct webhook actions inside your existing Zoho One subscription.']
+      ],
+      useCases: ['Lead Follow-up', 'Deal Milestone Alerts', 'Service Request Updates', 'Event Reminders'],
+      flowTitle: 'Zoho CRM Workflow Rule → Webhook Action',
+      flowSteps: [
+        ['1. Create a Workflow Rule', 'Trigger on Lead Created or Deal Stage Updated in Zoho CRM.'],
+        ['2. Configure Webhook Action', 'Attach Target Advertising notification action to the rule.'],
+        ['3. Map CRM Merge Fields', 'Insert Lead Name, Phone, and Owner details automatically.']
+      ],
+      guides: [{ slug: 'integrations/zoho/guides/zoho-crm-lead-alerts', title: 'Zoho CRM Workflow Webhook Setup for Leads' }],
+      stdSteps: [
+        ['Create Workflow Rule', 'Define trigger conditions inside Zoho CRM Setup.'],
+        ['Configure Webhook Action', 'Add Target Advertising webhook configuration.'],
+        ['Map Merge Fields', 'Map CRM Lead/Contact fields and activate the rule.']
+      ]
+    },
+    'zoho-flow': {
+      cat: 'ZOHO ECOSYSTEM · WORKFLOW AUTOMATION',
+      name: 'Zoho Flow',
+      h1: 'Automate Across <span>Zoho Flow Apps.</span>',
+      desc: 'Connect Zoho Books, Zoho Desk, Zoho Forms, and Zoho Campaigns with Target Advertising via Zoho Flow.',
+      features: [
+        ['Zoho Books Invoices', 'Send automated invoice & payment reminders via WhatsApp & SMS.'],
+        ['Zoho Forms Instant Reply', 'Greet new form submissions immediately.'],
+        ['Zoho Desk Updates', 'Notify customers on support ticket creation and closure.']
+      ],
+      useCases: ['Invoice Reminders', 'Form Lead Alerts', 'Ticket Notifications', 'Cross-App Sync'],
+      flowTitle: 'Zoho Flow → Multi-App Messaging',
+      flowSteps: [
+        ['1. Choose Zoho Trigger', 'Select Zoho Books, Forms, or Desk as your flow trigger.'],
+        ['2. Add Messaging Action', 'Connect Target Advertising WhatsApp or SMS action.'],
+        ['3. Activate Flow', 'Automate customer updates across your Zoho suite.']
+      ],
+      stdSteps: [
+        ['Select Trigger App', 'Pick your Zoho app event in Zoho Flow.'],
+        ['Connect Target Advertising', 'Add your credentials and choose template.'],
+        ['Activate Flow', 'Test and enable automated execution.']
+      ]
+    },
+    'shopify': {
+      cat: 'SHOPIFY · E-COMMERCE CONNECTOR',
+      name: 'Shopify',
+      h1: 'Automate Your Entire <span>Shopify Store Stack.</span>',
+      desc: 'From abandoned cart recovery to COD verification and order tracking — scale your D2C brand with production-ready Shopify connectors.',
+      features: [
+        ['Order Lifecycle Messaging', 'Order Confirmation, Shipping Update, and Delivery Notification templates.'],
+        ['Abandoned Cart Recovery', 'Recover lost checkouts automatically with interactive WhatsApp reminders.'],
+        ['COD Verification', 'Confirm Cash-on-Delivery orders via WhatsApp before dispatch to cut RTO.'],
+        ['Shopify Flow & Webpush', 'Combine Flow triggers with on-site Webpush engagement widgets.']
+      ],
+      useCases: ['Order lifecycle messaging', 'Checkout recovery', 'Stock and launch alerts', 'Loyalty and membership growth'],
+      flowTitle: 'Order Created → Check Qualifies → Send WhatsApp Message',
+      flowSteps: [
+        ['Trigger: Order Created', 'Shopify Flow detects a new store order immediately.'],
+        ['Condition: Check Qualification', 'Verify COD / Prepaid status and customer opt-in.'],
+        ['Action: Send WhatsApp Template', 'Dispatches: "Hi {{1}}, Your order {{2}} has been confirmed!"']
+      ],
+      guides: [
+        { slug: 'integrations/shopify/guides/whatsapp-automation', title: 'WhatsApp, RCS, SMS Automation' },
+        { slug: 'integrations/shopify/guides/shopify-flow', title: 'Shopify Flow' },
+        { slug: 'integrations/shopify/guides/shopify-webpush', title: 'Shopify Webpush' }
+      ],
+      stdSteps: [
+        ['Install & Connect', 'Link your Shopify store with Target Advertising.'],
+        ['Prepare Templates', 'Sync Order, Shipping, COD & Cart Recovery templates.'],
+        ['Build Shopify Flow', 'Set Order Created and Cart Abandoned triggers.'],
+        ['Layer Webpush Widgets', 'Enable on-site engagement widgets for higher conversions.']
+      ]
+    },
+    'woocommerce': {
+      cat: 'WOOCOMMERCE · WORDPRESS PLUGIN',
+      name: 'WooCommerce',
+      h1: 'Automate Your Entire <span>WooCommerce Store.</span>',
+      desc: 'WordPress e-commerce plugin for automated order alerts, shipment tracking, cart recovery, and COD verification.',
+      features: [
+        ['Order Alerts & Tracking', 'Instant WhatsApp & SMS updates for every WooCommerce order status.'],
+        ['Cart Recovery & COD Verify', 'Recover abandoned carts and verify Cash-on-Delivery orders.'],
+        ['Payment Reminders & Promo', 'Send payment links, delivery reports, and multi-language offers.']
+      ],
+      useCases: ['Order Alerts', 'Shipment Tracking', 'Cart Recovery', 'COD Verification'],
+      flowTitle: 'WooCommerce Webhook Setup → Order Confirmation',
+      flowSteps: [
+        ['1. Trigger: order.created', 'WooCommerce fires order event automatically.'],
+        ['2. Map Order Fields', 'Binds customer_name, order_id, total, and items.'],
+        ['3. Send Confirmation', 'Delivers order_confirmation template via WhatsApp & SMS.']
+      ],
+      stdSteps: [
+        ['Install Plugin', 'Connect your WordPress WooCommerce store.'],
+        ['Map Events', 'Enable order.created, order.updated, and cart recovery.'],
+        ['Go Live', 'Deliver automated store notifications 24/7.']
+      ]
+    },
+    'hubspot': {
+      cat: 'HUBSPOT · CRM INTEGRATION PORTAL',
+      name: 'HubSpot',
+      h1: 'Convert More With <span>HubSpot + WhatsApp.</span>',
+      desc: 'Connect HubSpot CRM workflows and deal pipelines with Target Advertising for automated WhatsApp & SMS engagement.',
+      features: [
+        ['Contact Sync & Deal Triggers', 'Trigger messages automatically when deals move across pipeline stages.'],
+        ['Form Follow-ups & Lead Scoring', 'Instant WhatsApp greetings for new HubSpot form submissions.'],
+        ['Workflow Actions & Mapping', 'Map HubSpot contact properties directly into templates.']
+      ],
+      useCases: ['Contact Sync', 'Deal Triggers', 'Form Follow-ups', 'Lead Scoring'],
+      flowTitle: 'HubSpot Workflow Builder → Deal Stage Alerts',
+      flowSteps: [
+        ['1. Deal Stage Trigger', 'Detect when a contact or deal enters a target stage.'],
+        ['2. Property Mapping', 'Pull contact name, company, and owner automatically.'],
+        ['3. Send WhatsApp Alert', 'Deliver timely follow-ups and track engagement analytics.']
+      ],
+      stdSteps: [
+        ['Connect HubSpot', 'Authorize your HubSpot portal.'],
+        ['Build Workflow', 'Add WhatsApp/SMS action to your HubSpot Workflow.'],
+        ['Track Conversions', 'Monitor replies and pipeline movement.']
+      ]
+    },
+    'google-sheets': {
+      cat: 'GOOGLE SHEETS · OFFICIAL ADD-ON',
+      name: 'Google Sheets',
+      h1: 'The Ultimate Messaging Tab For <span>Google Sheets.</span>',
+      desc: 'Broadcast WhatsApp, RCS, and Bulk SMS directly from your Google Sheets rows using our lightweight Apps Script add-on.',
+      features: [
+        ['Direct Integration', 'Send messages straight from your spreadsheet without exporting CSVs.'],
+        ['Bulk Messaging', 'Select multiple rows and dispatch personalized campaigns in one click.'],
+        ['Dynamic Variables', 'Automatically merge columns like Name, Amount, Date, and City.']
+      ],
+      useCases: ['Bulk Marketing Blasts', 'Payment Nudges', 'Event Invitations', 'Operational Alerts'],
+      flowTitle: 'Google Sheets Add-on → Bulk Send',
+      flowSteps: [
+        ['1. Install Apps Script', 'Add the Target Advertising messaging tab to your Google Sheet.'],
+        ['2. Login with API Key', 'Enter your workspace key once inside the Sheet sidebar.'],
+        ['3. Select & Send', 'Highlight rows, pick template, and send immediately.']
+      ],
+      guides: [{ slug: 'integrations/googlesheet/guides/google-sheets-bulk-send', title: 'Step-by-Step Setup Guide for Google Sheets' }],
+      stdSteps: [
+        ['Install Apps Script', 'Open Extensions → Apps Script in Google Sheets.'],
+        ['Login with API Key', 'Authenticate your Target Advertising account.'],
+        ['Select & Send', 'Choose rows and dispatch personalized messages.']
+      ]
+    },
+    'freshsales': {
+      cat: 'FRESHSALES · CRM SALES PLATFORM',
+      name: 'FreshSales',
+      h1: 'Close More Deals With <span>Freshsales + WhatsApp.</span>',
+      desc: 'Automate lead engagement, deal stage alerts, smart sequences, and two-way WhatsApp chat inside Freshsales.',
+      features: [
+        ['Lead Engagement & Sequences', 'Send instant welcome messages when new leads are created.'],
+        ['Click-to-WhatsApp & Two-Way Chat', 'Engage prospects directly from Freshsales deal records.'],
+        ['Contact Scoring & Field Mapping', 'Trigger personalized follow-ups based on lead score rules.']
+      ],
+      useCases: ['Lead Engagement', 'Deal Stage Alerts', 'Click-to-WhatsApp', 'Sales Insights'],
+      flowTitle: 'Freshsales Workflow Rule → New Lead Welcome',
+      flowSteps: [
+        ['1. Lead Created Trigger', 'Detect new lead creation with score conditions.'],
+        ['2. Map Lead Details', 'Pull lead name, phone, and assigned sales rep.'],
+        ['3. Send Welcome Message', 'Deliver instant WhatsApp greeting automatically.']
+      ],
+      stdSteps: [
+        ['Connect Freshsales', 'Link your Freshsales CRM account.'],
+        ['Set Workflow Rule', 'Define lead/deal triggers and field mappings.'],
+        ['Launch', 'Close deals faster with instant follow-ups.']
+      ]
+    },
+    'zoho-projects': {
+      cat: 'ZOHO PROJECTS · PROJECT MANAGEMENT · WEBHOOK READY',
+      name: 'Zoho Projects',
+      h1: 'Keep Your Team In Sync With <span>Zoho Projects.</span>',
+      desc: 'Project updates, task assignments, milestone deadlines, bug tracker escalations, and sprint summaries delivered straight to WhatsApp.',
+      capTitle: 'Project Updates Delivered via WhatsApp',
+      marquee: ['Zoho Projects', 'Task Updates', 'Milestone Alerts', 'Bug Tracker', 'Timesheet Reminders', 'WhatsApp API', 'Sprint Reports', 'Team Chat', 'Gantt Charts', 'Webhooks', 'REST API', 'Resource Planning'],
+      features: [
+        ['Task Notifications', 'Notify team members via WhatsApp when tasks are assigned, updated, or completed.'],
+        ['Milestone Alerts', 'Send automated reminders before milestone deadlines to keep projects on track.'],
+        ['Team Updates', 'Broadcast daily standup summaries and project status to team WhatsApp groups.'],
+        ['Bug Tracker Alerts', 'Route bug reports and issue updates to relevant developers via WhatsApp.'],
+        ['Timesheet Reminders', 'Send weekly timesheet reminders to employees who have not logged hours.'],
+        ['Webhook Triggers', 'Use Zoho Projects webhooks to trigger custom WhatsApp messages on any event.'],
+        ['Sprint Planning', 'Share sprint planning summaries and capacity reports via WhatsApp.'],
+        ['Escalation Alerts', 'Alert managers on WhatsApp when tasks are overdue or bugs remain unresolved.'],
+        ['Status Transitions', 'Trigger WhatsApp notifications when task status changes in Kanban boards.']
+      ],
+      useCases: ['Free plan', 'Webhooks', 'Task alerts', '98.9% uptime', 'Bug tracker'],
+      flowTitle: 'Task Completed → WhatsApp Alert (@ Zoho Projects Webhook)',
+      flowSteps: [
+        ['EVENT · Task Status Changed', 'Task status changed to Completed in any Zoho Projects board.'],
+        ['MAP · Project & Assignee Fields', 'Attach task_name, project_title, and owner_phone automatically.'],
+        ['SEND · Send WhatsApp to Project Owner', 'Template: task_completed — Variables: task_name, project, assignee — Connected & Template Approved.']
+      ],
+      stdSteps: [
+        ['Open Project Settings', 'Navigate to Webhooks inside Zoho Projects Portal Setup.'],
+        ['Bind Task & Bug Events', 'Select task completion, milestone due, or bug escalation triggers.'],
+        ['Activate WhatsApp Alerts', 'Keep your entire delivery team synced in real time via Target Advertising.']
+      ],
+      ctaTitle: 'Never miss a project update again.',
+      ctaDesc: 'Connect Zoho Projects, configure webhooks, and keep your entire team updated via WhatsApp.'
+    },
+    'freshdesk': {
+      cat: 'FRESHDESK · HELPDESK PLATFORM',
+      name: 'Freshdesk',
+      h1: 'World-class Support With <span>Freshdesk + WhatsApp.</span>',
+      desc: 'Automate ticket alerts, two-way customer chat, SLA reminders, and post-resolution CSAT surveys on WhatsApp.',
+      features: [
+        ['Ticket & SLA Alerts', 'Instant notifications when tickets are opened, assigned, or resolved.'],
+        ['Two-Way WhatsApp Support', 'Handle customer replies smoothly inside your support workflow.'],
+        ['Automated CSAT Surveys', 'Collect customer feedback automatically after ticket closure.']
+      ],
+      useCases: ['Ticket Alerts', 'Two-way Chat', 'SLA Reminders', 'CSAT Surveys'],
+      flowTitle: 'Freshdesk Automation Rule → CSAT Survey',
+      flowSteps: [
+        ['1. Ticket Resolved Trigger', 'Freshdesk automation rule detects ticket closure.'],
+        ['2. Map Ticket Variables', 'Insert customer_name and ticket_id automatically.'],
+        ['3. Send CSAT Survey', 'Dispatches csat_survey template on WhatsApp.']
+      ],
+      stdSteps: [
+        ['Open Freshdesk Admin', 'Go to Automations → Ticket Updates.'],
+        ['Add Notification Action', 'Connect Target Advertising WhatsApp template.'],
+        ['Measure CSAT', 'Collect higher customer feedback rates effortlessly.']
+      ]
+    },
+    'erp': {
+      cat: 'ERP · ENTERPRISE RESOURCE PLANNING',
+      name: 'ERP',
+      h1: 'Turn ERP events into <span>instant customer messages.</span>',
+      desc: 'Connect SAP, Oracle, Dynamics, Odoo, or Tally to Target Advertising and automate invoice alerts, inventory notifications, dispatch updates, and order confirmations across WhatsApp, RCS, and SMS.',
+      features: [
+        ['Invoice & Payment Alerts', 'Send GST invoice PDFs and payment due reminders automatically.'],
+        ['Inventory Triggers', 'Alert procurement or dealers when stock thresholds are hit.'],
+        ['Dispatch & Delivery', 'Share LR numbers, e-way bill updates, and live dispatch alerts.'],
+        ['Any ERP, One API', 'Works across SAP, Oracle, Tally, Odoo, and custom ERPs.']
+      ],
+      useCases: ['Invoice & Payment Alerts', 'Inventory Triggers', 'Dispatch & Delivery', 'Order Lifecycle'],
+      flowTitle: 'ERP Event → Webhook + REST API → Omnichannel Alert',
+      flowSteps: [
+        ['1. ERP Event Fires', 'Invoice generated, payment received, or goods dispatched.'],
+        ['2. Route Selection', 'Choose Official WhatsApp API, Multimedia RCS, or Bulk SMS.'],
+        ['3. Customer Notified', 'Dealer or buyer receives verified instant alert.']
+      ],
+      stdSteps: [
+        ['Connect ERP', 'Link Tally, SAP, Odoo, or custom ERP via single webhook.'],
+        ['Map Events', 'Configure invoice, dispatch, and payment triggers.'],
+        ['Go Live', 'Automate 100% of operational messaging.']
+      ]
+    },
+    'ums': {
+      cat: 'UMS · UNIFIED MESSAGING SUITE',
+      name: 'UMS',
+      h1: 'Every channel, <span>one shared inbox.</span>',
+      desc: 'UMS unifies WhatsApp, RCS, SMS, voice, and email into a single agent workspace — with smart routing, role-based access, SLAs, and live analytics so your team replies faster from one place.',
+      features: [
+        ['Unified Inbox', 'Handle WhatsApp, RCS, SMS, and Voice enquiries from one desk.'],
+        ['Smart Routing & Roles', 'Assign conversations by department, region, or agent availability.'],
+        ['Canned Replies & SLAs', 'Respond in seconds with pre-approved templates and SLA tracking.'],
+        ['Compliance & Live Analytics', 'Full audit trail and real-time team performance metrics.']
+      ],
+      useCases: ['Unified Inbox', 'Smart Routing', 'Teams & Roles', 'Live Analytics'],
+      flowTitle: 'Omnichannel Agent Desk',
+      flowSteps: [
+        ['1. Customer Reaches Out', 'Message arrives on WhatsApp, RCS, or Missed Call.'],
+        ['2. Smart Agent Routing', 'Automatically assigned to the right Surat/regional desk.'],
+        ['3. Fast Resolution', 'Agent replies with canned templates and logs outcome.']
+      ],
+      stdSteps: [
+        ['Onboard Team', 'Add agents and define department roles.'],
+        ['Connect Channels', 'Link WhatsApp, RCS, SMS, and Cloud IVR.'],
+        ['Manage Conversations', 'Track SLAs and customer satisfaction live.']
+      ]
+    },
+    'webhook': {
+      cat: 'WEBHOOK ENGINE · REAL-TIME EVENTS',
+      name: 'Webhook',
+      h1: 'Real-Time Event Delivery via <span>Webhooks.</span>',
+      desc: 'Push inbound customer replies, delivery receipts (DLRs), RCS CTA clicks, and missed call events to any endpoint in real time.',
+      features: [
+        ['Instant DLR Callbacks', 'Receive sent, delivered, read, and failed status events immediately.'],
+        ['Inbound Reply Forwarding', 'Forward customer WhatsApp & RCS replies to your system.'],
+        ['CTA Lead Notifications', 'Capture mobile numbers of users who click RCS CTA buttons.'],
+        ['Automatic Retry Queue', 'Built-in retries and delivery audit logs.']
+      ],
+      useCases: ['DLR Tracking', 'Inbound Chat Sync', 'CTA Click Leads', 'Missed Call Alerts'],
+      flowTitle: 'Event Trigger → Real-Time Webhook Dispatch',
+      flowSteps: [
+        ['1. Event Occurs', 'Message delivered, read, CTA clicked, or missed call received.'],
+        ['2. Signed Delivery', 'Target Advertising dispatches the event to your endpoint.'],
+        ['3. CRM Updated', 'Your CRM or sheet records the status & lead instantly.']
+      ],
+      stdSteps: [
+        ['Add Endpoint URL', 'Enter your HTTPS callback URL in settings.'],
+        ['Select Events', 'Choose DLR, Inbound Reply, or Missed Call triggers.'],
+        ['Verify & Activate', 'Test live delivery and monitor webhook logs.']
+      ]
+    },
+    'automation': {
+      cat: 'OMNICHANNEL AUTOMATION · WORKFLOWS',
+      name: 'Automation',
+      h1: 'Automate Customer Journeys Across <span>Every Channel.</span>',
+      desc: 'Build automated follow-up sequences combining Official WhatsApp API, Multimedia RCS, Bulk SMS, and Smart Voice IVR.',
+      features: [
+        ['Smart Channel Fallback', 'Send Multimedia RCS or WhatsApp first, auto-fallback to Bulk SMS.'],
+        ['Missed Call Workflows', 'Trigger instant WhatsApp brochure + IVR callback on missed calls.'],
+        ['Scheduled Campaigns', 'Automate recurring festive, renewal, and EMI reminder blasts.']
+      ],
+      useCases: ['Lead Nurturing', 'Channel Fallback', 'Missed Call Callback', 'Scheduled Blasts'],
+      flowTitle: 'Visual Omnichannel Automation',
+      flowSteps: [
+        ['1. Choose Trigger', 'New lead, missed call, or scheduled Target Database blast.'],
+        ['2. Select Primary & Fallback', 'RCS/WhatsApp primary with 100% Bulk SMS fallback.'],
+        ['3. Capture Leads', 'Export CTA clickers and replies automatically.']
+      ],
+      stdSteps: [
+        ['Pick Trigger', 'Define when your automation starts.'],
+        ['Add Channels', 'Combine WhatsApp, RCS, SMS, and Voice steps.'],
+        ['Launch & Scale', 'Monitor conversion rates in real time.']
+      ]
+    },
+    'jira': {
+      cat: 'JIRA · ISSUE TRACKING ALERTS',
+      name: 'Jira',
+      h1: 'Keep Your Dev Team In Sync With <span>Jira.</span>',
+      desc: 'Send instant WhatsApp & SMS alerts for critical bugs, sprint updates, SLA escalations, and release notifications.',
+      features: [
+        ['Issue & Escalation Alerts', 'Notify engineering leads immediately on critical bugs.'],
+        ['Sprint & PR Updates', 'Keep stakeholders updated on sprint transitions.']
+      ],
+      useCases: ['Issue Alerts', 'Sprint Updates', 'Escalations', 'SLA Monitoring'],
+      flowTitle: 'Jira Webhook Escalation → Critical Bug Alert',
+      flowSteps: [
+        ['1. Critical Issue Created', 'Jira detects P1/Critical bug or SLA breach.'],
+        ['2. Map Issue Details', 'Attaches issue_key, summary, and reporter.'],
+        ['3. WhatsApp Escalation', 'Sends critical_bug_alert template to on-call team.']
+      ],
+      stdSteps: [
+        ['Open Jira Automation', 'Create a webhook trigger rule in Jira.'],
+        ['Map Issue Fields', 'Include key, summary, and priority.'],
+        ['Enable Alerts', 'Receive instant incident alerts on WhatsApp.']
+      ]
+    },
+    'intercom': {
+      cat: 'INTERCOM · CUSTOMER MESSAGING',
+      name: 'Intercom',
+      h1: 'Unify Customer Messaging With <span>Intercom + WhatsApp.</span>',
+      desc: 'Extend Intercom outbound messaging, Series Builder, and user segments directly to WhatsApp.',
+      features: [
+        ['Series Builder Integration', 'Trigger WhatsApp onboarding & retention steps from Intercom.'],
+        ['Bot Handoff & Unified Inbox', 'Keep customer context synced across web and WhatsApp.']
+      ],
+      useCases: ['Outbound Messages', 'Bot Handoff', 'User Segments', 'Series Builder'],
+      flowTitle: 'Intercom Series Builder → WhatsApp Onboarding',
+      flowSteps: [
+        ['1. User Enters Series', 'Segment rule triggers inside Intercom Series Builder.'],
+        ['2. Send WhatsApp Step', 'Delivers branded onboarding message via Target Advertising.'],
+        ['3. Sync Engagement', 'Track replies and conversation tags seamlessly.']
+      ],
+      stdSteps: [
+        ['Connect Intercom', 'Authorize Intercom Series integration.'],
+        ['Add WhatsApp Step', 'Pick your onboarding or support template.'],
+        ['Publish Series', 'Reach customers where they already are.']
+      ]
+    },
+    'make': {
+      cat: 'MAKE.COM · VISUAL WORKFLOW AUTOMATION',
+      name: 'Make.com',
+      h1: 'Automate Anything With <span>Make + WhatsApp.</span>',
+      desc: 'Design visual no-code scenarios in Make.com connecting Google Sheets, CRMs, Router/Filter modules, and WhatsApp.',
+      features: [
+        ['Visual Scenario Builder', 'Connect Google Sheets, CRMs, Routers, and Filters visually.'],
+        ['Template & Media Support', 'Send rich media WhatsApp, RCS, and Bulk SMS in any scenario.']
+      ],
+      useCases: ['Template Messaging', 'Instant Webhooks', 'Complex Logic', 'CRM Sync'],
+      flowTitle: 'Make Scenario Builder → CRM to WhatsApp',
+      flowSteps: [
+        ['1. Trigger Module', 'Start from Google Sheets, CRM, or custom Webhook.'],
+        ['2. Router & Filter', 'Apply conditional logic for channel selection.'],
+        ['3. Dispatch Campaign', 'Send WhatsApp or SMS automatically without code.']
+      ],
+      stdSteps: [
+        ['Create Scenario', 'Add your trigger app in Make.com.'],
+        ['Connect Messaging Module', 'Map recipient phone and template variables.'],
+        ['Run Scenario', 'Automate workflows visually without code.']
+      ]
+    },
+    'rest-api': {
+      cat: 'DEVELOPER HUB · UNIFIED API',
+      name: 'REST APIs & Webhooks',
+      h1: 'One Unified API for <span>Omnichannel Conversations.</span>',
+      desc: 'Send WhatsApp, Multimedia RCS, Bulk SMS, and Voice calls from your custom backend — visit our dedicated Developer Hub for full technical documentation.',
+      features: [
+        ['Unified REST Endpoints', 'Single integration for WhatsApp, RCS, Bulk SMS, and Voice.'],
+        ['Bearer Auth & HMAC Webhooks', 'Enterprise-grade security with real-time delivery callbacks.']
+      ],
+      useCases: ['2FA OTPs', 'Order Notifications', 'CRM Sync', 'Custom Backends'],
+      flowTitle: 'Developer API Integration',
+      flowSteps: [
+        ['1. Generate API Key', 'Create your Bearer token in Target Advertising dashboard.'],
+        ['2. Integrate Endpoint', 'See full technical examples on our Developer Hub page.'],
+        ['3. Monitor Logs', 'Track real-time DLRs and webhook events.']
+      ],
+      stdSteps: [
+        ['Get API Key', 'Request sandbox & production credentials.'],
+        ['Open Developer Hub', 'Review cURL & JSON docs on developer.html.'],
+        ['Go Live', 'Scale to 10K+ TPS with carrier-grade uptime.']
+      ]
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const slug = (params.get('app') || 'moengage').toLowerCase();
+  const data = apps[slug] || apps['moengage'];
+
+  document.title = data.name + ' Integration | Target Advertising';
+  document.getElementById('intCategory').textContent = data.cat;
+  document.getElementById('intTitle').innerHTML = data.h1;
+  document.getElementById('intDesc').textContent = data.desc;
+  document.getElementById('intCapTitle').textContent = data.capTitle || ('Automate ' + data.name + ' Workflows');
+  document.getElementById('intFlowTitle').textContent = data.flowTitle;
+  document.getElementById('intCtaBadge').textContent = data.name.toUpperCase() + ' CONNECTOR';
+  document.getElementById('intCtaTitle').textContent = data.ctaTitle || ('Ready to automate ' + data.name + '?');
+  document.getElementById('intCtaDesc').textContent = data.ctaDesc || ('Connect ' + data.name + ' with Target Advertising for WhatsApp, RCS, and Bulk SMS workflows.');
+
+  const waUrl = 'https://wa.me/919374715384?text=' + encodeURIComponent('Hi Target Advertising, I want to set up the ' + data.name + ' integration.');
+  document.getElementById('intWaBtn').href = waUrl;
+  document.getElementById('intCtaWa').href = waUrl;
+
+  const marqueeItems = data.marquee || [data.name, 'WhatsApp Business API', 'RCS Messaging', 'Bulk SMS', 'Webhooks', 'REST API', '2-Way Sync', 'Real-Time Alerts'];
+  document.getElementById('intMarquee').innerHTML = marqueeItems.map(m => '<span class="tag tag-yellow">' + m + '</span>').join('');
+
+  document.getElementById('intFeatures').innerHTML = data.features.map((f, idx) =>
+    '<div class="card"><div class="card-icon">0' + (idx + 1) + '</div><h3>' + f[0] + '</h3><p>' + f[1] + '</p></div>'
+  ).join('');
+
+  const pillsHtml = data.useCases.map(u => '<span class="usecase-pill">' + u + '</span>').join('');
+  document.getElementById('intUseCases').innerHTML = pillsHtml;
+  document.getElementById('intCtaPills').innerHTML = pillsHtml;
+
+  document.getElementById('intFlowSteps').innerHTML = data.flowSteps.map(s =>
+    '<div class="feature-item"><div class="check">&rarr;</div><div class="text"><h4>' + s[0] + '</h4><p>' + s[1] + '</p></div></div>'
+  ).join('');
+
+  if (data.configPreview) {
+    const cfg = document.getElementById('intConfigBox');
+    cfg.style.display = 'block';
+    cfg.className = 'config-panel';
+    cfg.textContent = data.configPreview;
+  }
+
+  document.getElementById('intStdSteps').innerHTML = data.stdSteps.map((s, idx) =>
+    '<div class="step"><div class="step-number">' + (idx + 1) + '</div><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'
+  ).join('');
+
+  const guides = (typeof guideMap !== 'undefined' && guideMap[slug]) ? guideMap[slug] : [];
+  if (guides.length > 0) {
+    document.getElementById('intGuidesSection').style.display = 'block';
+    document.getElementById('intGuidesGrid').innerHTML = guides.map(g =>
+      '<a href="guide-detail.html?app=' + slug + '&guide=' + g[0] + '" class="card" style="display:block;text-decoration:none;">' +
+      '<div class="card-icon">&#128216;</div><h3>' + g[1] + '</h3><p>' + g[2] + '</p>' +
+      '<div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--yellow);">Read Setup Guide &rarr;</div></a>'
+    ).join('');
+  }
+
+  const fb = document.getElementById('intMockFeedback');
+  document.getElementById('intTestBtn').addEventListener('click', () => {
+    fb.textContent = '✓ Simulated ' + data.name + ' webhook event dispatched successfully (200 OK).';
+  });
+  document.getElementById('intSaveBtn').addEventListener('click', () => {
+    fb.textContent = '✓ Workflow configuration saved locally. Connect your API key via Target Advertising to go live.';
+  });
+</script>
+</body>
+</html>

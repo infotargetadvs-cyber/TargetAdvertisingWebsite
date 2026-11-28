@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Products | Target Advertising</title>
+  <meta name="description" content="Explore Target Advertising's full suite of enterprise communication products — WhatsApp Business API, RCS Messaging, Bulk SMS, Smart Voice IVR, and Voice Solutions." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* ===================== PAGE-SPECIFIC STYLES ===================== */
+
+    /* Hero */
+    .products-hero {
+      background: linear-gradient(135deg, #F8FAFC 0%, #EEF5FF 60%, #FFFFFF 100%);
+      padding: 120px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .products-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(36, 99, 235,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .products-hero .badge {
+      display: inline-block;
+      background: rgba(36, 99, 235,0.12);
+      color: #2463EB;
+      border: 1px solid rgba(36, 99, 235,0.3);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .products-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #172B4D;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .products-hero h1 span {
+      color: #2463EB;
+    }
+    .products-hero p {
+      font-size: 1.15rem;
+      color: #64748B;
+      max-width: 620px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Product Cards Grid */
+    .products-grid-section {
+      padding: 90px 0;
+      background: #F8FAFC;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: #172B4D;
+      margin-bottom: 12px;
+    }
+    .section-header h2 span {
+      color: #2463EB;
+    }
+    .section-header p {
+      color: #64748B;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .products-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .product-card {
+      background: #F7F9FC;
+      border: 1px solid #F1F5F9;
+      border-radius: 16px;
+      padding: 36px 32px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(36, 99, 235,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(36, 99, 235,0.1);
+    }
+    .product-card-icon {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .product-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #172B4D;
+      margin-bottom: 12px;
+    }
+    .product-card > p {
+      color: #64748B;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+    .product-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      flex: 1;
+    }
+    .product-features li {
+      color: #334155;
+      font-size: 0.9rem;
+      padding: 7px 0;
+      border-bottom: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .product-features li:last-child {
+      border-bottom: none;
+    }
+    .product-features li::before {
+      content: '✓';
+      color: #2463EB;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-learn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #2463EB;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(36, 99, 235,0.4);
+      border-radius: 8px;
+      padding: 10px 20px;
+      transition: background 0.2s, color 0.2s;
+      justify-content: center;
+    }
+    .btn-learn:hover {
+      background: #2463EB;
+      color: #FFFFFF;
+    }
+
+    /* Omni Workspace */
+    .omni-section {
+      padding: 90px 0;
+      background: #F8FAFC;
+      border-top: 1px solid #F1F5F9;
+    }
+    .omni-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .omni-feature-item {
+      background: #F7F9FC;
+      border: 1px solid #F1F5F9;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .omni-feature-item:hover {
+      border-color: rgba(36, 99, 235,0.3);
+      transform: translateY(-4px);
+    }
+    .omni-feature-item .omni-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .omni-feature-item h4 {
+      color: #172B4D;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Stats */
+    .stats-section {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #F7F9FC 0%, #EEF5FF 100%);
+      border-top: 1px solid #F1F5F9;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+    }
+    .stat-box {
+      text-align: center;
+      padding: 32px 20px;
+      background: rgba(23, 43, 77, 0.08);
+      border: 1px solid #F1F5F9;
+      border-radius: 14px;
+      transition: border-color 0.3s;
+    }
+    .stat-box:hover {
+      border-color: rgba(36, 99, 235,0.3);
+    }
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #2463EB;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: #64748B;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Certifications */
+    .certs-section {
+      padding: 80px 0;
+      background: #F8FAFC;
+    }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .cert-card {
+      background: #F7F9FC;
+      border: 1px solid #F1F5F9;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .cert-card:hover {
+      border-color: rgba(36, 99, 235,0.4);
+      transform: translateY(-4px);
+    }
+    .cert-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .cert-card h4 {
+      color: #172B4D;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .cert-badge {
+      display: inline-block;
+      background: rgba(34,197,94,0.15);
+      color: #22C55E;
+      border: 1px solid rgba(34,197,94,0.3);
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 90px 0;
+      background: linear-gradient(135deg, #F7F9FC 0%, #EEF5FF 100%);
+      text-align: center;
+      border-top: 1px solid #F1F5F9;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: #172B4D;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 span {
+      color: #2463EB;
+    }
+    .cta-section p {
+      color: #64748B;
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Utility */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: #2463EB;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #1D4ED8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(36, 99, 235,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #172B4D;
+      border: 1px solid #30363D;
+    }
+    .btn-outline:hover {
+      border-color: #2463EB;
+      color: #2463EB;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/images/logo.png" alt="Target Advertising Logo" />
+  </a>
+
+  <ul class="nav-links">
+    <!-- PRODUCTS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="products.html">Products</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">Messaging Solutions</div>
+            <a href="whatsapp-chatbot.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Official WhatsApp Service</div>
+                <div class="mega-item-desc">Enable automated conversations via WhatsApp with no coding required</div>
+              </div>
+            </a>
+            <a href="rcs-messaging.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/><rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">RCS Business Messaging</div>
+                <div class="mega-item-desc">Interactive and rich messaging for a modern customer experience on mobile</div>
+              </div>
+            </a>
+            <a href="bulk-sms-gateway.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.4"/><path d="M5 9l11 8.5L27 9" stroke="#2463EB" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Bulk SMS Gateway</div>
+                <div class="mega-item-desc">Send personalized OTPs, alerts &amp; promotional SMS at enterprise scale</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">Voice &amp; Automation</div>
+            <a href="smart-voice-ivr.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Smart Voice IVR</div>
+                <div class="mega-item-desc">Multi-level cloud IVR, missed call engine &amp; two-way number masking</div>
+              </div>
+            </a>
+            <a href="voice-solutions.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/><path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">Voice Solutions</div>
+                <div class="mega-item-desc">Automated outbound dialer (OBD) &amp; carrier-grade cloud telephony</div>
+              </div>
+            </a>
+            <a href="products.html" class="mega-item">
+              <div class="mega-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2463EB" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </div>
+              <div>
+                <div class="mega-item-title">All CPaaS Products</div>
+                <div class="mega-item-desc">Explore our complete omnichannel communication workspace</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">Popular Plan</span>
+              <h4>Multimedia RCS @ 27 Paisa</h4>
+              <p>Verified Blue Tick, image/video carousels, read receipts &amp; curated Target Segment Database.</p>
+            </div>
+            <a href="rcs-messaging.html" class="mega-feature-link">Explore capabilities ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- INTEGRATIONS MEGA MENU -->
+    <li class="nav-dropdown has-mega">
+      <a href="integrations.html">Integrations</a>
+      <div class="mega-menu">
+        <div class="mega-grid">
+          <div>
+            <div class="mega-col-title">CRM &amp; Marketing</div>
+            <a href="integration-detail.html?app=zoho-crm" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF5A5F;font-weight:800;font-size:12px;">ZO</span></div>
+              <div>
+                <div class="mega-item-title">Zoho CRM &amp; Ecosystem</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS directly from Zoho CRM workflow rules</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=moengage" class="mega-item">
+              <div class="mega-icon"><span style="color:#FB923C;font-weight:800;font-size:12px;">ME</span></div>
+              <div>
+                <div class="mega-item-title">MoEngage &amp; WebEngage</div>
+                <div class="mega-item-desc">Omnichannel webhook nodes for automated retention campaigns</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=google-sheets" class="mega-item">
+              <div class="mega-icon"><span style="color:#22C55E;font-weight:800;font-size:12px;">GS</span></div>
+              <div>
+                <div class="mega-item-title">Google Sheets</div>
+                <div class="mega-item-desc">Trigger WhatsApp &amp; SMS automatically from spreadsheet rows</div>
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="mega-col-title">E-Commerce &amp; Developer APIs</div>
+            <a href="integration-detail.html?app=shopify" class="mega-item">
+              <div class="mega-icon"><span style="color:#95BF47;font-weight:800;font-size:12px;">SH</span></div>
+              <div>
+                <div class="mega-item-title">Shopify &amp; WooCommerce</div>
+                <div class="mega-item-desc">Abandoned cart recovery, COD verification &amp; order tracking alerts</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=zapier" class="mega-item">
+              <div class="mega-icon"><span style="color:#FF6B2B;font-weight:800;font-size:12px;">ZP</span></div>
+              <div>
+                <div class="mega-item-title">Zapier, Make &amp; Pabbly</div>
+                <div class="mega-item-desc">Connect 6,000+ apps with zero-code automated workflows</div>
+              </div>
+            </a>
+            <a href="integration-detail.html?app=rest-api" class="mega-item">
+              <div class="mega-icon"><span style="color:#2463EB;font-weight:800;font-size:11px;">API</span></div>
+              <div>
+                <div class="mega-item-title">REST APIs &amp; Webhooks</div>
+                <div class="mega-item-desc">Bearer-auth JSON endpoints, SMPP binds &amp; real-time DLR callbacks</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mega-feature-card">
+            <div>
+              <span class="mega-feature-badge">50+ Connectors</span>
+              <h4>Plug Into Your Stack</h4>
+              <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
+            </div>
+            <a href="integrations.html" class="mega-feature-link">See all integrations ›</a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <!-- COMPANY DROPDOWN -->
+    <li class="nav-dropdown">
+      <a href="about-us.html">Company</a>
+      <div class="dropdown-menu">
+        <a href="about-us.html">
+          <span class="icon">🏢</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">About Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">17+ years of business growth</div>
+          </div>
+        </a>
+        <a href="careers.html">
+          <span class="icon">💼</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Careers</div>
+            <div style="font-size:11.5px;color:var(--gray);">Join our team in Surat</div>
+          </div>
+        </a>
+        <a href="contact-us.html">
+          <span class="icon">📞</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Contact Us</div>
+            <div style="font-size:11.5px;color:var(--gray);">Surat • +91 93747 15384</div>
+          </div>
+        </a>
+        <a href="faq.html">
+          <span class="icon">❓</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">FAQ Page</div>
+            <div style="font-size:11.5px;color:var(--gray);">DLT, WhatsApp &amp; RCS answers</div>
+          </div>
+        </a>
+        <a href="blog.html">
+          <span class="icon">📰</span>
+          <div>
+            <div style="font-weight:600;color:var(--white);font-size:13.5px;">Blog (64 Articles)</div>
+            <div style="font-size:11.5px;color:var(--gray);">Guides &amp; industry insights</div>
+          </div>
+        </a>
+      </div>
+    </li>
+
+    <li><a href="plugin.html">Plugin</a></li>
+    <li><a href="compliance.html">Compliance</a></li>
+    <li><a href="contact-us.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary">
+      Request Demo
+    </a>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-section">Products</div>
+    <a href="products.html">🏪 All Products</a><a href="whatsapp-chatbot.html">💬 WhatsApp Business API</a><a href="rcs-messaging.html">📡 RCS Messaging</a><a href="bulk-sms-gateway.html">📩 Bulk SMS Gateway</a><a href="smart-voice-ivr.html">📞 Smart Voice IVR</a><a href="voice-solutions.html">🎙️ Voice Solutions</a>
+    <div class="mobile-section">Company</div>
+    <a href="integrations.html">🔗 Integrations</a><a href="index.html#about">ℹ️ About Us</a><a href="index.html#contact">📧 Contact</a>
+    <div style="padding:16px;"><a href="https://wa.me/919374715384" target="_blank" class="btn btn-whatsapp" style="width:100%;justify-content:center;">📲 Book a Demo on WhatsApp</a></div>
+  </div>
+
+  <!-- SECTION 1: HERO -->
+  <section class="products-hero">
+    <div class="container">
+      <span class="badge">All-in-One Enterprise Communication Platform</span>
+      <h1>Every Channel. Every Customer.<br><span>One Platform.</span></h1>
+      <p>Target Advertising unifies WhatsApp, RCS, Bulk SMS, Smart IVR, and Voice — giving your business a single powerful hub to reach customers across every touchpoint.</p>
+      <div class="hero-ctas">
+        <a href="#products-grid" class="btn btn-primary">🏪 Explore Products</a>
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-outline">📲 Book a Demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PRODUCT CARDS GRID -->
+  <section class="products-grid-section" id="products-grid">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our <span>Products</span></h2>
+        <p>Six powerful communication channels, each built for enterprise scale and reliability.</p>
+      </div>
+      <div class="products-cards-grid">
+
+        <!-- WhatsApp Business API -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/>
+              <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <h3>WhatsApp Business API</h3>
+          <p>Connect with over 500M+ WhatsApp users in India through the official Meta BSP channel. Automate conversations, run campaigns, and provide real-time support at scale.</p>
+          <ul class="product-features">
+            <li>AI-powered chatbot flows & auto-replies</li>
+            <li>Broadcast campaigns with rich media</li>
+            <li>Multi-agent live chat with shared inbox</li>
+            <li>Official Meta Business Solution Provider</li>
+          </ul>
+          <a href="whatsapp-chatbot.html" class="btn-learn">Explore WhatsApp API →</a>
+        </div>
+
+        <!-- RCS Business Messaging -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="6" width="18" height="14" rx="4" fill="#38BDF8"/>
+              <path d="M8 20v4l4.5-4H8z" fill="#38BDF8"/>
+              <rect x="11" y="12" width="17" height="13" rx="4" fill="#1A73E8"/>
+              <path d="M24 25v4l-4.5-4H24z" fill="#1A73E8"/>
+              <circle cx="16.5" cy="18.5" r="1.2" fill="#FFF"/>
+              <circle cx="20" cy="18.5" r="1.2" fill="#FFF"/>
+              <circle cx="23.5" cy="18.5" r="1.2" fill="#FFF"/>
+            </svg>
+          </span>
+          <h3>RCS Business Messaging</h3>
+          <p>Deliver rich, branded messages directly to Android native inboxes — no app required. Upgrade from plain SMS to interactive cards, carousels, and suggested replies.</p>
+          <ul class="product-features">
+            <li>Branded sender ID with verified checkmark</li>
+            <li>Interactive buttons & quick replies</li>
+            <li>Rich media: images, videos, carousels</li>
+            <li>Read receipts & delivery tracking</li>
+          </ul>
+          <a href="rcs-messaging.html" class="btn-learn">Explore RCS Messaging →</a>
+        </div>
+
+        <!-- Enterprise Bulk SMS -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="7" width="26" height="18" rx="3.5" stroke="#2463EB" stroke-width="2.2" fill="rgba(36, 99, 235,0.12)"/>
+              <path d="M4.5 8.5L16 17.5l11.5-9" stroke="#2463EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 19l-2 4.5 4.5-3.5" fill="#2463EB"/>
+            </svg>
+          </span>
+          <h3>Enterprise Bulk SMS</h3>
+          <p>Reach any mobile user instantly with our TRAI/DLT-compliant Bulk SMS gateway. Send transactional alerts, promotional campaigns, or OTPs with zero delivery delays.</p>
+          <ul class="product-features">
+            <li>DLT-registered sender IDs & templates</li>
+            <li>Transactional, promotional & OTP routes</li>
+            <li>99.9% delivery rate with smart routing</li>
+            <li>Real-time delivery reports & analytics</li>
+          </ul>
+          <a href="bulk-sms-gateway.html" class="btn-learn">Explore Bulk SMS →</a>
+        </div>
+
+        <!-- Voice & Smart IVR -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8.5 5.5h4l1.8 4.8-2.4 1.8a13 13 0 0 0 6 6l1.8-2.4 4.8 1.8v4A2.5 2.5 0 0 1 22 24C13.7 24 7 17.3 7 9a2.5 2.5 0 0 1 1.5-3.5z" fill="#10B981"/>
+              <path d="M18 6c4.4 0 8 3.6 8 8" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M18 10c2.2 0 4 1.8 4 4" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Voice & Smart IVR</h3>
+          <p>Build intelligent voice journeys with multi-level IVR, text-to-speech, and call routing. Automate inbound calls, surveys, and verification flows at enterprise scale.</p>
+          <ul class="product-features">
+            <li>Multi-level IVR with DTMF & speech input</li>
+            <li>Text-to-speech in 20+ languages</li>
+            <li>Outbound auto-dialers & voice blasts</li>
+            <li>CDR reports & call recording</li>
+          </ul>
+          <a href="smart-voice-ivr.html" class="btn-learn">Explore Smart IVR →</a>
+        </div>
+
+        <!-- Voice Solutions -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="4" width="8" height="14" rx="4" fill="#A855F7"/>
+              <path d="M7.5 14.5a8.5 8.5 0 0 0 17 0" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="16" y1="23" x2="16" y2="28" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="11.5" y1="28" x2="20.5" y2="28" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Voice Solutions</h3>
+          <p>End-to-end voice communication solutions covering click-to-call, missed call campaigns, voice OTP, and hosted call center infrastructure for growing businesses.</p>
+          <ul class="product-features">
+            <li>Click-to-call & missed call services</li>
+            <li>Voice OTP & verification calls</li>
+            <li>Cloud-hosted call center setup</li>
+            <li>Number masking for privacy protection</li>
+          </ul>
+          <a href="voice-solutions.html" class="btn-learn">Explore Voice Solutions →</a>
+        </div>
+
+        <!-- Integrations -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8" cy="16" r="4" stroke="#2463EB" stroke-width="2.2"/>
+              <circle cx="24" cy="8" r="4" stroke="#2463EB" stroke-width="2.2"/>
+              <circle cx="24" cy="24" r="4" stroke="#2463EB" stroke-width="2.2"/>
+              <line x1="11.6" y1="14.2" x2="20.4" y2="9.8" stroke="#2463EB" stroke-width="2.2"/>
+              <line x1="11.6" y1="17.8" x2="20.4" y2="22.2" stroke="#2463EB" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <h3>Campaign Management</h3>
+          <p>Plan, target, schedule, and broadcast high-volume campaigns across WhatsApp, Multimedia RCS, Bulk SMS, and Voice OBD using our Target Segment Database.</p>
+          <ul class="product-features">
+            <li>Curated B2B &amp; Consumer Segments</li>
+            <li>Send to lakhs of numbers in 1 click</li>
+            <li>Interactive CTA clicker lead export</li>
+            <li>Automatic SMS fallback routing</li>
+          </ul>
+          <a href="campaign-manager.html" class="btn-learn">Explore Campaign Manager →</a>
+        </div>
+
+        <!-- Communication Analytics -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none"><rect x="5" y="18" width="4" height="9" rx="1.5" fill="#38BDF8"/><rect x="14" y="12" width="4" height="15" rx="1.5" fill="#38BDF8"/><rect x="23" y="6" width="4" height="21" rx="1.5" fill="#2463EB"/></svg>
+          </span>
+          <h3>Communication Analytics</h3>
+          <p>Real-time delivery receipts (DLRs), RCS read tracking, operator splits, and Call Detail Records (CDRs) across every telecom circle in India.</p>
+          <ul class="product-features">
+            <li>Live SMS &amp; RCS read receipts</li>
+            <li>Operator &amp; circle-level telemetry</li>
+            <li>Voice CDR &amp; call recording logs</li>
+            <li>Exportable ROI &amp; lead reports</li>
+          </ul>
+          <a href="analytics.html" class="btn-learn">Explore Analytics →</a>
+        </div>
+
+        <!-- Developer Webhooks -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none"><path d="M10 11l-5 5 5 5M22 11l5 5-5 5M18 8l-4 16" stroke="#2463EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Developer APIs &amp; Webhooks</h3>
+          <p>Unified REST APIs, SMPP binds, Bearer-token auth, and HMAC-SHA256 signed webhooks — plus 18+ native CRM and e-commerce integrations.</p>
+          <ul class="product-features">
+            <li>Unified REST API across all channels</li>
+            <li>HMAC-SHA256 verified webhooks</li>
+            <li>18+ native CRM &amp; store plugins</li>
+            <li>Go live in under 24 hours</li>
+          </ul>
+          <a href="developer.html" class="btn-learn">Explore Developer Hub →</a>
+        </div>
+
+        <!-- Missed Call Service -->
+        <div class="product-card">
+          <span class="product-card-icon">
+            <svg width="42" height="42" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" stroke="#10B981" stroke-width="2.2"/><path d="M12 16l3 3 5-6" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Missed Call Service</h3>
+          <p>Capture offline and digital leads at zero cost to the caller — triggering instant SMS, WhatsApp brochures, IVR callbacks, and CRM webhooks.</p>
+          <ul class="product-features">
+            <li>Zero-cost customer lead capture</li>
+            <li>Instant CRM webhook in &lt;500ms</li>
+            <li>Auto SMS &amp; WhatsApp follow-up</li>
+            <li>Dedicated virtual numbers per campaign</li>
+          </ul>
+          <a href="missed-call-service.html" class="btn-learn">Explore Missed Call →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: OMNI WORKSPACE -->
+  <section class="omni-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>The Smart <span>Omni Workspace</span></h2>
+        <p>One unified dashboard to manage every channel, campaign, and customer conversation — your command center for enterprise communication.</p>
+      </div>
+      <div class="omni-features-grid">
+        <div class="omni-feature-item">
+          <span class="omni-icon">📥</span>
+          <h4>Shared Team Inbox</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">🎨</span>
+          <h4>Visual Campaign Builder</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">📊</span>
+          <h4>Real-Time Analytics &amp; CDR Heatmaps</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">🖼️</span>
+          <h4>Media Library</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">⚙️</span>
+          <h4>Developer API Hub &amp; Webhooks</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">👥</span>
+          <h4>Multi-Agent Live Chat</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">🔍</span>
+          <h4>Customer 360° Profile View</h4>
+        </div>
+        <div class="omni-feature-item">
+          <span class="omni-icon">📋</span>
+          <h4>Delivery Reports</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLATFORM STATS -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Trusted at <span>Enterprise Scale</span></h2>
+        <p>Numbers that reflect our commitment to reliability and reach.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Enterprises Powered</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">Billions</span>
+          <span class="stat-label">Messages Sent Yearly</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">99.99%</span>
+          <span class="stat-label">Platform Uptime</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">Channels Unified</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">20+</span>
+          <span class="stat-label">Languages Supported</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Countries Reached</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CERTIFICATIONS & COMPLIANCE -->
+  <section class="certs-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Certifications &amp; <span>Compliance</span></h2>
+        <p>Built to the highest standards of security, compliance, and industry certification.</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <span class="cert-icon">🏅</span>
+          <h4>Meta Official BSP</h4>
+          <span class="cert-badge">✓ Verified</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-icon">📜</span>
+          <h4>TRAI / DLT Registered</h4>
+          <span class="cert-badge">✓ Compliant</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-icon">📡</span>
+          <h4>RCS Carrier Verified</h4>
+          <span class="cert-badge">✓ Verified</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-icon">🔒</span>
+          <h4>ISO 27001 Aligned</h4>
+          <span class="cert-badge">✓ Aligned</span>
+        </div>
+        <div class="cert-card">
+          <span class="cert-icon">🕐</span>
+          <h4>24/7 Support</h4>
+          <span class="cert-badge">✓ Always On</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Start Building Your<br><span>Omnichannel Stack Today</span></h2>
+      <p>Join 500+ enterprises already growing with Target Advertising. Talk to our team and get live in days.</p>
+      <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20book%20a%20demo" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1.05rem;padding:16px 36px;">📲 Book a Free Demo on WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <div class="footer-cert">
+          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="whatsapp-chatbot.html">WhatsApp Business</a></li>
+          <li><a href="whatsapp-chatbot.html">WhatsApp Chatbot</a></li>
+          <li><a href="voice-solutions.html">Voice Solutions</a></li>
+          <li><a href="rcs-messaging.html">RCS Messaging</a></li>
+          <li><a href="bulk-sms-gateway.html">Bulk SMS Gateway</a></li>
+          <li><a href="smart-voice-ivr.html">IVR &amp; Voice Call</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="about-us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Integrations</h4>
+        <ul class="footer-links">
+          <li><a href="integration-detail.html?app=moengage">MoEngage</a></li>
+          <li><a href="integration-detail.html?app=webengage">WebEngage</a></li>
+          <li><a href="integration-detail.html?app=clevertap">CleverTap</a></li>
+          <li><a href="integration-detail.html?app=zoho-crm">Zoho CRM</a></li>
+          <li><a href="integration-detail.html?app=zapier">Zapier</a></li>
+          <li><a href="integrations.html">All Plugins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="developer.html">Developer API Docs</a></li>
+          <li><a href="industries.html">Industries (55)</a></li>
+          <li><a href="compliance.html">TRAI (DLT)</a></li>
+          <li><a href="blog.html">Blog (64 Articles)</a></li>
+          <li><a href="account-deletion.html">Data Deletion</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:info@targetad.in" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> info@targetad.in
+        </a>
+        <a href="tel:+919374715384" class="get-in-touch-item">
+          <span class="get-in-touch-dot"></span> +91 93747 15384
+        </a>
+        <div style="font-size:12px;color:var(--gray);margin-bottom:14px;">Surat, Gujarat, India</div>
+        <h4 style="margin-top:16px;margin-bottom:12px;">Connect With Us</h4>
+        <div class="footer-social" style="margin-top:0;">
+          <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#25D366"/><path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#FFF"/></svg>
+          </a>
+          <a href="mailto:info@targetad.in" class="social-btn" title="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a href="tel:+919374715384" class="social-btn" title="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <p>© 2026 Target Advertising. All Rights Reserved.</p>
+        <p style="font-size:12px;margin-top:4px;">India's #1 Omnichannel Messaging Solution for WhatsApp API, RCS Messaging, and Automated Voice Solutions.</p>
+      </div>
+      <div class="visitor-badge">
+        <span class="dot"></span> VISITORS: 120,580
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20help" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp" style="left:24px;right:auto;">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.45.68 4.74 1.86 6.7L3.1 29l6.48-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z" fill="#FFFFFF"/>
+    <path d="M21.84 18.62c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.11 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z" fill="#25D366"/>
+  </svg>
+</a>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
