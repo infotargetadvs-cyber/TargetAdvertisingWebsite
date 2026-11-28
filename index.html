@@ -12,24 +12,38 @@
 </head>
 <body>
 
-<!-- ===== TARGET INTRO PRELOADER (Modern CPaaS Pulse & Progress) ===== -->
+<!-- ===== TARGET INTRO PRELOADER (Cinematic Signal & Curtain Reveal) ===== -->
 <div id="target-preloader" aria-hidden="true">
-  <div class="corp-orbit corp-orbit-1"></div>
-  <div class="corp-orbit corp-orbit-2"></div>
+  <div class="ta-aurora"></div>
+  <svg class="ta-signal-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+    <circle cx="180" cy="180" r="148" stroke="rgba(36,99,235,0.12)" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle class="ta-arc-ring" cx="180" cy="180" r="124" stroke="url(#taArcGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="180" cy="32" r="5" fill="#25D366" class="ta-node ta-n1"/>
+    <circle cx="328" cy="180" r="5" fill="#2463EB" class="ta-node ta-n2"/>
+    <circle cx="180" cy="328" r="5" fill="#38BDF8" class="ta-node ta-n3"/>
+    <circle cx="32" cy="180" r="5" fill="#7C3AED" class="ta-node ta-n4"/>
+    <defs>
+      <linearGradient id="taArcGrad" x1="56" y1="56" x2="304" y2="304" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2463EB"/>
+        <stop offset="50%" stop-color="#60A5FA"/>
+        <stop offset="100%" stop-color="#2463EB" stop-opacity="0.1"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <div class="corp-intro">
     <div class="corp-logo">
       <img src="assets/images/logo.png" alt="Target Advertising" />
     </div>
-    <div class="corp-channels">
-      <span class="corp-ch" style="--d:0.15s;">WhatsApp API</span>
-      <span class="corp-ch" style="--d:0.25s;">RCS Messaging</span>
-      <span class="corp-ch" style="--d:0.35s;">Bulk SMS</span>
-      <span class="corp-ch" style="--d:0.45s;">Smart IVR</span>
+    <div class="ta-tagline-mask">
+      <div class="ta-tagline">Connecting Every Customer &middot; Since 2009</div>
     </div>
-    <div class="corp-progress-track">
-      <div class="corp-progress-fill"></div>
+    <div class="ta-loader-row">
+      <div class="corp-progress-track">
+        <div class="corp-progress-fill"></div>
+      </div>
+      <span class="ta-pct" id="taLoaderPct">0%</span>
     </div>
-    <div class="corp-meta">Target Advertising &middot; Omnichannel CPaaS Since 2009</div>
+    <div class="ta-skip-hint">Click anywhere to enter</div>
   </div>
 </div>
 

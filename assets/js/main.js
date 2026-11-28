@@ -4,16 +4,28 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ===== TARGET INTRO PRELOADER (Fast Corporate ~1.4s) =====
+  // ===== TARGET INTRO PRELOADER (Cinematic Signal & Curtain Reveal) =====
   const preloader = document.getElementById('target-preloader');
   if (preloader) {
+    const pctEl = document.getElementById('taLoaderPct');
+    const start = performance.now();
+    const duration = 1550;
+    const tickPct = (now) => {
+      if (!pctEl || preloader.classList.contains('hide')) return;
+      const p = Math.min(100, Math.round(((now - start) / duration) * 100));
+      pctEl.textContent = p + '%';
+      if (p < 100) requestAnimationFrame(tickPct);
+    };
+    if (pctEl) requestAnimationFrame(tickPct);
+
     const dismissPreloader = () => {
       if (!preloader.classList.contains('hide')) {
+        if (pctEl) pctEl.textContent = '100%';
         preloader.classList.add('hide');
-        setTimeout(() => preloader.remove(), 380);
+        setTimeout(() => preloader.remove(), 680);
       }
     };
-    setTimeout(dismissPreloader, 1550);
+    setTimeout(dismissPreloader, 1750);
     preloader.addEventListener('click', dismissPreloader);
   }
 
