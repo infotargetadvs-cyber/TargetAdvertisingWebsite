@@ -657,20 +657,20 @@ section {
 }
 
 .container {
-  max-width: 1220px;
+  max-width: 1320px;
   margin: 0 auto;
 }
 
 .container-wide {
-  max-width: 1400px;
+  max-width: 1480px;
   margin: 0 auto;
 }
 
 /* Homepage ICPAAS-aligned layout helpers */
 .home-hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
   align-items: center;
   text-align: left;
 }
