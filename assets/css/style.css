@@ -32,14 +32,14 @@
   --border:        #E2E8F0;
   --success:       #16A34A;
   --font-main:     'Plus Jakarta Sans', 'Inter', 'Segoe UI', sans-serif;
-  --transition:    0.25s ease;
+  --transition:    0.16s cubic-bezier(0.22, 1, 0.36, 1);
   --radius:        12px;
   --radius-sm:     8px;
   --shadow:        0 10px 30px rgba(23, 43, 77, 0.06);
   --shadow-yellow: 0 12px 30px rgba(36, 99, 235, 0.14);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 body {
   font-family: var(--font-main);
@@ -72,9 +72,7 @@ ul { list-style: none; }
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.98);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 2px 16px rgba(36, 99, 235, 0.06);
   padding: 0 24px;
@@ -82,7 +80,8 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: all var(--transition);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  will-change: transform;
 }
 
 .navbar.scrolled {
@@ -180,9 +179,7 @@ ul { list-style: none; }
   top: 70px;
   left: 0;
   right: 0;
-  background: rgba(255, 255, 255, 0.99);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #FFFFFF;
   border-bottom: 1px solid var(--border);
   box-shadow: 0 24px 60px rgba(23, 43, 77, 0.12);
   padding: 32px 24px;
@@ -2730,6 +2727,7 @@ section {
   align-items: center;
   justify-content: center;
   animation: floatBot 4s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes floatBot {
@@ -2777,4 +2775,10 @@ section {
   .hero-ai-badges {
     justify-content: center;
   }
+}
+
+/* ===== SCROLL PERFORMANCE: SKIP OFFSCREEN PAINTING ===== */
+section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
 }

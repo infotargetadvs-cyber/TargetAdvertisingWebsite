@@ -34,13 +34,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ===== NAVBAR SCROLL EFFECT =====
+  // ===== NAVBAR SCROLL EFFECT (rAF-throttled & passive) =====
   const navbar = document.querySelector('.navbar');
   if (navbar) {
+    let isScrolled = false;
+    let scrollTicking = false;
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) navbar.classList.add('scrolled');
-      else navbar.classList.remove('scrolled');
-    });
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        const shouldScroll = window.scrollY > 20;
+        if (shouldScroll !== isScrolled) {
+          isScrolled = shouldScroll;
+          navbar.classList.toggle('scrolled', isScrolled);
+        }
+        scrollTicking = false;
+      });
+    }, { passive: true });
   }
 
   // ===== NAVBAR DROPDOWN / MEGA-MENU HOVER-BRIDGE & CLICK-STAY =====
@@ -341,8 +351,9 @@ const style = document.createElement('style');
 style.textContent = `
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    transform: translateY(10px);
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
   }
   .reveal.revealed {
     opacity: 1;
