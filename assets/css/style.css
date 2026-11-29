@@ -423,21 +423,53 @@ ul { list-style: none; }
   font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
   text-decoration: none;
   line-height: 1;
   white-space: nowrap;
 }
 
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
 .btn-primary {
   background: var(--yellow);
   color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(36, 99, 235, 0.2);
 }
 
 .btn-primary:hover {
   background: var(--yellow-light);
-  box-shadow: var(--shadow-yellow);
-  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(36, 99, 235, 0.32);
+  transform: translateY(-2px);
 }
 
 .btn-outline {
@@ -447,8 +479,9 @@ ul { list-style: none; }
 }
 
 .btn-outline:hover {
-  background: rgba(36, 99, 235,0.1);
-  transform: translateY(-1px);
+  background: rgba(36, 99, 235, 0.1);
+  box-shadow: 0 6px 16px rgba(36, 99, 235, 0.14);
+  transform: translateY(-2px);
 }
 
 .btn-ghost {
@@ -461,6 +494,8 @@ ul { list-style: none; }
   background: var(--bg-secondary);
   border-color: var(--yellow);
   color: var(--yellow);
+  box-shadow: 0 6px 16px rgba(23, 43, 77, 0.08);
+  transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -474,7 +509,29 @@ ul { list-style: none; }
   background: var(--bg-blue-tint);
   border-color: var(--yellow);
   color: var(--yellow);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(36, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Clickable cards, integration tiles, and footer logo interactive feedback */
+a.card,
+a.integration-card,
+.channels-strip-links a,
+.footer-brand a,
+.btn-learn {
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+a.card:active,
+a.integration-card:active,
+.channels-strip-links a:active,
+.footer-brand a:active {
+  transform: scale(0.98);
+}
+
+.footer-brand a:hover {
+  transform: translateY(-2px) scale(1.02);
 }
 
 .btn-lg {
