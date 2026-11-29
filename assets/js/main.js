@@ -109,14 +109,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // ===== FAQ ACCORDION =====
-  document.querySelectorAll('.faq-question').forEach(question => {
-    question.addEventListener('click', () => {
-      const item = question.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(fi => fi.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
+  // ===== FAQ ACCORDION (Event Delegation for Static + Dynamic FAQs) =====
+  document.addEventListener('click', (e) => {
+    const question = e.target.closest('.faq-question');
+    if (!question) return;
+    const item = question.closest('.faq-item');
+    if (!item) return;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(fi => fi.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
   });
 
   // ===== TABS =====
