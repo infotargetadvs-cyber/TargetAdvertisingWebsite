@@ -395,6 +395,27 @@
   </div>
 </div>
 
+<!-- ===== 2B. INTERACTIVE OMNICHANNEL ROUTING SHOWCASE ===== -->
+<section style="padding:56px 24px;" id="omni-routing-showcase">
+  <div class="container">
+    <div class="card" style="padding:32px;background:linear-gradient(135deg,#F8FAFC 0%,#EEF5FF 100%);border-radius:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+        <div>
+          <div class="section-label">Interactive Channel Orchestration</div>
+          <h2 style="font-size:1.5rem;font-weight:800;color:var(--white);">See How Every Channel Works Together</h2>
+        </div>
+        <div class="tabs-nav" id="homeChannelFlowTabs" style="margin-bottom:0;">
+          <button type="button" class="tab-btn active" data-flow="wa">WhatsApp API</button>
+          <button type="button" class="tab-btn" data-flow="rcs">RCS @ 27p</button>
+          <button type="button" class="tab-btn" data-flow="sms">Bulk SMS</button>
+          <button type="button" class="tab-btn" data-flow="ivr">Smart IVR</button>
+        </div>
+      </div>
+      <div id="homeChannelFlowGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;"></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 3. BUILT TO CONNECT (9 PRODUCT CARDS) ===== -->
 <section id="products" class="bg-alt">
   <div class="container">
@@ -1050,5 +1071,49 @@
 </a>
 
 <script src="assets/js/main.js?v=12"></script>
+<script>
+(function(){
+  const flows = {
+    wa: [
+      ['1. Trigger Event', 'Order placed or inquiry received via CRM / Web'],
+      ['2. WhatsApp Dispatch', 'Meta-verified template with interactive quick replies'],
+      ['3. Smart Fallback', 'Auto-switches to DLT SMS if WhatsApp is offline'],
+      ['4. Live Sync', 'Read receipts & replies pushed to Team Inbox']
+    ],
+    rcs: [
+      ['1. Target Segment', 'Select opted-in users or Target Segment Database'],
+      ['2. Rich Carousel', 'Branded Blue Tick card with Call, Web & Map CTAs'],
+      ['3. 100% Delivered Billing', '27 Paisa + 18% GST billed strictly on delivered'],
+      ['4. Clicker Lead Export', 'Export mobile numbers of users who clicked CTAs']
+    ],
+    sms: [
+      ['1. DLT Template', 'TRAI-approved Header & PE-TM bound template'],
+      ['2. Multi-Operator SMPP', 'High-throughput routing across Indian telcos'],
+      ['3. Sub-3s OTP Delivery', 'Priority transactional queue for instant verification'],
+      ['4. Real-Time DLR', 'Delivery receipts synced back via REST webhook']
+    ],
+    ivr: [
+      ['1. Customer Calls DID', 'Toll-free or virtual number rings with 0 wait'],
+      ['2. Multi-Level Menu', 'Hindi, Gujarati, English & regional voice prompts'],
+      ['3. Sticky Routing', 'Connects to assigned agent with number masking'],
+      ['4. Instant Follow-Up', 'Auto-triggers WhatsApp summary & CDR recording']
+    ]
+  };
+  const grid = document.getElementById('homeChannelFlowGrid');
+  const tabs = document.querySelectorAll('#homeChannelFlowTabs .tab-btn');
+  if (!grid || !tabs.length) return;
+  function render(key) {
+    grid.innerHTML = (flows[key] || flows.wa).map(s =>
+      '<div class="card" style="padding:18px;background:#FFFFFF;"><div style="font-size:11px;font-weight:700;color:var(--yellow);margin-bottom:6px;">' + s[0] + '</div><div style="font-size:13.5px;color:var(--gray-light);line-height:1.55;">' + s[1] + '</div></div>'
+    ).join('');
+  }
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render(btn.dataset.flow);
+  }));
+  render('wa');
+})();
+</script>
 </body>
 </html>

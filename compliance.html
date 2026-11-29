@@ -243,65 +243,57 @@
 </div>
 
 <div class="page-wrapper">
-  <section class="hero" style="padding:56px 24px 48px;">
+  <section class="hero" style="padding:72px 24px 56px;">
     <div class="container">
-      <div style="text-align:left;margin-bottom:24px;">
-        <a href="index.html" class="btn btn-ghost" style="padding:7px 14px;font-size:13px;">&larr; Back</a>
+      <div class="hero-badge">Compliance &amp; Security</div>
+      <h1>TRAI DLT, Meta &amp; <span>Enterprise Security.</span></h1>
+      <p style="max-width:720px;margin:0 auto 28px;">Target Advertising handles end-to-end TRAI DLT compliance, Meta Business Verification, Google RCS sender verification, and TLS 1.3 API security.</p>
+      <div class="hero-cta">
+        <a href="contact-us.html" class="btn btn-primary btn-lg">Talk to Onboarding Team &rarr;</a>
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20DLT%20compliance%20help" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">DLT Support on WhatsApp</a>
       </div>
-      <div class="hero-badge">TRAI / DLT &middot; Meta BSP &middot; Google RCS</div>
-      <h1>Enterprise <span>Compliance &amp; Security</span></h1>
-      <p>100% compliant with Indian telecom regulations (TRAI / DLT), official Meta Business Solution Provider guidelines, Google RCS verification standards, and enterprise data protection.</p>
     </div>
   </section>
 
   <section class="bg-alt">
     <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Regulatory &amp; Technical Standards</div>
+        <h2 class="section-title">Compliance Built Into Every Channel</h2>
+      </div>
+      <div class="tabs-nav" id="compTabs" style="justify-content:center;">
+        <button type="button" class="tab-btn active" data-comp="dlt">TRAI DLT</button>
+        <button type="button" class="tab-btn" data-comp="meta">Meta WhatsApp</button>
+        <button type="button" class="tab-btn" data-comp="rcs">Google RCS</button>
+        <button type="button" class="tab-btn" data-comp="api">API Security</button>
+        <button type="button" class="tab-btn" data-comp="optout">Consent &amp; Opt-Out</button>
+      </div>
+      <div id="compPanel" class="card" style="max-width:960px;margin:0 auto;padding:32px;"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header centered"><div class="section-label">Security Surfaces</div><h2 class="section-title">How We Protect Customer Data</h2></div>
       <div class="cards-grid cards-grid-3">
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <h3>TRAI &amp; DLT Registered</h3>
-          <p>End-to-end Principal Entity (PE) registration assistance, Header &amp; Template approvals, PE-TM chain binding, and automated NCPR/DND scrubbing.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">✅</div>
-          <h3>Official Meta BSP Standards</h3>
-          <p>Strict adherence to Meta WhatsApp Business API opt-in policies, template categorization (Utility, Authentication, Marketing), and Green Tick verification.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📡</div>
-          <h3>Google RCS Verified</h3>
-          <p>Verified sender IDs with brand logo, business description, and carrier-approved rich messaging templates with 100% SMS fallback.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔒</div>
-          <h3>TLS 1.3 &amp; AES-256 Encryption</h3>
-          <p>All API calls, webhook payloads, and customer contact databases are encrypted in transit and at rest with strict access controls.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>CDR &amp; Audit Retention</h3>
-          <p>Telecom-compliant Call Detail Records (CDRs), delivery logs (DLRs), and consent audit trails stored securely for regulatory compliance.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🇮🇳</div>
-          <h3>DPDP Act Aligned</h3>
-          <p>Opt-out management, data minimization, and India-hosted redundant infrastructure aligned with the Digital Personal Data Protection Act.</p>
-        </div>
+        <div class="card"><div class="card-icon">&#128274;</div><h3>TLS 1.3 Transit Encryption</h3><p>All REST API requests and DLR webhook callbacks run strictly over HTTPS with Bearer token authentication.</p></div>
+        <div class="card"><div class="card-icon">&#9997;&#65039;</div><h3>HMAC-SHA256 Webhooks</h3><p>Verify webhook authenticity on your backend using cryptographic request signatures.</p></div>
+        <div class="card"><div class="card-icon">&#128220;</div><h3>PE-TM Chain Binding</h3><p>Full Principal Entity &amp; Telemarketer chain compliance across Jio, Airtel, Vi, and BSNL.</p></div>
       </div>
     </div>
   </section>
 
   <section class="cta-section">
-    <div class="container">
-      <h2>Need DLT or Brand Verification Help?</h2>
-      <p>Our Surat compliance team handles your DLT registration, WhatsApp Green Tick, and RCS Blue Tick approvals end-to-end.</p>
+    <div class="container" style="max-width:760px;">
+      <h2>Need DLT Registration or Compliance Assistance?</h2>
+      <p>Our Surat team helps businesses complete Entity ID, Sender Header, and Template approvals in 24–48 hours.</p>
       <div class="cta-buttons">
-        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20need%20DLT%20and%20compliance%20support" target="_blank" rel="noopener" class="btn btn-primary btn-lg">Get Compliance Help &rarr;</a>
+        <a href="https://wa.me/919374715384" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">Chat on WhatsApp</a>
+        <a href="contact-us.html" class="btn btn-primary btn-lg">Contact Compliance Team &rarr;</a>
       </div>
     </div>
   </section>
 </div>
-
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="container">
@@ -403,5 +395,29 @@
 </a>
 
 <script src="assets/js/main.js?v=12"></script>
+<script>
+(function(){
+  const info = {
+    dlt: { title: 'TRAI DLT Registration & PE-TM Binding', items: ['Principal Entity (PE) onboarding on Jio, Airtel, Vi, BSNL & Tata portals', '6-character Alpha Sender Header approval for Transactional, Service & Promotional routes', 'Content & Consent Template registration with variable formatting support'] },
+    meta: { title: 'Official Meta WhatsApp Business Verification', items: ['Facebook Business Manager verification & display name approval', 'Utility, Authentication & Marketing template review guidance', 'Official Blue/Green Tick eligibility assessment & submission'] },
+    rcs: { title: 'Google RCS Verified Sender Identity', items: ['Brand logo, banner, verified checkmark & business description setup', 'Rich card & carousel compliance review before campaign launch', '100% delivered billing assurance with SMS fallback options'] },
+    api: { title: 'API Gateway & Webhook Security', items: ['Bearer API key isolation per workspace & environment', 'HMAC-SHA256 payload verification for inbound & DLR webhooks', 'Strict HTTPS/TLS 1.3 encryption across all API endpoints'] },
+    optout: { title: 'Customer Consent & Opt-Out Governance', items: ['Instant STOP / Unsubscribe keyword handling on WhatsApp & SMS', 'Clean suppression lists to protect sender quality ratings', 'Data deletion request workflow via account-deletion.html'] }
+  };
+  const panel = document.getElementById('compPanel');
+  const btns = document.querySelectorAll('#compTabs .tab-btn');
+  if (!panel || !btns.length) return;
+  function render(k){
+    const d = info[k] || info.dlt;
+    panel.innerHTML = '<h3 style="margin-bottom:16px;">' + d.title + '</h3><ul class="feature-list">' + d.items.map(i => '<li class="feature-item"><div class="check">&#10003;</div><div class="text"><p>' + i + '</p></div></li>').join('') + '</ul>';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.dataset.comp);
+  }));
+  render('dlt');
+})();
+</script>
 </body>
 </html>

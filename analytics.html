@@ -227,36 +227,70 @@
 </nav>
 <div class="mobile-menu" id="mobileMenu"></div>
 <div class="page-wrapper">
-  <section class="hero" style="padding:64px 24px 48px;">
+  <section class="hero" style="padding:72px 24px 56px;">
     <div class="container">
-      <div class="hero-badge">Real-Time Analytics &amp; Telemetry</div>
-      <h1>Every Call. Every Metric.<br/><span>In Real Time.</span></h1>
-      <p>Track delivery receipts (DLRs), RCS read rates, CTA button clickers, operator splits, and Call Detail Records (CDRs) across all telecom circles in India.</p>
-      <div class="hero-stats">
-        <div class="hero-stat"><span class="number">820ms</span><span class="label">Telemetry Pipeline</span></div>
-        <div class="hero-stat"><span class="number">98.9%</span><span class="label">SMS Delivery Rate</span></div>
-        <div class="hero-stat"><span class="number">98.2%</span><span class="label">RCS Read Tracking</span></div>
-        <div class="hero-stat"><span class="number">100%</span><span class="label">Lead Export Ready</span></div>
+      <div class="home-hero-grid">
+        <div>
+          <div class="hero-badge">Communication Analytics</div>
+          <h1>Every Message. Every Click. <span>In Real Time.</span></h1>
+          <p style="margin:0 0 24px;">Track live delivery receipts, RCS read rates, verified CTA clicker mobile numbers, and IVR call detail records in one reporting hub.</p>
+          <div class="hero-cta" style="justify-content:flex-start;margin-bottom:0;">
+            <a href="contact-us.html" class="btn btn-primary btn-lg">Request Analytics Demo &rarr;</a>
+            <a href="developer.html" class="btn btn-secondary btn-lg">Webhook Docs</a>
+          </div>
+        </div>
+        <div class="device-mockup" style="background:#FFFFFF;">
+          <div class="device-header" style="justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-size:13px;font-weight:700;color:var(--white);">Live Delivery Telemetry</span>
+            <div class="tabs-nav" id="anRangeTabs" style="margin-bottom:0;">
+              <button type="button" class="tab-btn active" data-range="24h" style="padding:5px 12px;font-size:12px;">24h</button>
+              <button type="button" class="tab-btn" data-range="7d" style="padding:5px 12px;font-size:12px;">7d</button>
+              <button type="button" class="tab-btn" data-range="30d" style="padding:5px 12px;font-size:12px;">30d</button>
+            </div>
+          </div>
+          <div id="anTelemetryBody"></div>
+        </div>
       </div>
     </div>
   </section>
-  <section class="bg-alt"><div class="container">
-    <div class="split-section" style="margin-bottom:56px;">
-      <div>
-        <div class="section-label">Communication Intelligence</div>
-        <h2 class="section-title">Unlock Deeper Insights with <span class="text-yellow">Real-Time Analytics</span></h2>
-        <p class="section-subtitle">Track live SMS delivery receipts, RCS read rates, CTA button clicker lists, and Voice CDRs across every Indian telecom circle.</p>
+
+  <section class="bg-alt">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label">Actionable Telemetry</div>
+        <h2 class="section-title">Built for Campaign Accountability</h2>
       </div>
-      <div>
-        <img src="assets/images/products/real-time-analytics.png" alt="Real-Time Analytics Platform" style="width:100%;max-width:440px;margin:0 auto;border-radius:16px;border:1px solid var(--border);" loading="lazy" />
+      <div class="cards-grid cards-grid-3">
+        <div class="card"><div class="card-icon">&#128200;</div><h3>Delivery &amp; Read Receipts</h3><p>Live Delivered, Read, and Failed reason codes across WhatsApp, RCS, and DLT SMS.</p></div>
+        <div class="card"><div class="card-icon">&#128241;</div><h3>RCS CTA Clicker Numbers</h3><p>Receive the verified list of mobile numbers who tapped Call Now, Website, or Map CTAs.</p></div>
+        <div class="card"><div class="card-icon">&#127911;</div><h3>IVR Call Detail Records</h3><p>Downloadable call logs, press-key selections, duration, and call recordings.</p></div>
+        <div class="card"><div class="card-icon">&#128268;</div><h3>Real-Time DLR Webhooks</h3><p>Stream every status update directly to your CRM or BI dashboard with HMAC signing.</p></div>
+        <div class="card"><div class="card-icon">&#128203;</div><h3>1-Click CSV Exports</h3><p>Export clean campaign summaries and lead-click reports for instant sales follow-up.</p></div>
+        <div class="card"><div class="card-icon">&#128737;&#65039;</div><h3>Audit-Ready Logs</h3><p>Track DLT template IDs, timestamps, and consent statuses for compliance reviews.</p></div>
       </div>
     </div>
-    <div class="cards-grid cards-grid-3">
-      <div class="card"><div class="card-icon">📊</div><h3>Delivery &amp; Read Heatmaps</h3><p>Monitor live operator performance across Jio, Airtel, Vi, and BSNL circles with instant failure diagnostics.</p></div>
-      <div class="card"><div class="card-icon">🎯</div><h3>CTA Clicker Lead Lists</h3><p>Export verified mobile numbers of prospects who tapped your RCS or WhatsApp Call-to-Action buttons.</p></div>
-      <div class="card"><div class="card-icon">📞</div><h3>Voice CDR &amp; Recordings</h3><p>Download Call Detail Records, DTMF keypress logs, and cloud recordings for quality &amp; compliance.</p></div>
+  </section>
+
+  <section>
+    <div class="container" style="max-width:768px;">
+      <div class="section-header centered"><div class="section-label">Reporting FAQ</div><h2 class="section-title">Frequently Asked Questions</h2></div>
+      <div class="faq-list">
+        <div class="faq-item"><div class="faq-question">Do I pay for undelivered RCS messages? <span class="faq-toggle">+</span></div><div class="faq-answer">No — with Target Advertising Multimedia RCS, you are billed strictly on 100% delivered messages.</div></div>
+        <div class="faq-item"><div class="faq-question">Can we export CTA clickers as Excel/CSV? <span class="faq-toggle">+</span></div><div class="faq-answer">Yes, verified mobile numbers of users who clicked your RCS buttons can be exported for immediate sales outreach.</div></div>
+      </div>
     </div>
-  </div></section>
+  </section>
+
+  <section class="cta-section">
+    <div class="container" style="max-width:760px;">
+      <h2>Track Every Campaign Rupee with Clarity</h2>
+      <p>Book a walkthrough of Target Advertising reporting and live DLR webhooks.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20see%20Analytics%20demo" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">Chat on WhatsApp</a>
+        <a href="contact-us.html" class="btn btn-primary btn-lg">Request Demo &rarr;</a>
+      </div>
+    </div>
+  </section>
 </div>
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
@@ -359,5 +393,31 @@
 </a>
 
 <script src="assets/js/main.js?v=12"></script>
+<script>
+(function(){
+  const ranges = {
+    '24h': { del: '98.6%', read: '91.4%', lat: '< 2.4s', note: 'Last 24 hours across WhatsApp, RCS & SMS' },
+    '7d':  { del: '98.8%', read: '92.1%', lat: '< 2.2s', note: '7-day rolling omnichannel campaign window' },
+    '30d': { del: '99.1%', read: '93.0%', lat: '< 2.1s', note: '30-day verified enterprise delivery summary' }
+  };
+  const body = document.getElementById('anTelemetryBody');
+  const btns = document.querySelectorAll('#anRangeTabs .tab-btn');
+  if (!body || !btns.length) return;
+  function render(r){
+    const d = ranges[r] || ranges['24h'];
+    body.innerHTML = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;">' +
+      '<div style="background:var(--bg-secondary);padding:12px;border-radius:10px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--gray);">Delivered</div><strong style="font-size:1.25rem;color:var(--yellow);">' + d.del + '</strong></div>' +
+      '<div style="background:var(--bg-secondary);padding:12px;border-radius:10px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--gray);">Read Rate</div><strong style="font-size:1.25rem;color:var(--white);">' + d.read + '</strong></div>' +
+      '<div style="background:var(--bg-secondary);padding:12px;border-radius:10px;border:1px solid var(--border);"><div style="font-size:11px;color:var(--gray);">Avg Speed</div><strong style="font-size:1.25rem;color:var(--success);">' + d.lat + '</strong></div></div>' +
+      '<div style="font-size:12px;color:var(--gray);">' + d.note + '</div>';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.dataset.range);
+  }));
+  render('24h');
+})();
+</script>
 </body>
 </html>

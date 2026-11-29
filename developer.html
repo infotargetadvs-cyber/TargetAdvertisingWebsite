@@ -324,6 +324,35 @@ if (signature === expected) {
       </div>
     </div>
   </section>
+
+  <section id="devEndpointsSection">
+    <div class="container" style="max-width:1024px;">
+      <div class="section-header centered">
+        <div class="section-label">REST API Reference</div>
+        <h2 class="section-title">Core Omnichannel Endpoints</h2>
+      </div>
+      <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+        <div class="card"><span class="tag tag-green" style="margin-bottom:10px;">POST</span><h3>/v1/messages/send</h3><p>Dispatch WhatsApp template or session messages with dynamic parameters.</p></div>
+        <div class="card"><span class="tag tag-green" style="margin-bottom:10px;">POST</span><h3>/v1/rcs/send</h3><p>Send Google-verified RCS rich cards &amp; carousels with SMS fallback.</p></div>
+        <div class="card"><span class="tag tag-green" style="margin-bottom:10px;">POST</span><h3>/v1/sms/send</h3><p>High-throughput DLT SMS endpoint for OTPs, transactional &amp; promotional alerts.</p></div>
+        <div class="card"><span class="tag tag-yellow" style="margin-bottom:10px;">GET</span><h3>/v1/wallet/balance</h3><p>Check live credit balance and active route status programmatically.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-alt">
+    <div class="container" style="max-width:1024px;">
+      <div class="section-header centered">
+        <div class="section-label">Real-Time Callbacks</div>
+        <h2 class="section-title">Subscribe to Webhook Events</h2>
+      </div>
+      <div class="cards-grid cards-grid-3">
+        <div class="card"><h3>message.delivered</h3><p>Fires when handset carrier or WhatsApp confirms delivery.</p></div>
+        <div class="card"><h3>rcs.cta_clicked</h3><p>Fires with customer mobile number when an RCS button is tapped.</p></div>
+        <div class="card"><h3>missed_call.received</h3><p>Fires in &lt;500ms when a prospect dials your virtual DID.</p></div>
+      </div>
+    </div>
+  </section>
 </div>
 <!-- ===== FOOTER ===== -->
 <footer class="footer">

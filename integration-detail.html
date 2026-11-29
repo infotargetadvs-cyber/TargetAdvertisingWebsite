@@ -341,6 +341,17 @@
     </div>
   </section>
 
+  <!-- 5B. INTEGRATION FAQS -->
+  <section class="bg-alt" id="intFaqSection">
+    <div class="container" style="max-width:768px;">
+      <div class="section-header centered">
+        <div class="section-label">Integration FAQ</div>
+        <h2 class="section-title" id="intFaqTitle">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list" id="intFaqList"></div>
+    </div>
+  </section>
+
   <!-- 6. BOTTOM CTA BANNER -->
   <section class="cta-section">
     <div class="container" style="max-width:720px;">
@@ -1056,6 +1067,13 @@
       '<div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--yellow);">Read Setup Guide &rarr;</div></a>'
     ).join('');
   }
+
+  document.getElementById('intFaqTitle').textContent = data.name + ' Integration — FAQs';
+  document.getElementById('intFaqList').innerHTML = [
+    ['How does ' + data.name + ' connect with Target Advertising?', data.name + ' connects via webhook events, REST API keys, or native connector settings so triggers automatically send WhatsApp, RCS, or Bulk SMS messages.'],
+    ['Do I need custom coding to launch ' + data.name + ' workflows?', 'No — once your Target Advertising API key and DLT/Meta templates are approved, our Surat team helps bind ' + data.name + ' events in under 24 hours.'],
+    ['Are delivery receipts and click metrics tracked?', 'Yes, every message triggered from ' + data.name + ' logs real-time delivery status, read receipts, and CTA clicks inside Target Advertising.']
+  ].map(q => '<div class="faq-item"><div class="faq-question">' + q[0] + ' <span class="faq-toggle">+</span></div><div class="faq-answer">' + q[1] + '</div></div>').join('');
 
   const fb = document.getElementById('intMockFeedback');
   document.getElementById('intTestBtn').addEventListener('click', () => {
