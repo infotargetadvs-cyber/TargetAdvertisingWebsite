@@ -192,7 +192,7 @@
 
           <div class="mega-feature-card">
             <div>
-              <span class="mega-feature-badge">50+ Connectors</span>
+              <span class="mega-feature-badge">18+ Ready Integrations</span>
               <h4>Plug Into Your Stack</h4>
               <p>Connect your CRM, store, or custom backend with Target Advertising in under 24 hours.</p>
             </div>
@@ -268,6 +268,7 @@
       <div style="text-align:left;margin-bottom:24px;">
         <a href="integrations.html" class="btn btn-ghost" style="padding:7px 14px;font-size:13px;">&larr; Back to Integrations</a>
       </div>
+      <div id="intIconWrap" style="margin:0 auto 14px;display:inline-flex;align-items:center;justify-content:center;"></div>
       <div class="hero-badge" id="intCategory">INTEGRATION</div>
       <h1 id="intTitle">Integration</h1>
       <p id="intDesc" style="max-width:720px;margin:0 auto 28px;">Connect your business stack with Target Advertising.</p>
@@ -307,7 +308,7 @@
             <div class="device-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
             <span style="font-size:13px;font-weight:700;color:var(--white);" id="intFlowTitle">Connector Overview</span>
           </div>
-          <span class="tag tag-green">&#10003; Connected &middot; Ready</span>
+          <span class="tag tag-green" id="intFlowStatusTag">&#10003; Connected &middot; Ready</span>
         </div>
         <div class="feature-list" id="intFlowSteps" style="margin-bottom:20px;"></div>
         <div id="intConfigBox" style="display:none;"></div>
@@ -374,9 +375,9 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" aria-label="Target Advertising Home" style="display:inline-block;"><img src="assets/images/logo.png" alt="Target Advertising" class="logo" /></a>
-        <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
+        <p>Target Advertising — Enterprise Communication Solutions. Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions across Gujarat &amp; India since 2009.</p>
         <div class="footer-cert">
-          CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
+          TARGET ADVERTISING<br />ESTD. 2009 &bull; SURAT, GUJARAT
         </div>
       </div>
 
@@ -773,7 +774,9 @@
       ]
     },
     'zoho-projects': {
-      cat: 'ZOHO PROJECTS · PROJECT MANAGEMENT · WEBHOOK READY',
+      cat: 'ZOHO PROJECTS · PROJECT MANAGEMENT · WEBHOOK-ASSISTED INTEGRATION',
+      assisted: true,
+      icon: '<svg width="52" height="52" viewBox="0 0 42 42" fill="none" aria-label="Zoho Projects"><rect width="42" height="42" rx="10" fill="#2563EB"/><path d="M15 21l4 4 8-8" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       name: 'Zoho Projects',
       h1: 'Keep Your Team In Sync With <span>Zoho Projects.</span>',
       desc: 'Project updates, task assignments, milestone deadlines, bug tracker escalations, and sprint summaries delivered straight to WhatsApp.',
@@ -1018,6 +1021,14 @@
   const data = apps[slug] || apps['moengage'];
 
   document.title = data.name + ' Integration | Target Advertising';
+  const iconWrap = document.getElementById('intIconWrap');
+  if (iconWrap) {
+    iconWrap.innerHTML = data.icon || '<div style="width:48px;height:48px;border-radius:12px;background:#EFF6FF;border:1px solid #BFDBFE;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#2463EB;">' + data.name.charAt(0) + '</div>';
+  }
+  const statusTag = document.getElementById('intFlowStatusTag');
+  if (statusTag && data.assisted) {
+    statusTag.textContent = 'Webhook-Assisted • Configure in ' + data.name;
+  }
   document.getElementById('intCategory').textContent = data.cat;
   document.getElementById('intTitle').innerHTML = data.h1;
   document.getElementById('intDesc').textContent = data.desc;
