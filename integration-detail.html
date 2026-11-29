@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integration Setup Guide | Target Advertising</title>
+  <title>Integration Details &amp; Workflows | Target Advertising</title>
   <meta name="description" content="Integration capabilities, workflows, and setup guides for Target Advertising." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=12" />
+  <link rel="canonical" href="https://raj-targeting504.vercel.app/integration-detail.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Integration Details &amp; Workflows | Target Advertising" />
+  <meta property="og:description" content="Integration capabilities, workflows, and setup guides for Target Advertising." />
+  <meta property="og:url" content="https://raj-targeting504.vercel.app/integration-detail.html" />
   <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
   <style>
     .config-panel {
@@ -319,7 +324,7 @@
     <div class="container">
       <div class="section-header centered">
         <div class="section-label">Standard Setup</div>
-        <h2 class="section-title">Go Live in 3 Simple Steps</h2>
+        <h2 class="section-title" id="intStdTitle">Go Live in Simple Steps</h2>
       </div>
       <div class="steps-grid" id="intStdSteps"></div>
     </div>
@@ -1036,6 +1041,8 @@
     cfg.textContent = data.configPreview;
   }
 
+  document.getElementById('intStdTitle').textContent = 'Go Live in ' + data.stdSteps.length + ' Simple Steps';
+  document.getElementById('intStdTitle').textContent = 'Go Live in ' + data.stdSteps.length + ' Simple Steps';
   document.getElementById('intStdSteps').innerHTML = data.stdSteps.map((s, idx) =>
     '<div class="step"><div class="step-number">' + (idx + 1) + '</div><h3>' + s[0] + '</h3><p>' + s[1] + '</p></div>'
   ).join('');
