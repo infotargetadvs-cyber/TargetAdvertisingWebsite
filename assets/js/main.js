@@ -189,15 +189,19 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, { threshold: 0.05, rootMargin: '80px 0px 80px 0px' });
 
-  revealEls.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 1.15) {
-      el.classList.add('revealed');
-    } else {
-      el.classList.add('reveal');
-      revealObserver.observe(el);
-    }
-  });
+  if (revealEls.length > 35) {
+    revealEls.forEach(el => el.classList.add('revealed'));
+  } else {
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15) {
+        el.classList.add('revealed');
+      } else {
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+      }
+    });
+  }
 
   // Fallback so no element ever stays hidden on fast jumps or automated checks
   setTimeout(() => {
