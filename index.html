@@ -7,8 +7,23 @@
   <meta name="description" content="Target Advertising powers omnichannel business communication — WhatsApp Business API, RCS Messaging, Bulk SMS, Smart IVR, and Voice Solutions. Based in Surat, Gujarat." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=7" />
+  <link rel="stylesheet" href="assets/css/style.css?v=12" />
   <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
+  <style id="preloader-critical">
+    #target-preloader{position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 50% 48%,#F4F8FF 0%,#FFFFFF 65%);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden;transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),visibility .55s ease}
+    #target-preloader.hide{opacity:0;transform:scale(1.04);visibility:hidden;pointer-events:none}
+    .ta-brand-glow{position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,rgba(36,99,235,.1) 0%,transparent 70%);pointer-events:none}
+    .corp-intro{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .corp-logo{position:relative;overflow:hidden;background:#102449;padding:18px 34px;border-radius:18px;box-shadow:0 22px 50px rgba(16,36,73,.18),0 0 0 1px rgba(36,99,235,.22);opacity:0;transform:scale(.86) translateY(16px);animation:corpSpringIn .6s cubic-bezier(.16,1,.3,1) .05s forwards}
+    .corp-logo img{height:58px;width:auto;display:block}
+    .ta-brand-name{margin-top:22px;font-family:'Inter',sans-serif;font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:800;color:#102449;letter-spacing:.42em;opacity:0;transform:translateY(10px);animation:brandTitleReveal .75s cubic-bezier(.16,1,.3,1) .22s forwards}
+    .ta-brand-sub{margin-top:8px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#2463EB;opacity:0;transform:translateY(6px);animation:brandSubReveal .55s ease .45s forwards}
+    @keyframes corpSpringIn{to{opacity:1;transform:scale(1) translateY(0)}}
+    @keyframes brandTitleReveal{0%{opacity:0;letter-spacing:.42em;transform:translateY(10px)}100%{opacity:1;letter-spacing:.18em;transform:translateY(0)}}
+    @keyframes brandSubReveal{to{opacity:1;transform:translateY(0)}}
+    @media(max-width:600px){#target-preloader{height:100dvh;padding:20px}.ta-brand-glow{width:280px;height:280px}.corp-logo{padding:14px 22px;border-radius:14px;max-width:86vw}.corp-logo img{height:44px}.ta-brand-name{margin-top:18px;font-size:1.05rem;animation:brandTitleRevealMobile .75s cubic-bezier(.16,1,.3,1) .22s forwards}.ta-brand-sub{font-size:10.5px;letter-spacing:.1em;line-height:1.5;max-width:290px}}
+    @keyframes brandTitleRevealMobile{0%{opacity:0;letter-spacing:.26em;transform:translateY(10px)}100%{opacity:1;letter-spacing:.14em;transform:translateY(0)}}
+  </style>
 </head>
 <body>
 
@@ -17,7 +32,7 @@
   <div class="ta-brand-glow"></div>
   <div class="corp-intro">
     <div class="corp-logo">
-      <img src="assets/images/logo.png" alt="Target Advertising" />
+      <img src="assets/images/logo.png" alt="Target Advertising" loading="eager" fetchpriority="high" />
     </div>
     <div class="ta-brand-name">TARGET ADVERTISING</div>
     <div class="ta-brand-sub">Enterprise Communication Partner &middot; Since 2009</div>
@@ -1010,6 +1025,6 @@
   </svg>
 </a>
 
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=12"></script>
 </body>
 </html>

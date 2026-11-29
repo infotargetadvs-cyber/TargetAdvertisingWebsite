@@ -8,18 +8,28 @@ document.addEventListener('DOMContentLoaded', function () {
   const preloader = document.getElementById('target-preloader');
   if (preloader) {
     const shownAt = performance.now();
-    const minDisplay = window.innerWidth <= 768 ? 2000 : 1650;
+    const isMobile = window.innerWidth <= 768;
+    const minDisplay = isMobile ? 2100 : 1650;
+    let dismissed = false;
     const dismissPreloader = () => {
-      if (!preloader.classList.contains('hide')) {
-        preloader.classList.add('hide');
-        setTimeout(() => preloader.remove(), 600);
-      }
+      if (dismissed || preloader.classList.contains('hide')) return;
+      dismissed = true;
+      preloader.classList.add('hide');
+      setTimeout(() => preloader.remove(), 600);
     };
-    requestAnimationFrame(() => {
-      setTimeout(dismissPreloader, minDisplay);
-    });
+    const scheduleDismiss = () => {
+      const elapsed = performance.now() - shownAt;
+      const remaining = Math.max(0, minDisplay - elapsed);
+      setTimeout(dismissPreloader, remaining);
+    };
+    if (document.readyState === 'complete') {
+      requestAnimationFrame(scheduleDismiss);
+    } else {
+      window.addEventListener('load', () => requestAnimationFrame(scheduleDismiss), { once: true });
+      setTimeout(dismissPreloader, minDisplay + 800);
+    }
     preloader.addEventListener('click', () => {
-      if (performance.now() - shownAt < 900) return;
+      if (performance.now() - shownAt < 1000) return;
       dismissPreloader();
     });
   }
