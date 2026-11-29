@@ -383,7 +383,7 @@ ul { list-style: none; }
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--border);
   padding: 16px;
-  z-index: 999;
+  z-index: 1002;
   max-height: calc(100vh - 70px);
   overflow-y: auto;
 }
@@ -616,6 +616,17 @@ section {
   gap: 48px;
   align-items: center;
   text-align: left;
+}
+.home-hero-grid > * {
+  min-width: 0;
+}
+.hero-workspace-wrap .device-mockup {
+  max-width: 100%;
+  overflow: hidden;
+}
+@media (max-width: 480px) {
+  .home-hero-grid { gap: 28px; }
+  .hero-workspace-wrap .device-mockup { padding: 16px; }
 }
 .home-hero-checks {
   display: flex;

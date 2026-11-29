@@ -981,7 +981,7 @@
         </div>
 
         <!-- E-Commerce -->
-        <div class="tab-content active" id="tab-ecommerce">
+        <div class="tab-content active" id="ecommerce">
           <div class="usecase-grid">
             <div class="usecase-left">
               <h3>E-Commerce & Retail</h3>
@@ -1029,7 +1029,7 @@
         </div>
 
         <!-- Healthcare -->
-        <div class="tab-content" id="tab-healthcare">
+        <div class="tab-content" id="healthcare">
           <div class="usecase-grid">
             <div class="usecase-left">
               <h3>Healthcare & Clinics</h3>
@@ -1077,7 +1077,7 @@
         </div>
 
         <!-- Real Estate -->
-        <div class="tab-content" id="tab-realestate">
+        <div class="tab-content" id="realestate">
           <div class="usecase-grid">
             <div class="usecase-left">
               <h3>Real Estate & Builders</h3>
@@ -1125,7 +1125,7 @@
         </div>
 
         <!-- BFSI -->
-        <div class="tab-content" id="tab-bfsi">
+        <div class="tab-content" id="bfsi">
           <div class="usecase-grid">
             <div class="usecase-left">
               <h3>Banking, Financial Services & Insurance</h3>
@@ -1173,7 +1173,7 @@
         </div>
 
         <!-- Education -->
-        <div class="tab-content" id="tab-education">
+        <div class="tab-content" id="education">
           <div class="usecase-grid">
             <div class="usecase-left">
               <h3>Education & EdTech</h3>
@@ -1235,7 +1235,7 @@
 
       <div class="faq-list">
 
-        <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-item">
           <div class="faq-question">
             Is WhatsApp Business API compliant with TRAI regulations in India?
             <div class="faq-toggle">+</div>
@@ -1245,7 +1245,7 @@
           </div>
         </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-item">
           <div class="faq-question">
             How do I get the official WhatsApp Green Tick verification?
             <div class="faq-toggle">+</div>
@@ -1255,7 +1255,7 @@
           </div>
         </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-item">
           <div class="faq-question">
             What is the pricing model for WhatsApp Business API?
             <div class="faq-toggle">+</div>
@@ -1265,7 +1265,7 @@
           </div>
         </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-item">
           <div class="faq-question">
             What is the difference between WhatsApp Business App and WhatsApp Business API?
             <div class="faq-toggle">+</div>
@@ -1275,7 +1275,7 @@
           </div>
         </div>
 
-        <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-item">
           <div class="faq-question">
             How long does it take to go live with WhatsApp Business API?
             <div class="faq-toggle">+</div>
@@ -1314,7 +1314,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="assets/images/logo.png" alt="Target Advertising" class="logo" />
+        <a href="index.html" aria-label="Target Advertising Home" style="display:inline-block;"><img src="assets/images/logo.png" alt="Target Advertising" class="logo" /></a>
         <p>Enterprise-grade CPaaS Platform — Empowering 500+ leaders with Official WhatsApp Business API, RCS Messaging, Bulk SMS Gateway, and Voice Solutions for over 17 years.</p>
         <div class="footer-cert">
           CERTIFIED TARGET ADVERTISING • ESTD. 2009 •<br />INDIA'S LEADING CPAAS
@@ -1415,30 +1415,6 @@
 
 <script src="assets/js/main.js"></script>
 <script>
-  // ===== INDUSTRY TABS =====
-  const tabBtns = document.querySelectorAll('#industryTabs .tab-btn');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      // Deactivate all
-      tabBtns.forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      // Activate clicked
-      btn.classList.add('active');
-      const el = document.getElementById('tab-' + target);
-      if (el) el.classList.add('active');
-    });
-  });
-
-  // ===== FAQ ACCORDION =====
-  function toggleFaq(item) {
-    const isOpen = item.classList.contains('open');
-    // Close all
-    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
-    // Toggle clicked
-    if (!isOpen) item.classList.add('open');
-  }
-
   // ===== ACTIVE NAV LINK =====
   document.querySelectorAll('.dropdown-menu a').forEach(a => {
     if (a.href === window.location.href) a.classList.add('active');
