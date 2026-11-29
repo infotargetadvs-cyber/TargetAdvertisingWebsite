@@ -7,14 +7,21 @@ document.addEventListener('DOMContentLoaded', function () {
   // ===== TARGET INTRO PRELOADER (Corporate Brand Identity Reveal) =====
   const preloader = document.getElementById('target-preloader');
   if (preloader) {
+    const shownAt = performance.now();
+    const minDisplay = window.innerWidth <= 768 ? 2000 : 1650;
     const dismissPreloader = () => {
       if (!preloader.classList.contains('hide')) {
         preloader.classList.add('hide');
-        setTimeout(() => preloader.remove(), 580);
+        setTimeout(() => preloader.remove(), 600);
       }
     };
-    setTimeout(dismissPreloader, 1550);
-    preloader.addEventListener('click', dismissPreloader);
+    requestAnimationFrame(() => {
+      setTimeout(dismissPreloader, minDisplay);
+    });
+    preloader.addEventListener('click', () => {
+      if (performance.now() - shownAt < 900) return;
+      dismissPreloader();
+    });
   }
 
   // ===== NAVBAR SCROLL EFFECT =====
