@@ -2710,3 +2710,71 @@ section {
     padding: 10px;
   }
 }
+
+/* ===== FINAL REFINEMENT: 3D AI HERO CHARACTER ===== */
+.hero-ai-stage {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 65%, #F0FDF4 100%);
+  border: 1px solid rgba(36, 99, 235, 0.16);
+}
+
+.hero-ai-bot-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatBot 4s ease-in-out infinite;
+}
+
+@keyframes floatBot {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-ai-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-ai-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-chan-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid #DBEAFE;
+  color: #1E3A8A;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.hero-chan-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+@media (max-width: 560px) {
+  .hero-ai-stage {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-ai-badges {
+    justify-content: center;
+  }
+}
