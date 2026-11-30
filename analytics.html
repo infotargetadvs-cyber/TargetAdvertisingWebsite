@@ -285,14 +285,16 @@
   <section>
     <div class="container">
       <div class="section-header centered">
-        <div class="section-label">END-TO-END PIPELINE</div>
-        <h2 class="section-title">From Telecom Signal to Insight in Real Time</h2>
-        <p class="section-subtitle">How Target Advertising captures, normalizes, and presents carrier-grade communication data without stale batch intervals.</p>
+        <div class="section-label">End-to-End Pipeline</div>
+        <h2 class="section-title">From Telecom Signal to Insight in Under 820ms</h2>
+        <p class="section-subtitle">How Target Advertising captures, normalizes, and streams carrier-grade communication data without stale batch intervals.</p>
       </div>
-      <div class="cards-grid cards-grid-3">
-        <div class="card"><span class="tag tag-yellow mb-2">01</span><h3>Carrier Event Capture</h3><p>Ingest live DLR, RCS read receipts, and SIP CDR events directly from operator binds.</p></div>
-        <div class="card"><span class="tag tag-yellow mb-2">02</span><h3>Payload Normalization</h3><p>Map operator error codes, circle metadata, and timestamps into clean JSON schemas.</p></div>
-        <div class="card"><span class="tag tag-yellow mb-2">03</span><h3>HMAC Webhook Dispatch</h3><p>Stream verified delivery and clicker callbacks to your CRM or analytics endpoint.</p></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div class="card"><span class="tag tag-yellow mb-2">01</span><h3>Signal Ingestion</h3><p style="font-size:13.5px;">Every inbound, outbound, IVR, or WhatsApp voice event ingested via telecom trunk feeds with zero packet loss.</p></div>
+        <div class="card"><span class="tag tag-yellow mb-2">02</span><h3>Instant CDR Parse</h3><p style="font-size:13.5px;">Raw telecom CDR parsed: CLI, DID, telecom circle, operator, ring time, duration, and disposition breakdown.</p></div>
+        <div class="card"><span class="tag tag-yellow mb-2">03</span><h3>Metrics Aggregation</h3><p style="font-size:13.5px;">Sliding window engines calculate rolling call volume, missed call rates, AHT, and cost-per-lead in memory.</p></div>
+        <div class="card"><span class="tag tag-yellow mb-2">04</span><h3>Streaming Broadcast</h3><p style="font-size:13.5px;">Pushed directly to executive dashboards and data warehouses via webhook &amp; SSE streams.</p></div>
+        <div class="card"><span class="tag tag-yellow mb-2">05</span><h3>Automated Triggers</h3><p style="font-size:13.5px;">Threshold alerts fire instant webhooks or SMS alerts the moment anomalous spikes occur.</p></div>
       </div>
     </div>
   </section>
@@ -300,15 +302,17 @@
   <section class="bg-alt">
     <div class="container">
       <div class="section-header centered">
-        <div class="section-label">PROVEN OUTCOMES</div>
-        <h2 class="section-title">Built for High-Growth Indian Enterprises</h2>
-        <p class="section-subtitle">How marketing, operations, and compliance teams use live communication telemetry to optimize performance.</p>
+        <div class="section-label">Platform Capabilities</div>
+        <h2 class="section-title">Engineered for Every Dimension of Voice &amp; CPaaS Telemetry</h2>
+        <p class="section-subtitle">A comprehensive analytical nerve center for CMOs, Contact Center VPs, and Engineering Leads.</p>
       </div>
-      <div class="cards-grid cards-grid-2">
-        <div class="card"><h3>Marketing &amp; Growth Teams</h3><p>Compare RCS vs WhatsApp vs SMS click-throughs and export verified CTA clicker leads.</p></div>
-        <div class="card"><h3>Contact Center Operations</h3><p>Track missed calls, IVR drop-offs, call durations, and agent callback speed in real time.</p></div>
-        <div class="card"><h3>Engineering &amp; Product</h3><p>Audit webhook delivery status codes, retries, and latency across every API integration.</p></div>
-        <div class="card"><h3>Compliance &amp; Audit</h3><p>Maintain exportable DLT delivery logs, consent timestamps, and opt-out records.</p></div>
+      <div class="cards-grid cards-grid-3">
+        <div class="card"><h3>Live Call Volume &amp; Throughput</h3><p>Visualize inbound, outbound, and missed calls in real time. Slice data by hour, campaign, telecom circle, and operator.</p></div>
+        <div class="card"><h3>City &amp; Circle Geo-Analytics</h3><p>Real-time telemetry showing call volume, drop-offs, and conversions across all 22 Indian telecom circles.</p></div>
+        <div class="card"><h3>Campaign &amp; Creative ROI Engine</h3><p>Track per-number and per-ad set performance. Correlate caller disposition directly to CRM conversion and cost-per-lead.</p></div>
+        <div class="card"><h3>Agent SLA &amp; Performance Leaderboard</h3><p>Monitor callback speed, pick-up rates, average handle time (AHT), and outcome dispositions live.</p></div>
+        <div class="card"><h3>Anomaly Detection &amp; Smart Alerts</h3><p>Automated monitoring catches sudden drops in connect rates, spikes in DND blocks, or webhook timeouts.</p></div>
+        <div class="card"><h3>Streaming SSE &amp; Webhook API</h3><p>Stream live telemetry into your internal BI tools or dashboards with zero polling overhead.</p></div>
       </div>
     </div>
   </section>
