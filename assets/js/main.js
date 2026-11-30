@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (preloader) {
     const shownAt = performance.now();
     const isMobile = window.innerWidth <= 768;
-    const minDisplay = isMobile ? 2100 : 1650;
+    const minDisplay = isMobile ? 900 : 1100;
     let dismissed = false;
     const dismissPreloader = () => {
       if (dismissed || preloader.classList.contains('hide')) return;
