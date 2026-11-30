@@ -224,6 +224,12 @@ ul { list-style: none; }
   border-radius: var(--radius-sm);
   transition: all var(--transition);
   text-decoration: none;
+  white-space: normal;
+  min-width: 0;
+}
+
+.mega-item > div {
+  min-width: 0;
 }
 
 .mega-item:hover {
@@ -262,6 +268,8 @@ ul { list-style: none; }
   font-size: 12.5px;
   color: var(--gray);
   line-height: 1.45;
+  white-space: normal;
+  word-wrap: break-word;
 }
 
 .mega-feature-card {
