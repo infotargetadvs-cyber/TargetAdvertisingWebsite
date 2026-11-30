@@ -2862,6 +2862,18 @@ section:not(.hero) {
   transform: translate(-50%, -50%);
   animation: orbitCounterSpin 42s linear infinite;
   will-change: transform;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-orbit-wrap:hover .hero-orbit-rotor,
+.hero-orbit-wrap:hover .orbit-node-inner {
+  animation-play-state: paused;
+}
+
+.orbit-node-inner:hover .orbit-icon {
+  transform: scale(1.12);
+  box-shadow: 0 10px 24px rgba(36, 99, 235, 0.28);
 }
 
 .orbit-dot {
