@@ -408,7 +408,7 @@
       '<div><h3>' + s[0] + '</h3><p style="margin-top:6px;">' + s[1] + '</p></div></div>'
     ).join('');
 
-    const snippet = 'POST https://api.targetad.in/v1/messages/send\nAuthorization: Bearer YOUR_TARGET_API_KEY\nContent-Type: application/json\n\n{\n  "source": "' + appSlug + '",\n  "channel": "whatsapp",\n  "to": "+919800000000",\n  "template_name": "order_update",\n  "variables": ["Customer", "#TA-1024"]\n}';
+    const snippet = '// Illustrative Sample Request (Endpoint & API key issued on onboarding)\nPOST https://api.targetad.in/v1/messages/send\nAuthorization: Bearer YOUR_TARGET_API_KEY\nContent-Type: application/json\n\n{\n  "source": "' + appSlug + '",\n  "channel": "whatsapp",\n  "to": "+919800000000",\n  "template_name": "order_update",\n  "variables": ["Customer", "#TA-1024"]\n}';
     document.getElementById('guideCodeBlock').textContent = snippet;
 
     document.getElementById('copyGuideBtn').addEventListener('click', () => {

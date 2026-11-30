@@ -472,9 +472,9 @@
     document.getElementById('indFeaturesGrid').innerHTML = cards.map(c => '<div class="card"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>').join('');
 
     const codeSnippets = {
-      curl: `curl -X POST https://api.targetad.in/v1/messages/send \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"industry":"${slug}","channel":"whatsapp","to":"+919800000000","template":"industry_update"}'`,
-      node: 'await fetch("https://api.targetad.in/v1/messages/send", {\n  method: "POST",\n  headers: { "Authorization": "Bearer YOUR_API_KEY", "Content-Type": "application/json" },\n  body: JSON.stringify({ industry: "' + slug + '", channel: "whatsapp", to: "+919800000000", template: "industry_update" })\n});',
-      python: 'import requests\nrequests.post("https://api.targetad.in/v1/messages/send",\n  headers={"Authorization": "Bearer YOUR_API_KEY"},\n  json={"industry": "' + slug + '", "channel": "whatsapp", "to": "+919800000000", "template": "industry_update"})'
+      curl: `// Illustrative Sample Request (Endpoint & API key issued on onboarding)\ncurl -X POST https://api.targetad.in/v1/messages/send \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"industry":"${slug}","channel":"whatsapp","to":"+919800000000","template":"industry_update"}'`,
+      node: '// Illustrative Sample Request (Endpoint & API key issued on onboarding)\nawait fetch("https://api.targetad.in/v1/messages/send", {\n  method: "POST",\n  headers: { "Authorization": "Bearer YOUR_API_KEY", "Content-Type": "application/json" },\n  body: JSON.stringify({ industry: "' + slug + '", channel: "whatsapp", to: "+919800000000", template: "industry_update" })\n});',
+      python: '# Illustrative Sample Request (Endpoint & API key issued on onboarding)\nimport requests\nrequests.post("https://api.targetad.in/v1/messages/send",\n  headers={"Authorization": "Bearer YOUR_API_KEY"},\n  json={"industry": "' + slug + '", "channel": "whatsapp", "to": "+919800000000", "template": "industry_update"})'
     };
     const codeEl = document.getElementById('indApiCode');
     codeEl.textContent = codeSnippets.curl;
