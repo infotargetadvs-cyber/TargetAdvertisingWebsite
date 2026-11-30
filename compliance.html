@@ -8,7 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=17" />
+  <link rel="stylesheet" href="assets/css/style.css?v=19" />
+  <style>
+    .comp-layout-grid { display: grid; grid-template-columns: minmax(240px, 280px) 1fr; gap: 32px; align-items: start; }
+    .comp-sidebar { position: sticky; top: 90px; }
+    .comp-vuln-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 32px; }
+    @media (max-width: 900px) {
+      .comp-layout-grid { grid-template-columns: 1fr; }
+      .comp-sidebar { position: static; }
+    }
+    @media (max-width: 640px) {
+      .comp-vuln-grid { grid-template-columns: 1fr; }
+    }
+  </style>
   <link rel="canonical" href="https://raj-targeting504.vercel.app/compliance.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Compliance &amp; Security | Target Advertising" />
@@ -290,8 +302,8 @@
   <!-- 2-COLUMN SIDEBAR + TABBED COMPLIANCE DEEP DIVE -->
   <section style="padding:64px 24px;">
     <div class="container" style="max-width:1180px;">
-      <div style="display:grid;grid-template-columns:minmax(240px,280px) 1fr;gap:32px;align-items:start;">
-        <aside style="position:sticky;top:90px;">
+      <div class="comp-layout-grid">
+        <aside class="comp-sidebar">
           <div class="section-label" style="margin-bottom:12px;">Security &amp; Compliance</div>
           <div id="compSidebarNav" style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
             <button type="button" class="tab-btn active" data-comp="vapt" style="text-align:left;width:100%;">VAPT Security Testing</button>
@@ -446,7 +458,7 @@
         <div class="card" style="padding:16px 20px;display:flex;gap:14px;align-items:flex-start;"><span class="tag tag-yellow">4</span><div><h4>Business Logic Testing</h4><p style="font-size:13.5px;">Evaluating how the platform prevents exploits like SMS pumping and toll fraud by intercepting anomalous traffic spikes.</p></div></div>
       </div>
       <h3 style="margin-bottom:14px;">Top CPaaS Vulnerabilities Exploded During Testing</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px;">
+      <div class="comp-vuln-grid">
         <div class="card" style="padding:20px;background:#FEF2F2;border-color:#FECACA;"><h4 style="color:#991B1B;">&#9888; Toll Fraud &amp; Telephony Denial of Service (TDoS)</h4><p style="font-size:13px;color:#7F1D1D;">Attackers exploit unthrottled API endpoints to generate massive volumes of international premium-rate calls, causing severe financial damage.</p></div>
         <div class="card" style="padding:20px;background:#FEF2F2;border-color:#FECACA;"><h4 style="color:#991B1B;">&#9888; SMS OTP Bypass &amp; SMS Pumping</h4><p style="font-size:13px;color:#7F1D1D;">Flaws that allow hackers to guess One-Time Passwords or force the platform to send millions of automated texts to generate artificial traffic revenue.</p></div>
         <div class="card" style="padding:20px;background:#FEF2F2;border-color:#FECACA;"><h4 style="color:#991B1B;">&#9888; Broken Object Level Authorization (BOLA)</h4><p style="font-size:13px;color:#7F1D1D;">Manipulating identifiers in API requests (e.g., changing user_id=101 to user_id=102) to view or download other companies&rsquo; private call logs or chat history.</p></div>
