@@ -461,14 +461,28 @@
     });
     renderFlow(0);
 
-    const cards = [
-      ['Real-Time Alerts', 'Instant automated updates across WhatsApp, RCS, and DLT SMS.'],
-      ['24/7 Self-Service Flows', 'Answer routine customer questions and capture structured data without wait times.'],
-      ['Verified Brand Identity', 'Build immediate trust with official Meta Green/Blue Tick and Google RCS badges.'],
-      ['CRM & ERP Sync', 'Connect Zoho, Shopify, or custom databases via real-time REST webhooks.'],
-      ['Regional Language Support', 'Communicate naturally in Hindi, Gujarati, Marathi, English, and 20+ languages.'],
-      ['Delivery & Click Telemetry', 'Monitor delivery rates, read receipts, and verified CTA button clickers.']
-    ];
+    const cards = (lower.includes('bank') || lower.includes('fintech') || lower.includes('bfsi'))
+      ? [
+          ['Account & Balance Inquiries', 'Instant OTP-verified account balance, mini statements, and transaction alerts on WhatsApp and SMS.'],
+          ['Loan & Credit Card Qualification', 'Collect KYC details and pre-qualify loan or credit card applicants automatically with CRM sync.'],
+          ['Fraud & Security Alerts', 'Sub-second suspicious activity alerts with one-tap confirmation or card lock triggers.'],
+          ['Payment Reminders & EMI Collections', 'Automated T-3 day EMI reminders with verified UPI and portal payment links.']
+        ]
+      : (lower.includes('hospital') || lower.includes('health') || lower.includes('clinic'))
+      ? [
+          ['Doctor Appointment Scheduling', 'In-chat specialist selection, slot booking, and instant WhatsApp appointment confirmations.'],
+          ['Lab Report & Test Status Updates', 'Deliver diagnostic PDF reports securely on WhatsApp as soon as results are ready.'],
+          ['Pre & Post Surgery Follow-ups', 'Automated care instructions, medication schedules, and recovery check-ins.'],
+          ['Emergency Triage & Route Assistance', '24/7 smart IVR and WhatsApp routing to connect urgent patients with the right department.']
+        ]
+      : [
+          ['Real-Time Alerts', 'Instant automated updates across WhatsApp, RCS, and DLT SMS.'],
+          ['24/7 Self-Service Flows', 'Answer routine customer questions and capture structured data without wait times.'],
+          ['Verified Brand Identity', 'Build immediate trust with official Meta Green/Blue Tick and Google RCS badges.'],
+          ['CRM & ERP Sync', 'Connect Zoho, Shopify, or custom databases via real-time REST webhooks.'],
+          ['Regional Language Support', 'Communicate naturally in Hindi, Gujarati, Marathi, English, and 20+ languages.'],
+          ['Delivery & Click Telemetry', 'Monitor delivery rates, read receipts, and verified CTA button clickers.']
+        ];
     document.getElementById('indFeaturesGrid').innerHTML = cards.map(c => '<div class="card"><h3>' + c[0] + '</h3><p>' + c[1] + '</p></div>').join('');
 
     const codeSnippets = {
