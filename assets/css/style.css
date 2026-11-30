@@ -2794,6 +2794,7 @@ section:not(.hero) {
   align-items: center;
   justify-content: center;
   user-select: none;
+  --rad: 196px;
 }
 
 .hero-orbit-glow {
@@ -2906,8 +2907,9 @@ section:not(.hero) {
 
 @media (max-width: 600px) {
   .hero-orbit-wrap {
-    max-width: 340px;
-    --rad: 132px;
+    max-width: 336px;
+    margin-top: 12px;
+    --rad: 126px;
   }
   .hero-orbit-center {
     width: 106px;
