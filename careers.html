@@ -232,16 +232,20 @@
     <div class="container">
       <div class="hero-badge">Career Opportunities &middot; Surat, Gujarat</div>
       <h1>Join the <span>Future</span></h1>
-      <p>Join our team and help build the future of business communication across Software Development, Sales &amp; Support, Marketing and Internships.</p>
+      <p style="max-width:740px;margin:0 auto 24px;">Join our team and help build the future of business communication. We&rsquo;re hiring across Software Development, Sales &amp; Support, Marketing and Internships &mdash; use the tabs below to browse open roles, our hiring areas and tech stack, then apply and join the future with us.</p>
+      <div style="font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:24px;">Direct Reach: <a href="mailto:info@targetad.in" style="text-decoration:underline;">info@targetad.in</a></div>
+      <div class="tabs-nav" id="careerTabs" style="justify-content:center;margin-bottom:0;">
+        <button type="button" class="tab-btn active" data-ctab="roles">Open Roles (3)</button>
+        <button type="button" class="tab-btn" data-ctab="areas">Hiring Areas</button>
+        <button type="button" class="tab-btn" data-ctab="stack">Tech Stack</button>
+        <button type="button" class="tab-btn" data-ctab="apply">Apply Now</button>
+      </div>
     </div>
   </section>
+
   <section class="bg-alt">
     <div class="container">
-      <div class="cards-grid cards-grid-3">
-        <div class="card"><div class="tag tag-yellow mb-2">Full-Time &middot; Surat</div><h3>Enterprise Sales Executive</h3><p>Drive B2B adoption of Multimedia RCS, Bulk SMS, and Official WhatsApp API solutions across Gujarat and India.</p><a href="mailto:info@targetad.in?subject=Application: Enterprise Sales Executive" class="btn btn-outline mt-4">Apply via Email &rarr;</a></div>
-        <div class="card"><div class="tag tag-yellow mb-2">Full-Time &middot; Surat</div><h3>DLT &amp; Campaign Specialist</h3><p>Manage client DLT registrations, RCS campaign launches, and delivery optimization.</p><a href="mailto:info@targetad.in?subject=Application: DLT Campaign Specialist" class="btn btn-outline mt-4">Apply via Email &rarr;</a></div>
-        <div class="card"><div class="tag tag-yellow mb-2">Full-Time &middot; Surat</div><h3>API Integration Engineer</h3><p>Assist clients with REST APIs, webhooks, Zoho CRM, Shopify, and cloud IVR setups.</p><a href="mailto:info@targetad.in?subject=Application: API Integration Engineer" class="btn btn-outline mt-4">Apply via Email &rarr;</a></div>
-      </div>
+      <div id="careerPanel"></div>
     </div>
   </section>
 </div>
@@ -346,5 +350,80 @@
 </a>
 
 <script src="assets/js/main.js?v=13"></script>
+<script>
+(function(){
+  const panels = {
+    roles: `
+      <div class="section-header centered"><div class="section-label">Current Openings</div><h2 class="section-title">We&rsquo;re Hiring Now</h2><p class="section-subtitle">Click a role to read responsibilities and requirements, then apply via email or WhatsApp.</p></div>
+      <div class="cards-grid cards-grid-3">
+        <div class="card">
+          <div class="tag tag-yellow mb-2">Marketing &middot; Full-time &middot; Surat</div>
+          <h3>Enterprise Sales Executive</h3>
+          <p>Drive B2B sales for our cloud communication portfolio, including Bulk SMS (A2P), Cloud IVR systems, Multimedia RCS, and WhatsApp Business API.</p>
+          <ul style="margin:14px 0 0 18px;list-style:disc;font-size:13px;color:var(--gray);line-height:1.6;">
+            <li>2&ndash;5 years in B2B, SaaS, CPaaS, or Telecom sales</li>
+            <li>Manage full sales cycle from lead gen to closure</li>
+            <li>Strong familiarity with SMS, IVR &amp; WhatsApp API</li>
+          </ul>
+          <a href="mailto:info@targetad.in?subject=Application: Enterprise Sales Executive" class="btn btn-primary mt-4">Apply &rarr;</a>
+        </div>
+        <div class="card">
+          <div class="tag tag-yellow mb-2">Operations &middot; Full-time &middot; Surat</div>
+          <h3>DLT &amp; Campaign Specialist</h3>
+          <p>Manage client TRAI DLT registrations, sender IDs, RCS rich card launches, and delivery optimization.</p>
+          <ul style="margin:14px 0 0 18px;list-style:disc;font-size:13px;color:var(--gray);line-height:1.6;">
+            <li>Experience with Jio, Airtel &amp; Vi DLT portals</li>
+            <li>Template variable formatting &amp; PE-TM chain</li>
+            <li>Client onboarding &amp; campaign reporting</li>
+          </ul>
+          <a href="mailto:info@targetad.in?subject=Application: DLT Campaign Specialist" class="btn btn-primary mt-4">Apply &rarr;</a>
+        </div>
+        <div class="card">
+          <div class="tag tag-yellow mb-2">Engineering &middot; Full-time &middot; Surat</div>
+          <h3>API Integration Engineer</h3>
+          <p>Assist clients with REST APIs, HMAC webhooks, Zoho CRM, Shopify, and cloud IVR setups.</p>
+          <ul style="margin:14px 0 0 18px;list-style:disc;font-size:13px;color:var(--gray);line-height:1.6;">
+            <li>Strong REST API, JSON &amp; webhook debugging</li>
+            <li>CRM &amp; e-commerce integration workflows</li>
+            <li>Direct technical support for onboarding clients</li>
+          </ul>
+          <a href="mailto:info@targetad.in?subject=Application: API Integration Engineer" class="btn btn-primary mt-4">Apply &rarr;</a>
+        </div>
+      </div>`,
+    areas: `
+      <div class="section-header centered"><div class="section-label">Departments</div><h2 class="section-title">Where We&rsquo;re Hiring</h2><p class="section-subtitle">These are the areas we actively recruit for at Target Advertising in Surat.</p></div>
+      <div class="cards-grid cards-grid-3">
+        <div class="card"><h3>Software Development</h3><p>Design, build and scale CPaaS integrations, webhook pipelines, and customer onboarding tools.</p></div>
+        <div class="card"><h3>Sales &amp; Support</h3><p>Drive growth, onboard businesses and deliver reliable customer success across Gujarat and India.</p></div>
+        <div class="card"><h3>Marketing &amp; Internships</h3><p>Grow the Target Advertising brand and gain hands-on experience in enterprise messaging.</p></div>
+      </div>`,
+    stack: `
+      <div class="section-header centered"><div class="section-label">Engineering</div><h2 class="section-title">Our Tech Stack</h2><p class="section-subtitle">Core technologies powering Target Advertising&rsquo;s communication workflows.</p></div>
+      <div class="cards-grid cards-grid-3">
+        <div class="card"><h3>Messaging Protocols</h3><p>Meta WhatsApp Cloud API, Google RCS Business Messaging, SMPP / HTTP Bulk SMS, SIP Cloud IVR.</p></div>
+        <div class="card"><h3>Web &amp; APIs</h3><p>Node.js, REST JSON APIs, HMAC-SHA256 Webhooks, Vercel Serverless Functions.</p></div>
+        <div class="card"><h3>Integrations</h3><p>Zoho CRM, Zoho Projects, Shopify, WooCommerce, MoEngage, WebEngage, CleverTap, Zapier.</p></div>
+      </div>`,
+    apply: `
+      <div class="card" style="max-width:680px;margin:0 auto;padding:32px;text-align:center;">
+        <h2 style="margin-bottom:12px;">Apply to Target Advertising</h2>
+        <p style="margin-bottom:24px;">Send your resume to <strong>info@targetad.in</strong> or reach out directly on WhatsApp with the role you are applying for.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="mailto:info@targetad.in?subject=Career Application - Target Advertising" class="btn btn-primary btn-lg">Email Resume &rarr;</a>
+          <a href="https://wa.me/919374715384?text=Hi%20Target%20Advertising%2C%20I%20want%20to%20apply%20for%20an%20open%20role" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">Message on WhatsApp</a>
+        </div>
+      </div>`
+  };
+  const panel = document.getElementById('careerPanel');
+  const btns = document.querySelectorAll('#careerTabs .tab-btn');
+  function render(k){ panel.innerHTML = panels[k] || panels.roles; }
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    render(b.dataset.ctab);
+  }));
+  render('roles');
+})();
+</script>
 </body>
 </html>
