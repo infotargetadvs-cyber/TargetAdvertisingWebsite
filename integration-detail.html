@@ -9,6 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=21" />
+  <style>
+    .wf-builder { background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08); }
+    .wf-topbar { background: #2D3E50; color: #FFFFFF; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 52px; }
+    .wf-topbar-title { font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .wf-top-tabs { display: flex; align-items: stretch; gap: 4px; }
+    .wf-top-tab { padding: 16px 14px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; color: #CBD5E1; cursor: pointer; border: none; background: transparent; }
+    .wf-top-tab.active { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+    .wf-status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; }
+    .wf-on-badge { background: #EA580C; color: #FFFFFF; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+    .wf-body { display: grid; grid-template-columns: 230px 1fr; min-height: 360px; }
+    .wf-sidebar { border-right: 1px solid var(--border); background: #FFFFFF; }
+    .wf-side-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+    .wf-side-tab { padding: 12px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; background: transparent; border: none; color: #64748B; cursor: pointer; border-bottom: 2px solid transparent; }
+    .wf-side-tab.active { color: #EA580C; border-bottom-color: #EA580C; }
+    .wf-action-item { padding: 11px 16px; font-size: 13px; font-weight: 600; color: #334155; border-bottom: 1px solid #F1F5F9; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .wf-action-item.active { background: #FFF7ED; color: #EA580C; }
+    .wf-canvas { background-color: #FFFDF9; background-image: radial-gradient(#FDBA74 1.15px, transparent 1.15px); background-size: 18px 18px; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .wf-node { width: 100%; max-width: 260px; background: #FFFFFF; border: 1px solid #E2E8F0; border-left: 4px solid #2463EB; border-radius: 8px; padding: 12px 16px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); text-align: left; }
+    .wf-node-title { font-size: 13px; font-weight: 700; color: #0F172A; }
+    .wf-node-sub { font-size: 11.5px; color: #64748B; margin-top: 3px; line-height: 1.4; }
+    .wf-connector { width: 2px; height: 22px; background: #94A3B8; }
+    .wf-add-btn { width: 100%; max-width: 260px; border: 1.5px dashed #CBD5E1; background: rgba(255,255,255,0.85); color: #64748B; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; padding: 11px 14px; border-radius: 8px; cursor: pointer; }
+    .wf-add-btn:hover { border-color: #2463EB; color: #2463EB; }
+    @media (max-width: 720px) {
+      .wf-body { grid-template-columns: 1fr; }
+      .wf-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
   <link rel="canonical" href="https://raj-targeting504.vercel.app/integration-detail.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Integration Details &amp; Workflows | Target Advertising" />
@@ -302,21 +330,45 @@
         <h2 class="section-title" id="intRightHeading">Visual Integration Flow</h2>
         <p class="section-subtitle" id="intFlowSub">Auto-notify customers and stakeholders when key events occur.</p>
       </div>
-      <div class="device-mockup" style="background:#FFFFFF;padding:28px;">
-        <div class="device-header" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="device-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
-            <span style="font-size:13px;font-weight:700;color:var(--white);" id="intFlowTitle">Connector Overview</span>
+      <div class="wf-builder">
+        <div class="wf-topbar">
+          <div class="wf-topbar-title">
+            <span id="intFlowTitle">Deal Stage WhatsApp Alerts</span>
+            <span style="font-size:11px;opacity:0.75;">&#9662;</span>
           </div>
-          <span class="tag tag-green" id="intFlowStatusTag">&#10003; Connected &middot; Ready</span>
+          <div class="wf-top-tabs">
+            <button type="button" class="wf-top-tab" data-wftab="setup">SETUP</button>
+            <button type="button" class="wf-top-tab active" data-wftab="actions">ACTIONS</button>
+            <button type="button" class="wf-top-tab" data-wftab="settings">SETTINGS</button>
+          </div>
+          <div class="wf-status-pill">
+            <span class="tag tag-green" id="intFlowStatusTag" style="font-size:10.5px;">&#10003; Connected &middot; Ready</span>
+            <span>WORKFLOW</span>
+            <span class="wf-on-badge">ON</span>
+          </div>
         </div>
-        <div class="feature-list" id="intFlowSteps" style="margin-bottom:20px;"></div>
-        <div id="intConfigBox" style="display:none;"></div>
-        <div style="display:flex;gap:12px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary" id="intTestBtn">Test Trigger</button>
-          <button type="button" class="btn btn-primary" id="intSaveBtn">Save Workflow</button>
+        <div class="wf-body">
+          <div class="wf-sidebar">
+            <div class="wf-side-tabs">
+              <button type="button" class="wf-side-tab active">ACTIONS</button>
+              <button type="button" class="wf-side-tab">DELAYS</button>
+            </div>
+            <div id="intSidebarActions"></div>
+          </div>
+          <div class="wf-canvas">
+            <div id="intFlowSteps" style="width:100%;display:flex;flex-direction:column;align-items:center;"></div>
+            <div class="wf-connector"></div>
+            <button type="button" class="wf-add-btn" id="intAddActionBtn">+ ADD ACTION</button>
+          </div>
         </div>
-        <div id="intMockFeedback" style="font-size:13px;color:var(--success);font-weight:600;margin-top:10px;text-align:right;min-height:18px;"></div>
+        <div id="intConfigBox" style="display:none;margin:16px;"></div>
+        <div style="display:flex;gap:12px;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--border);background:#F8FAFC;flex-wrap:wrap;">
+          <div id="intMockFeedback" style="font-size:13px;color:var(--success);font-weight:600;min-height:18px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="intTestBtn">Test Trigger</button>
+            <button type="button" class="btn btn-primary" id="intSaveBtn">Save Workflow</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -714,11 +766,12 @@
         ['Workflow Actions & Mapping', 'Map HubSpot contact properties directly into templates.']
       ],
       useCases: ['Contact Sync', 'Deal Triggers', 'Form Follow-ups', 'Lead Scoring'],
-      flowTitle: 'HubSpot Workflow Builder → Deal Stage Alerts',
+      flowTitle: 'Deal Stage WhatsApp Alerts',
+      actions: ['Send WhatsApp', 'Update contact', 'Create task', 'Send email', 'Add to list'],
       flowSteps: [
-        ['1. Deal Stage Trigger', 'Detect when a contact or deal enters a target stage.'],
-        ['2. Property Mapping', 'Pull contact name, company, and owner automatically.'],
-        ['3. Send WhatsApp Alert', 'Deliver timely follow-ups and track engagement analytics.']
+        ['Deal stage changed', 'Detect when a contact or deal moves to a target pipeline stage.'],
+        ['Send WhatsApp', 'Dispatch approved WhatsApp template with contact & deal variables.'],
+        ['Update contact', 'Log delivery status and reply timestamp back into HubSpot CRM.']
       ],
       stdSteps: [
         ['Connect HubSpot', 'Authorize your HubSpot portal.'],
@@ -1053,8 +1106,15 @@
   document.getElementById('intUseCases').innerHTML = pillsHtml;
   document.getElementById('intCtaPills').innerHTML = pillsHtml;
 
-  document.getElementById('intFlowSteps').innerHTML = data.flowSteps.map(s =>
-    '<div class="feature-item"><div class="check">&rarr;</div><div class="text"><h4>' + s[0] + '</h4><p>' + s[1] + '</p></div></div>'
+  const accentColors = ['#EA580C', '#2463EB', '#10B981', '#7C3AED'];
+  document.getElementById('intFlowSteps').innerHTML = data.flowSteps.map((s, idx) =>
+    (idx > 0 ? '<div class="wf-connector"></div>' : '') +
+    '<div class="wf-node" style="border-left-color:' + accentColors[idx % accentColors.length] + ';"><div class="wf-node-title">' + s[0] + '</div><div class="wf-node-sub">' + s[1] + '</div></div>'
+  ).join('');
+
+  const sidebarActions = data.actions || ['Send WhatsApp', 'Trigger Webhook', 'Send RCS Card', 'Fallback Bulk SMS', 'Update CRM Log'];
+  document.getElementById('intSidebarActions').innerHTML = sidebarActions.map((a, idx) =>
+    '<div class="wf-action-item' + (idx === 0 ? ' active' : '') + '">&#8942;&#8942; ' + a + '</div>'
   ).join('');
 
   if (data.configPreview) {
@@ -1088,6 +1148,12 @@
   ].map(q => '<div class="faq-item"><div class="faq-question">' + q[0] + ' <span class="faq-toggle">+</span></div><div class="faq-answer">' + q[1] + '</div></div>').join('');
 
   const fb = document.getElementById('intMockFeedback');
+  const addBtn = document.getElementById('intAddActionBtn');
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      fb.textContent = '✓ Select an action from the left panel to append to your ' + data.name + ' workflow.';
+    });
+  }
   document.getElementById('intTestBtn').addEventListener('click', () => {
     fb.textContent = '✓ Simulated ' + data.name + ' webhook event dispatched successfully (200 OK).';
   });
