@@ -1,6 +1,6 @@
 /* ===================================================
    TARGET ADVERTISING — Global Light Theme Stylesheet
-   ICPAAS-Inspired Color Palette:
+   Brand Color Palette:
      Main BG:        #FFFFFF
      Secondary BG:   #F7F9FC
      Light Blue:     #EEF5FF
@@ -672,7 +672,7 @@ section {
   margin: 0 auto;
 }
 
-/* Homepage ICPAAS-aligned layout helpers */
+/* Homepage layout helpers */
 .home-hero-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2717,7 +2717,7 @@ section {
   }
 }
 
-/* ===== FINAL REFINEMENT: 3D AI HERO CHARACTER ===== */
+/* ===== HERO VISUAL STYLES ===== */
 .hero-ai-stage {
   display: grid;
   grid-template-columns: 124px 1fr;
