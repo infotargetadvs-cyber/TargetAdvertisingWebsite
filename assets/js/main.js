@@ -291,6 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const service = document.getElementById('inqService').value;
       const msg = document.getElementById('inqMsg').value.trim();
       const codeInput = document.getElementById('inqCaptcha').value.trim();
+      const consentEl = document.getElementById('inqConsent');
 
       if (!name || !email || !phone || !msg) {
         inqFeedback.className = 'form-feedback error';
@@ -326,6 +327,12 @@ document.addEventListener('DOMContentLoaded', function () {
       if (codeInput !== captchaCodeEl.textContent.trim()) {
         inqFeedback.className = 'form-feedback error';
         inqFeedback.textContent = 'Security verification numbers do not match. Please try again.';
+        return;
+      }
+
+      if (consentEl && !consentEl.checked) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please authorise notifications as per Terms of Service / Privacy Policy.';
         return;
       }
 
