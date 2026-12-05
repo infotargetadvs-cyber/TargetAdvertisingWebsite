@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin.html
 
-Sitemap: https://targetadvertising.in/sitemap.xml
+Sitemap: https://targetadv.in/sitemap.xml

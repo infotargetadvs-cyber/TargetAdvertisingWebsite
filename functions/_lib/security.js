@@ -3,8 +3,8 @@ const SESSION_COOKIE_NAME = 'ta_admin_session';
 const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 const ALLOWED_STATUSES = ['New', 'Contacted', 'Demo Scheduled', 'Closed'];
 const ALLOWED_ORIGINS = new Set([
-  'https://targetadvertising.in',
-  'https://www.targetadvertising.in',
+  'https://targetadv.in',
+  'https://www.targetadv.in',
   'https://targetadvertisingwebsite.pages.dev'
 ]);
 
