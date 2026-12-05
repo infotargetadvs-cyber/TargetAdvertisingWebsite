@@ -1,0 +1,29 @@
+name: Daily Bookings Backup
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.BACKUP_SECRET != '' }}
+    steps:
+      - name: Export bookings snapshot
+        env:
+          BACKUP_URL: ${{ secrets.BACKUP_URL || 'https://targetadvertisingwebsite.pages.dev/api/backup' }}
+          BACKUP_SECRET: ${{ secrets.BACKUP_SECRET }}
+        run: |
+          mkdir -p backups
+          STAMP=$(date -u +%Y-%m-%d)
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer ${BACKUP_SECRET}" \
+            "${BACKUP_URL}" -o "backups/bookings-${STAMP}.json"
+
+      - name: Upload private backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bookings-backup-${{ github.run_number }}
+          path: backups/*.json
+          retention-days: 30

@@ -3,6 +3,12 @@ Thumbs.db
 desktop.ini
 node_modules/
 *.log
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+backups/
 scratch/
 *.md
 !README.md

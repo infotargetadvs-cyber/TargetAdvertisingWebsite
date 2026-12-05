@@ -10,11 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=21" />
-  <link rel="canonical" href="https://raj-targeting504.vercel.app/admin.html" />
+  <link rel="canonical" href="https://targetadvertising.in/admin.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Demo Bookings Admin Panel | Target Advertising" />
   <meta property="og:description" content="Target Advertising Demo Bookings Admin Panel." />
-  <meta property="og:url" content="https://raj-targeting504.vercel.app/admin.html" />
+  <meta property="og:url" content="https://targetadvertising.in/admin.html" />
   <link rel="icon" href="assets/images/logo.jpg" type="image/jpeg" />
   <style>
     .admin-wrap { padding: 96px 24px 64px; min-height: 100vh; background: var(--bg-secondary); }
@@ -182,51 +182,39 @@
   const serviceFilter = document.getElementById('serviceFilter');
 
   let allBookings = [];
-  let adminPass = sessionStorage.getItem('ta_admin_pass') || '';
 
   function esc(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
 
-  function getLocalBookings() {
-    try { return JSON.parse(localStorage.getItem('ta_demo_bookings') || '[]'); }
-    catch { return []; }
-  }
-
-  async function loadBookings(pass) {
-    let apiItems = [];
-    let storageMode = 'local';
+  async function loadBookings() {
     try {
       const resp = await fetch('/api/bookings', {
-        headers: { 'x-admin-password': pass }
+        method: 'GET',
+        credentials: 'same-origin'
       });
       if (resp.status === 401) {
         return { unauthorized: true };
       }
-      if (resp.ok) {
-        const data = await resp.json();
-        apiItems = Array.isArray(data.bookings) ? data.bookings : [];
-        storageMode = data.storageMode || 'tmp';
+      if (!resp.ok) {
+        return { error: 'Unable to load bookings right now.' };
       }
+      const data = await resp.json();
+      allBookings = (Array.isArray(data.bookings) ? data.bookings : [])
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      const mode = data.storageMode || 'memory';
+      storageBadge.textContent = mode === 'cloudflare-kv'
+        ? 'Cloudflare KV Locked'
+        : mode === 'redis'
+        ? 'Cloud Redis Synced'
+        : 'Server Memory Mode';
+
+      renderDashboard();
+      return { ok: true };
     } catch {
-      if (pass !== 'Target@2009') return { unauthorized: true };
+      return { error: 'Network error while loading bookings.' };
     }
-
-    // Merge localStorage fallback entries not already in apiItems
-    const map = new Map();
-    [...apiItems, ...getLocalBookings()].forEach(b => {
-      if (b && b.id && !map.has(b.id)) map.set(b.id, b);
-    });
-    allBookings = Array.from(map.values()).sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-    storageBadge.textContent = storageMode === 'redis'
-      ? 'Cloud Redis/KV Synced'
-      : storageMode === 'tmp'
-      ? 'Serverless Temp + Browser Sync'
-      : 'Local Browser Mode';
-
-    renderDashboard();
-    return { ok: true };
   }
 
   function renderDashboard() {
@@ -321,15 +309,22 @@
       sel.addEventListener('change', async () => {
         const id = sel.dataset.statusId;
         const status = sel.value;
-        const item = allBookings.find(x => x.id === id);
-        if (item) item.status = status;
-        localStorage.setItem('ta_demo_bookings', JSON.stringify(allBookings));
         try {
-          await fetch('/api/bookings', {
+          const resp = await fetch('/api/bookings', {
             method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', 'x-admin-password': adminPass },
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id, status })
           });
+          if (resp.status === 401) {
+            dashView.style.display = 'none';
+            loginView.style.display = 'block';
+            return;
+          }
+          if (resp.ok) {
+            const item = allBookings.find(x => x.id === id);
+            if (item) item.status = status;
+          }
         } catch {}
         renderDashboard();
       });
@@ -338,13 +333,19 @@
     dashView.querySelectorAll('[data-del-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.delId;
-        allBookings = allBookings.filter(x => x.id !== id);
-        localStorage.setItem('ta_demo_bookings', JSON.stringify(allBookings));
         try {
-          await fetch('/api/bookings?id=' + encodeURIComponent(id), {
+          const resp = await fetch('/api/bookings?id=' + encodeURIComponent(id), {
             method: 'DELETE',
-            headers: { 'x-admin-password': adminPass }
+            credentials: 'same-origin'
           });
+          if (resp.status === 401) {
+            dashView.style.display = 'none';
+            loginView.style.display = 'block';
+            return;
+          }
+          if (resp.ok) {
+            allBookings = allBookings.filter(x => x.id !== id);
+          }
         } catch {}
         renderDashboard();
       });
@@ -353,23 +354,50 @@
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const pass = document.getElementById('adminPassword').value;
+    const passEl = document.getElementById('adminPassword');
+    const pass = passEl.value;
     loginFeedback.textContent = '';
-    const res = await loadBookings(pass);
-    if (res.unauthorized) {
-      loginFeedback.textContent = 'Incorrect Admin Password. Please try again.';
-      return;
+
+    try {
+      const authResp = await fetch('/api/admin-auth', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass })
+      });
+
+      if (authResp.status === 429) {
+        loginFeedback.textContent = 'Too many login attempts. Please wait 15 minutes and try again.';
+        return;
+      }
+      if (authResp.status === 503) {
+        loginFeedback.textContent = 'Admin authentication is not configured yet.';
+        return;
+      }
+      if (!authResp.ok) {
+        loginFeedback.textContent = 'Incorrect Admin Password. Please try again.';
+        return;
+      }
+
+      passEl.value = '';
+      const res = await loadBookings();
+      if (res.unauthorized || res.error) {
+        loginFeedback.textContent = res.error || 'Session verification failed.';
+        return;
+      }
+      loginView.style.display = 'none';
+      dashView.style.display = 'block';
+    } catch {
+      loginFeedback.textContent = 'Unable to reach authentication server.';
     }
-    adminPass = pass;
-    sessionStorage.setItem('ta_admin_pass', pass);
-    loginView.style.display = 'none';
-    dashView.style.display = 'block';
   });
 
-  document.getElementById('refreshBtn').addEventListener('click', () => loadBookings(adminPass));
-  document.getElementById('logoutBtn').addEventListener('click', () => {
-    sessionStorage.removeItem('ta_admin_pass');
-    adminPass = '';
+  document.getElementById('refreshBtn').addEventListener('click', () => loadBookings());
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    try {
+      await fetch('/api/admin-auth', { method: 'DELETE', credentials: 'same-origin' });
+    } catch {}
+    allBookings = [];
     dashView.style.display = 'none';
     loginView.style.display = 'block';
   });
@@ -386,14 +414,19 @@
 
   [searchInput, statusFilter, serviceFilter].forEach(el => el.addEventListener('input', renderDashboard));
 
-  if (adminPass) {
-    loadBookings(adminPass).then(res => {
-      if (!res.unauthorized) {
-        loginView.style.display = 'none';
-        dashView.style.display = 'block';
+  fetch('/api/admin-auth', { method: 'GET', credentials: 'same-origin' })
+    .then(r => r.ok ? r.json() : { authenticated: false })
+    .then(data => {
+      if (data && data.authenticated) {
+        return loadBookings().then(res => {
+          if (res.ok) {
+            loginView.style.display = 'none';
+            dashView.style.display = 'block';
+          }
+        });
       }
-    });
-  }
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

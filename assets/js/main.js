@@ -298,6 +298,31 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      if (name.length < 2 || name.length > 100) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please enter a valid full name (2 to 100 characters).';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 150) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      const phoneDigits = phone.replace(/\D/g, '');
+      if (phoneDigits.length < 7 || phoneDigits.length > 15 || !/^[+\d\s()-]+$/.test(phone)) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please enter a valid phone number.';
+        return;
+      }
+
+      if (msg.length < 5 || msg.length > 2000) {
+        inqFeedback.className = 'form-feedback error';
+        inqFeedback.textContent = 'Please enter at least 5 characters in requirements.';
+        return;
+      }
+
       if (codeInput !== captchaCodeEl.textContent.trim()) {
         inqFeedback.className = 'form-feedback error';
         inqFeedback.textContent = 'Security verification numbers do not match. Please try again.';
@@ -305,31 +330,33 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       const payload = {
-        id: 'BK-' + Date.now().toString(36).toUpperCase(),
         name,
         email,
-        company: company || '-',
+        company: company.slice(0, 120) || '-',
         phone,
         service,
         msg,
-        sourcePage: window.location.pathname.split('/').pop() || 'index.html',
-        status: 'New',
-        createdAt: new Date().toISOString()
+        sourcePage: (window.location.pathname.split('/').pop() || 'index.html').replace(/[^a-zA-Z0-9._-]/g, '')
       };
 
       try {
-        const local = JSON.parse(localStorage.getItem('ta_demo_bookings') || '[]');
-        local.unshift(payload);
-        localStorage.setItem('ta_demo_bookings', JSON.stringify(local.slice(0, 200)));
-      } catch {}
-
-      try {
-        await fetch('/api/bookings', {
+        const resp = await fetch('/api/bookings', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
         });
+        if (resp.status === 429) {
+          inqFeedback.className = 'form-feedback error';
+          inqFeedback.textContent = 'Too many submissions. Please wait a few minutes and try again.';
+          return;
+        }
+        if (resp.status === 400) {
+          const errData = await resp.json().catch(() => ({}));
+          inqFeedback.className = 'form-feedback error';
+          inqFeedback.textContent = errData.error || 'Please check your form details and try again.';
+          return;
+        }
       } catch {}
 
       inqFeedback.className = 'form-feedback success';

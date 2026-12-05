@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local Cloudflare Pages testing (never commit .dev.vars)
+# Generate ADMIN_PASSWORD_HASH with PBKDF2-SHA256: pbkdf2_sha256$100000$<saltHex>$<hashHex>
+ADMIN_PASSWORD_HASH=
+ADMIN_SESSION_SECRET=
+BACKUP_SECRET=
+
+# Optional external Redis (or bind BOOKINGS_KV in Cloudflare Pages -> Settings -> Functions)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
