@@ -291,7 +291,6 @@ document.addEventListener('DOMContentLoaded', function () {
       const service = document.getElementById('inqService').value;
       const msg = document.getElementById('inqMsg').value.trim();
       const codeInput = document.getElementById('inqCaptcha').value.trim();
-      const consentEl = document.getElementById('inqConsent');
 
       if (!name || !email || !phone || !msg) {
         inqFeedback.className = 'form-feedback error';
@@ -330,9 +329,10 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      const consentEl = document.getElementById('inqConsent');
       if (consentEl && !consentEl.checked) {
         inqFeedback.className = 'form-feedback error';
-        inqFeedback.textContent = 'Please authorise notifications as per Terms of Service / Privacy Policy.';
+        inqFeedback.textContent = 'Please tick the authorisation checkbox to proceed.';
         return;
       }
 
