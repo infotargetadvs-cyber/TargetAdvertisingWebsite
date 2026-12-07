@@ -9,13 +9,13 @@ document.addEventListener('DOMContentLoaded', function () {
   if (preloader) {
     const shownAt = performance.now();
     const isMobile = window.innerWidth <= 768;
-    const minDisplay = isMobile ? 900 : 1100;
+    const minDisplay = isMobile ? 100 : 160;
     let dismissed = false;
     const dismissPreloader = () => {
       if (dismissed || preloader.classList.contains('hide')) return;
       dismissed = true;
       preloader.classList.add('hide');
-      setTimeout(() => preloader.remove(), 600);
+      setTimeout(() => preloader.remove(), 260);
     };
     const scheduleDismiss = () => {
       const elapsed = performance.now() - shownAt;
@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
       requestAnimationFrame(scheduleDismiss);
     } else {
       window.addEventListener('load', () => requestAnimationFrame(scheduleDismiss), { once: true });
-      setTimeout(dismissPreloader, minDisplay + 800);
+      setTimeout(dismissPreloader, minDisplay + 400);
     }
     preloader.addEventListener('click', () => {
       if (performance.now() - shownAt < 1000) return;
