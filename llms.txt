@@ -1,0 +1,38 @@
+# Target Advertising
+
+> Enterprise CPaaS & Omnichannel Business Communication Platform based in Surat, Gujarat, India (Established 2009). Unifies Official WhatsApp Business API, Google-verified RCS Business Messaging, TRAI/DLT-compliant Bulk SMS Gateway, Smart Cloud IVR, Voice Solutions, and 18+ CRM/Marketing integrations.
+
+- Website: https://targetadv.in/
+- Sitemap: https://targetadv.in/sitemap.xml
+- Phone / WhatsApp: +91 93747 15384
+- Email: info@targetad.in
+- Location: Piplod, Surat, Gujarat, India
+
+## Core Products & Channels
+
+- [WhatsApp Business API & Chatbots](https://targetadv.in/whatsapp-chatbot): Official Meta BSP onboarding, Blue Tick verification, AI chatbots, native WhatsApp Flows, broadcast campaigns, and shared team inbox.
+- [RCS Business Messaging](https://targetadv.in/rcs-messaging): Google-verified sender branding, rich image/video carousels, quick-reply CTAs, clicker lead exports, and 100% delivered billing (27 Paisa + 18% GST for 1L+ volume).
+- [Bulk SMS Gateway](https://targetadv.in/bulk-sms-gateway): High-throughput transactional OTP, promotional, and multi-operator SMPP routes with end-to-end TRAI DLT Entity, Header, and Template assistance.
+- [Smart Voice IVR](https://targetadv.in/smart-voice-ivr): Multi-level cloud IVR, call routing, number masking, and automated call analytics.
+- [Voice Solutions](https://targetadv.in/voice-solutions): Outbound dialing (OBD), voice broadcasts, and automated reminders.
+- [Missed Call Service](https://targetadv.in/missed-call-service): Instant missed-call lead capture and automated WhatsApp/SMS follow-ups.
+- [Campaign Manager](https://targetadv.in/campaign-manager): Unified omnichannel campaign orchestration and scheduling.
+- [Communication Analytics](https://targetadv.in/analytics): Real-time delivery, read receipts, CTR, and campaign ROI reporting.
+- [All Products Overview](https://targetadv.in/products): Complete overview of all Target Advertising CPaaS channels.
+
+## Integrations & Developer Resources
+
+- [Integrations Marketplace](https://targetadv.in/integrations): Native connectors for MoEngage, WebEngage, CleverTap, Zoho CRM, Shopify, WooCommerce, LeadSquared, HubSpot, Zapier, Make, Google Sheets, and custom webhooks.
+- [Plugins Marketplace](https://targetadv.in/plugin): Ready-to-use CRM, e-commerce, and marketing automation plugins.
+- [Developer Hub & API Docs](https://targetadv.in/developer): REST APIs (cURL, Node.js, Python), wallet balance APIs, and HMAC-SHA256 signed webhooks.
+- [Aggregator Partnership](https://targetadv.in/aggregator-partnership): Wholesale Bulk SMS, WhatsApp, and RCS partner programs.
+
+## Directories, Guides & Support
+
+- [151 Services Directory](https://targetadv.in/services): City-specific and channel-specific messaging services across Gujarat and India.
+- [55 Industry Solutions](https://targetadv.in/industries): Tailored automation workflows for E-commerce, Retail, Healthcare, Education, Real Estate, BFSI, Automotive, and Logistics.
+- [Blog & Insights (64 Articles)](https://targetadv.in/blog): Practical guides on WhatsApp automation, RCS marketing, DLT compliance, and omnichannel customer engagement.
+- [FAQ & Support Center](https://targetadv.in/faq): Answers on onboarding timelines, DLT compliance, Meta verification, APIs, and billing.
+- [Compliance & Security](https://targetadv.in/compliance): TRAI DLT, Meta TSP standards, VAPT, ISO 27001, and SOC 2 security practices.
+- [About Us](https://targetadv.in/about-us): Company background and journey since 2009 in Surat, Gujarat.
+- [Contact & Demo Booking](https://targetadv.in/contact-us): Request a live product demo or enterprise pricing consultation.
