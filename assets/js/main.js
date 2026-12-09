@@ -346,33 +346,28 @@ document.addEventListener('DOMContentLoaded', function () {
         sourcePage: (window.location.pathname.split('/').pop() || 'index.html').replace(/[^a-zA-Z0-9._-]/g, '')
       };
 
+      const waText = encodeURIComponent(
+        `New Website Inquiry:\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\nPhone: ${phone}\nService: ${service}\nRequirements: ${msg}\nSource: ${payload.sourcePage}`
+      );
+      const waUrl = `https://wa.me/919374715384?text=${waText}`;
+
+      // Save lead to /api/bookings with keepalive so WhatsApp opens immediately inside user gesture
       try {
-        const resp = await fetch('/api/bookings', {
+        fetch('/api/bookings', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),
           keepalive: true
-        });
-        if (resp.status === 429) {
-          inqFeedback.className = 'form-feedback error';
-          inqFeedback.textContent = 'Too many submissions. Please wait a few minutes and try again.';
-          return;
-        }
-        if (resp.status === 400) {
-          const errData = await resp.json().catch(() => ({}));
-          inqFeedback.className = 'form-feedback error';
-          inqFeedback.textContent = errData.error || 'Please check your form details and try again.';
-          return;
-        }
+        }).catch(() => {});
       } catch {}
 
       inqFeedback.className = 'form-feedback success';
-      inqFeedback.textContent = 'Demo booking saved! Redirecting your inquiry to Target Advertising WhatsApp...';
+      inqFeedback.innerHTML = `Inquiry saved! Opening WhatsApp (+91 93747 15384)... <a href="${waUrl}" target="_blank" rel="noopener" style="color:#15803D;font-weight:700;text-decoration:underline;margin-left:6px;">Click here if not opened &rarr;</a>`;
 
-      const waText = encodeURIComponent(
-        `New Website Inquiry:\nName: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\nPhone: ${phone}\nService: ${service}\nRequirements: ${msg}`
-      );
-      window.open(`https://wa.me/919374715384?text=${waText}`, '_blank', 'noopener');
+      const win = window.open(waUrl, '_blank', 'noopener');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
       inqForm.reset();
       captchaCodeEl.textContent = genCode();
     });
