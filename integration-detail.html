@@ -1158,7 +1158,7 @@
   if (guides.length > 0) {
     document.getElementById('intGuidesSection').style.display = 'block';
     document.getElementById('intGuidesGrid').innerHTML = guides.map(g =>
-      '<a href="guide-detail.html?app=' + slug + '&guide=' + g[0] + '" class="card" style="display:block;text-decoration:none;">' +
+      '<a href="guide-detail?app=' + slug + '&guide=' + g[0] + '" class="card" style="display:block;text-decoration:none;">' +
       '<div class="card-icon">&#128216;</div><h3>' + g[1] + '</h3><p>' + g[2] + '</p>' +
       '<div style="margin-top:14px;font-size:13px;font-weight:600;color:var(--yellow);">Read Setup Guide &rarr;</div></a>'
     ).join('');
