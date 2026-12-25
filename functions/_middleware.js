@@ -21,6 +21,14 @@ function slugToTitle(slug) {
     .join(' ');
 }
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function getDetailMeta(url) {
   const path = url.pathname.replace(/\.html$/, '');
   const sp = url.searchParams;
@@ -29,12 +37,27 @@ function getDetailMeta(url) {
     const slug = sp.get('slug');
     if (!slug) return null;
     const heading = slugToTitle(slug);
+    const lower = (slug + ' ' + heading).toLowerCase();
+    const channel = lower.includes('rcs')
+      ? 'RCS Business Messaging'
+      : lower.includes('sms') || lower.includes('otp')
+      ? 'Bulk SMS Gateway'
+      : lower.includes('ivr') || lower.includes('voice') || lower.includes('call')
+      ? 'Voice & Smart IVR'
+      : 'WhatsApp Business API';
+    const desc = `Deploy ${heading} with Target Advertising — backed by 17+ years of campaign expertise, TRAI/DLT compliance, curated Target Segment Databases, and 99.9% uptime SLA.`;
     return {
       canonical: `https://targetadv.in/service-detail?slug=${encodeURIComponent(slug)}`,
       title: `${heading} | Target Advertising`,
-      desc: `Deploy ${heading} with Target Advertising — backed by 17+ years of campaign expertise, TRAI/DLT compliance, and 99.9% uptime SLA.`,
+      desc,
       heading,
-      h1Selector: 'h1#srvTitle'
+      h1Selector: 'h1#srvTitle',
+      textUpdates: [
+        ['#srvBadge', channel.toUpperCase()],
+        ['#srvDesc', desc],
+        ['#srvFaqTitle', `${heading} — Questions Answered`],
+        ['#srvCtaTitle', `Get started with ${heading}`]
+      ]
     };
   }
 
@@ -42,12 +65,19 @@ function getDetailMeta(url) {
     const slug = sp.get('slug');
     if (!slug) return null;
     const heading = slugToTitle(slug);
+    const desc = `Discover how leading Indian businesses use ${heading} by Target Advertising to automate customer alerts, boost conversions, and capture leads 24/7.`;
     return {
       canonical: `https://targetadv.in/industry-detail?slug=${encodeURIComponent(slug)}`,
       title: `${heading} | Target Advertising`,
-      desc: `Discover how Indian businesses use ${heading} by Target Advertising to automate alerts, boost conversions, and capture leads 24/7.`,
+      desc,
       heading,
-      h1Selector: 'h1#indTitle'
+      h1Selector: 'h1#indTitle',
+      textUpdates: [
+        ['#indDesc', desc],
+        ['#indBuiltHeading', `Built for ${heading}`],
+        ['#indFaqHeading', `${heading} — Questions Answered`],
+        ['#indCtaTitle', `Bring ${heading} to Your Business`]
+      ]
     };
   }
 
@@ -55,12 +85,32 @@ function getDetailMeta(url) {
     const slug = sp.get('slug');
     if (!slug) return null;
     const heading = slugToTitle(slug);
+    const lower = (slug + ' ' + heading).toLowerCase();
+    const topic = lower.includes('rcs')
+      ? 'RCS Messaging'
+      : lower.includes('sms') || lower.includes('dlt')
+      ? 'Bulk SMS & DLT'
+      : lower.includes('ivr') || lower.includes('voice')
+      ? 'Voice & IVR'
+      : 'WhatsApp Business API';
+    const desc = `Practical guide to ${heading} by Target Advertising — Official WhatsApp Business API, RCS Messaging, Bulk SMS & Cloud IVR.`;
+    const safeH = escapeHtml(heading);
+    const bodyHtml =
+      `<h2 style="font-size:1.45rem;margin-bottom:12px;">Why ${safeH} Matters for Modern Businesses</h2>` +
+      `<p style="margin-bottom:18px;">Indian customers expect instant, verified, and interactive communication on the channels they check every minute. With <strong>${safeH}</strong>, Target Advertising enables enterprises and fast-growing SMBs to unify Official WhatsApp Business API, Multimedia RCS (27 Paisa + 18% GST for 1L+ with 100% delivered billing), TRAI/DLT-compliant Bulk SMS, and Cloud IVR into one automated workflow.</p>`;
     return {
       canonical: `https://targetadv.in/blog-detail?slug=${encodeURIComponent(slug)}`,
       title: `${heading} | Target Advertising Blog`,
-      desc: `Practical guide to ${heading} by Target Advertising — Official WhatsApp Business API, RCS Messaging, Bulk SMS & Cloud IVR.`,
+      desc,
       heading,
-      h1Selector: 'h1#artTitle'
+      h1Selector: 'h1#artTitle',
+      textUpdates: [
+        ['#artBadge', `${topic.toUpperCase()} · 5 MIN READ`],
+        ['#artIntro', `Published by Target Advertising Editorial Team • Practical guide to ${heading}.`]
+      ],
+      htmlUpdates: [
+        ['#artBody', bodyHtml]
+      ]
     };
   }
 
@@ -112,7 +162,7 @@ export async function onRequest(context) {
     return response;
   }
 
-  return new HTMLRewriter()
+  let rewriter = new HTMLRewriter()
     .on('link[rel="canonical"]', {
       element(el) { el.setAttribute('href', meta.canonical); }
     })
@@ -133,6 +183,23 @@ export async function onRequest(context) {
     })
     .on(meta.h1Selector, {
       element(el) { el.setInnerContent(meta.heading); }
-    })
-    .transform(response);
+    });
+
+  if (meta.textUpdates) {
+    for (const [sel, val] of meta.textUpdates) {
+      rewriter = rewriter.on(sel, {
+        element(el) { el.setInnerContent(val); }
+      });
+    }
+  }
+
+  if (meta.htmlUpdates) {
+    for (const [sel, val] of meta.htmlUpdates) {
+      rewriter = rewriter.on(sel, {
+        element(el) { el.setInnerContent(val, { html: true }); }
+      });
+    }
+  }
+
+  return rewriter.transform(response);
 }
